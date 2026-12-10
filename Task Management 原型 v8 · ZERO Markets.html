@@ -1,0 +1,1029 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Task Management 原型 v8 · ZERO Markets</title><style>:root,[data-theme=dark]{--bg:#060a0e;--shell:#0b1118;--cont:#0f161e;--raised:#151f2a;--over:#1b2733;--line:#1a222b;--line2:#2b3847;--h:#fafafa;--b:#c5cdd6;--m:#8a99a8;--brand:#00b955;--brand-s:#00b955;--brand-h:#00a54c;--on:#060a0e;--hov:#ffffff0d;--prs:#ffffff17;--sh:0 16px 40px #000a;--work:#5aa2ff;--rev:#f5a524;--comp:#a78bfa;--bad:#f0525a;--logo:#fff;color-scheme:dark}
+[data-theme=light]{--bg:#f4f6f7;--shell:#fff;--cont:#f4f6f7;--raised:#fff;--over:#eef1f3;--line:#e3e8eb;--line2:#cdd5db;--h:#0b1118;--b:#2c393e;--m:#66757f;--brand:#00b955;--brand-s:#00894a;--brand-h:#00a54c;--on:#060a0e;--hov:#0b11180a;--prs:#0b111814;--sh:0 16px 40px #0b111826;--work:#2f7de1;--rev:#c47a00;--comp:#7c5ce6;--bad:#d93843;--logo:#0b1118;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--b);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand-s);text-decoration:none}
+svg{flex:none}
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+.side{background:var(--shell);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;align-items:center;gap:12px;padding:0 10px 22px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.logo .tx{font-weight:800;color:var(--h);font-size:14px;line-height:1.2}.logo .tx small{display:block;color:var(--m);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.ng{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;background:none;border-radius:8px;color:var(--b);font-weight:600;cursor:pointer;text-align:left}
+.ng:hover{background:var(--hov);color:var(--h)}.ng .cv{margin-left:auto;color:var(--m);transition:transform .2s}.ng.closed .cv{transform:rotate(-90deg)}
+.ni{display:block;width:100%;border:0;background:none;text-align:left;padding:8px 10px 8px 42px;border-radius:8px;color:var(--m);font-weight:600;cursor:pointer;position:relative}
+.ni:hover{background:var(--hov);color:var(--h)}
+.ni.on{color:var(--h);background:var(--hov)}.ni.on:before{content:'';position:absolute;left:24px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--brand)}
+.ni .cnt{float:right;background:var(--brand);color:var(--on);font-size:11px;font-weight:800;border-radius:999px;padding:0 7px;line-height:18px}
+.main{padding:20px 28px 120px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;height:64px;border:1px solid var(--line);background:var(--shell);border-radius:999px;padding:0 10px 0 24px;margin-bottom:28px}
+.crumb{color:var(--m);font-weight:600;font-size:13px}.crumb b{color:var(--h)}
+.top .sp{flex:1}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer}.ib:hover{background:var(--hov);color:var(--h)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--over);color:var(--h);display:inline-grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line2)}
+.av.me{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.who{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--h);padding-right:6px}
+.rolesel{height:36px;border:1px solid var(--line2);background:var(--cont);color:var(--h);border-radius:999px;padding:0 12px;font-weight:600;cursor:pointer}
+.over{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand-s)}
+.over:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}.ph .l{flex:1;min-width:280px}
+h1{font-size:34px;line-height:1.15;font-weight:800;color:var(--h);margin:10px 0 6px;letter-spacing:-.015em}
+h2{font-size:20px;font-weight:800;color:var(--h);margin:0}
+h3{font-size:15px;font-weight:700;color:var(--h);margin:0}
+.desc{color:var(--m);max-width:720px}
+.muted{color:var(--m)}.small{font-size:12px}
+.btn{height:36px;padding:0 14px;border-radius:6px;font-weight:700;font-size:13px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--h);white-space:nowrap;transition:background .2s,border-color .2s}
+.btn.pri{background:var(--brand);color:var(--on)}.btn.pri:hover{background:var(--brand-h)}
+.btn.sec{border-color:var(--line2);background:var(--hov)}.btn.sec:hover{background:var(--prs)}
+.btn.ghost{color:var(--brand-s)}.btn.ghost:hover{background:var(--hov)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}.btn.danger:hover{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn.sm{height:30px;padding:0 10px;font-size:12px}
+.seg{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);background:var(--shell);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{border:0;background:none;color:var(--m);font-weight:600;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button .n{font-size:11px;opacity:.75;margin-left:4px}
+.seg button.on{background:var(--brand);color:var(--on)}.seg button:hover:not(.on){background:var(--hov);color:var(--h)}
+.seg.sm button{padding:6px 12px;font-size:12px}
+.card{background:var(--shell);border:1px solid var(--line);border-radius:16px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.sel{height:36px;border:1px solid var(--line2);background:var(--shell);color:var(--h);border-radius:999px;padding:0 14px;font-weight:600;cursor:pointer}
+.search{height:36px;border:1px solid var(--line2);background:var(--shell);color:var(--h);border-radius:999px;padding:0 16px;min-width:220px}
+.search:focus,.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--m);font-weight:700;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover td{background:var(--hov)}
+.tbl tr.on td{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+.tbl .ttl{color:var(--h);font-weight:600}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--m);word-break:break-all}
+input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:pointer;margin:0;vertical-align:middle}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--line2);font-size:12px;font-weight:600;white-space:nowrap;line-height:20px}
+.chip i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--over);color:var(--b);font-size:11.5px;font-weight:600;margin:0 4px 4px 0}
+.tag.g{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand-s)}
+.due{font-size:12px;font-weight:700;color:var(--m)}.due.warn{color:var(--rev)}.due.bad{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{padding:18px 20px}.stat .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--m);font-weight:700}.stat .v{font-size:30px;font-weight:800;color:var(--h);margin-top:4px}
+.stat.hl{border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.kb{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;align-items:flex-start}
+.kc{flex:0 0 262px;background:var(--cont);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:460px;transition:background .15s}
+.kh{display:flex;align-items:center;gap:8px;padding:4px 6px 12px;font-weight:700;color:var(--h);font-size:13px}
+.kh i{width:8px;height:8px;border-radius:50%;flex:none}.kh .n{margin-left:auto;color:var(--m);font-weight:600;font-size:12px}
+.kh .who2{display:block;font-size:11px;color:var(--m);font-weight:600}
+.it{background:var(--shell);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:grab;transition:border-color .15s,box-shadow .15s;position:relative}
+.it:hover{border-color:var(--line2)}.it.sel{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.it .r1{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--m);font-weight:600}
+.it .r1 .due{margin-left:auto}
+.it .t{color:var(--h);font-weight:600;margin:6px 0 10px;line-height:1.4}
+.it .r3{display:flex;align-items:center;gap:6px;color:var(--m);font-size:12px}
+.it .back{color:var(--bad);font-size:11.5px;font-weight:700;margin:-4px 0 8px}
+.it .sub{font-size:11.5px;color:var(--m);margin:-4px 0 8px}
+.it input[type=checkbox]{position:absolute;top:12px;right:12px}
+.it.dragging{opacity:.4}
+.kc.drop{outline:1.5px dashed var(--line2);outline-offset:-3px}
+.kc.over{outline:1.5px solid var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--cont))}
+.dhint{display:none;border:1px dashed var(--brand);border-radius:10px;padding:14px;text-align:center;color:var(--brand-s);font-size:12px;font-weight:600}
+.kc.over .dhint{display:block}
+.empty{padding:22px 8px;text-align:center;color:var(--m);font-size:12px}
+.bbar{position:fixed;left:calc(50% + 126px);bottom:24px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:var(--raised);border:1px solid var(--line2);border-radius:999px;padding:7px 7px 7px 20px;box-shadow:var(--sh);z-index:40;white-space:nowrap}
+.bbar .cnt{font-weight:800;color:var(--h);margin-right:8px}
+.bbar .div{width:1px;height:22px;background:var(--line2);margin:0 4px}
+.ov{position:fixed;inset:0;background:#000a;z-index:50;}
+[data-theme=light] .ov{background:#0b111855}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:600px;max-width:100%;background:var(--shell);border-left:1px solid var(--line);z-index:51;overflow:auto;}
+.dh{position:sticky;top:0;background:var(--shell);padding:22px 26px 16px;border-bottom:1px solid var(--line);z-index:2}
+.db{padding:20px 26px 40px}
+.sec{margin-bottom:24px}.sec>.st{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--m);font-weight:700;margin-bottom:10px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+.meta .k{font-size:11.5px;color:var(--m);font-weight:600}.meta .v{color:var(--h);font-weight:600;margin-top:2px;word-break:break-word}
+.act{border:1px solid color-mix(in srgb,var(--brand) 50%,var(--line));border-radius:14px;padding:16px;background:color-mix(in srgb,var(--brand) 5%,var(--shell))}
+.act .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.act .row+.row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.act .lbl{flex:1;min-width:160px}
+.warnbox{border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);background:color-mix(in srgb,var(--bad) 9%,transparent);color:var(--h);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.warnbox b{color:var(--bad)}
+.flow .fs{display:flex;gap:12px;position:relative;padding-bottom:12px}
+.flow .fs:not(:last-child):before{content:'';position:absolute;left:10px;top:24px;bottom:2px;width:2px;background:var(--line2)}
+.flow .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--m);background:var(--shell)}
+.flow .fs.done .dot{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.flow .fs.done:before{background:var(--brand)}
+.flow .fs.cur .dot{border-color:var(--brand);color:var(--brand-s);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 22%,transparent)}
+.flow .fs.skip{opacity:.45}.flow .fs.skip .nm{text-decoration:line-through}
+.flow .nm{color:var(--h);font-weight:600;line-height:22px}.flow .fs .who3{font-size:12px;color:var(--m)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:13px}.kv .k{color:var(--m)}.kv .v{color:var(--h);word-break:break-all;white-space:pre-wrap}
+.log{border-left:2px solid var(--line2);padding-left:14px}
+.log .e{margin-bottom:10px;font-size:13px}.log .e .t{font-size:11.5px;color:var(--m)}
+.modal{position:fixed;left:50%;top:7vh;transform:translateX(-50%);width:580px;max-width:94vw;max-height:86vh;overflow:auto;background:var(--shell);border:1px solid var(--line2);border-radius:16px;z-index:61;box-shadow:var(--sh);}
+.ov.m{z-index:60}
+.mh{padding:20px 24px 4px;display:flex;align-items:flex-start;gap:10px}.mh h2{flex:1;font-size:18px}
+.mb{padding:12px 24px 8px}.mf{padding:14px 24px 20px;display:flex;justify-content:flex-end;gap:8px}
+.fld{margin-bottom:14px}.fld>label{display:block;font-size:12px;font-weight:700;color:var(--h);margin-bottom:6px}
+.fld .hint{font-size:12px;color:var(--m);margin-top:5px}
+.req{color:var(--bad);margin-left:2px}
+.inp{width:100%;height:38px;border:1px solid var(--line2);background:var(--cont);color:var(--h);border-radius:6px;padding:0 12px}
+textarea.inp{height:86px;padding:10px 12px;resize:vertical;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.dd{position:relative}
+.ddb{width:100%;min-height:38px;border:1px solid var(--line2);background:var(--cont);color:var(--h);border-radius:6px;padding:4px 34px 4px 12px;text-align:left;cursor:pointer;position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.ddb:after{content:'';position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--m);border-bottom:2px solid var(--m);transform:translateY(-70%) rotate(45deg)}
+.ddb .ph2{color:var(--m)}
+.ddb .tag{margin:0}
+.ddp{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--raised);border:1px solid var(--line2);border-radius:10px;box-shadow:var(--sh);z-index:80;padding:6px;max-height:280px;overflow:auto}
+.ddo{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--h);user-select:none}
+.ddo:hover{background:var(--hov)}.ddo.on{color:var(--brand-s);font-weight:700}
+.ddo .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none}
+.ddo.on .ck{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.ddo .ed{margin-left:auto;font-size:11px;color:var(--m);opacity:0}.ddo:hover .ed{opacity:1}
+.ddadd{display:flex;gap:6px;border-top:1px solid var(--line);margin-top:6px;padding:8px 4px 2px}
+.ddadd .inp{height:32px}
+.dded{display:flex;gap:6px;padding:4px}
+.dded .inp{height:32px}
+.tg{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;color:var(--h);font-weight:600}
+.tg .sw{width:40px;height:22px;border-radius:999px;background:var(--line2);position:relative;transition:.2s;flex:none}
+.tg .sw:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on .sw{background:var(--brand)}.tg.on .sw:after{left:21px}
+.toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);background:var(--raised);border:1px solid var(--line2);color:var(--h);padding:10px 16px;border-radius:10px;box-shadow:var(--sh);z-index:95;display:flex;gap:10px;align-items:center;font-weight:600;max-width:80vw;animation:fi .2s}
+.toast .ok{width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;flex:none}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tcard{border:1px solid var(--line);background:var(--shell);border-radius:14px;padding:18px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.tcard:hover{border-color:var(--line2);background:var(--hov)}.tcard.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.tcard .ic{width:40px;height:40px;border-radius:8px;background:var(--over);color:var(--brand-s);display:grid;place-items:center;margin-bottom:12px}
+.tcard.off{opacity:.45;cursor:not-allowed}
+.tcard h3{margin-bottom:4px}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.asset{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--shell)}
+.asset .th{height:120px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 35%,var(--cont)),var(--cont) 70%);display:grid;place-items:center;color:var(--h)}
+.asset .ab{padding:10px 12px;font-size:12px}
+.notice{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.notice:hover{background:var(--hov)}.notice:last-child{border-bottom:0}
+.notice .ico{width:34px;height:34px;border-radius:8px;background:var(--over);color:var(--brand-s);display:grid;place-items:center;flex:none}
+.notice .m1{color:var(--h);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.topic{padding:16px;position:relative;cursor:default}
+.topic.sel{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.topic input[type=checkbox]{position:absolute;top:16px;right:16px}
+.topic h3{margin:8px 26px 6px 0;line-height:1.4}
+.topic .sum{color:var(--m);font-size:13px;margin-bottom:10px}
+.topic .ft{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.gh{display:flex;align-items:center;gap:10px;margin:22px 0 10px}.gh h3{font-size:14px}.gh .n{color:var(--m);font-size:12px;font-weight:600}
+.info{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--cont);border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px}
+.info svg{color:var(--brand-s);margin-top:2px}
+.prev{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.prev .tbl td,.prev .tbl th{padding:8px 10px;font-size:12px}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes sl{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+@media (max-width:1100px){.app{grid-template-columns:1fr}.side{display:none}.bbar{left:50%}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div id="app"></div><script>// ===== data & workflow engine =====
+const ME = 'Amber';
+const TODAY = new Date('2026-12-10T10:00:00');
+const COMP_NAME = 'Chloe W.';
+const OPT = {
+  brand: ['ZM', 'BIID'],
+  reg: ['FSC', 'FMA', 'ASIC', 'SVG'],
+  market: ['GLOBAL', 'LATAM', 'KOREA', 'ANZ', 'VN', 'MENA'],
+  lang: ['EN', 'ZH', 'PT', 'ES', 'KR', 'VN'],
+  sChannel: ['Instagram', 'Facebook', 'TikTok', 'YouTube', 'YouTube Shorts', 'LinkedIn', 'X'],
+  nChannel: ['邮件', '站内信', 'SMS', 'App Push'],
+  aChannel: ['Meta', 'Google', 'TikTok Ads', 'KOL'],
+  series: ['痛点', '心理', '教学', '权威'],
+  tone: ['专业', '轻松', '紧迫', '温暖', '数据驱动'],
+  form: ['图文', '视频'],
+  exec: ['Amber', 'Felipe H.', 'Stephanie M.', 'Vinicius T.', 'Linh N.', 'Jiwoo K.', 'Daniel R.'],
+  lead: ['Amber', 'Marcus L.', 'Jiwoo K.', 'Olivia P.']
+};
+const OPT_LABEL = { brand: '品牌', reg: '监管', market: '市场', lang: '语言', sChannel: '社媒渠道', nChannel: '通知渠道', aChannel: '投放渠道', series: '系列', tone: '定调标签', form: '形式', exec: '执行人', lead: '市场负责人' };
+const ROLES = ['需求人', '执行人', '市场负责人', '合规', 'Admin'];
+const ACT = { owner: '需求人', exec: '执行人', lead: '市场负责人', comp: '合规' };
+const fNote = { k: 'note', l: '修改后的内容', type: 'textarea', req: 1, ph: '说明这次改了哪些地方', backOnly: 1 };
+const fReviewer = { k: 'reviewer', l: '审核人', type: 'dd', opts: 'lead', req: 1 };
+
+const T = {
+  social_img: { n: '社媒 · 图文', short: '图文', social: 1, code: 'IMG', steps: [
+    { k: 'copy', n: '撰写文案', a: 'exec', t: 'work', btn: '提交纯文案审核', pass: 'copyrev', f: [
+      { k: 'caption', l: '发布文案', type: 'textarea', req: 1 }, { k: 'visual', l: '画面文案', type: 'textarea', req: 1 },
+      { k: 'doc', l: '文案文档链接', type: 'url', req: 1, ph: 'https://docs.google.com/…' }, fReviewer, fNote] },
+    { k: 'copyrev', n: '文案审核', a: 'lead', t: 'review', pass: 'comp', rej: 'copy' },
+    { k: 'comp', n: '合规审核', a: 'comp', t: 'review', pass: 'design', rej: 'copy', skip: it => !it.comp },
+    { k: 'design', n: '设计', a: 'exec', t: 'work', btn: '提交 Final Approval', pass: 'final', f: [
+      { k: 'img', l: '设计图链接', type: 'url', req: 1 },
+      { k: 'theme', l: '素材主题', type: 'text', req: 1, hint: '通过 Final Approval 后，设计图按这个主题自动进入素材库' }, fNote] },
+    { k: 'final', n: 'Final Approval', a: 'lead', t: 'review', pass: 'sched', rej: 'design' },
+    { k: 'sched', n: '待排期', a: 'owner', t: 'work', btn: '确认排期', pass: 'pub', f: [{ k: 'postDate', l: 'Post date', type: 'date', req: 1 }] },
+    { k: 'pub', n: '发布中', a: 'owner', t: 'work', btn: '标记已发布', pass: 'done', f: [{ k: 'postLink', l: 'Post link', type: 'url', req: 1, hint: '没有 Post link 不能完成' }] },
+    { k: 'done', n: '已发布', t: 'done' }] },
+  social_vid: { n: '社媒 · 视频', short: '视频', social: 1, code: 'VID', steps: [
+    { k: 'copy', n: '撰写脚本文案', a: 'exec', t: 'work', btn: '提交纯文案审核', pass: 'copyrev', f: [
+      { k: 'doc', l: '脚本文本链接', type: 'url', req: 1 }, { k: 'folder', l: '文件夹链接', type: 'url', req: 1 },
+      { k: 'coverText', l: '封面文字', type: 'text', req: 1 },
+      { k: 'ytTitle', l: '视频标题', type: 'text', req: 1, when: it => /YouTube/.test(it.channel) },
+      { k: 'caption', l: '发布文案', type: 'textarea', req: 1 }, fReviewer, fNote] },
+    { k: 'copyrev', n: '文案审核', a: 'lead', t: 'review', pass: 'comp', rej: 'copy' },
+    { k: 'comp', n: '合规审核', a: 'comp', t: 'review', pass: 'rec', rej: 'copy', skip: it => !it.comp },
+    { k: 'rec', n: '录制', a: 'exec', t: 'work', btn: '录制完成', pass: 'post', f: [] },
+    { k: 'post', n: '剪辑 · 封面', a: 'exec', t: 'parallel', pass: 'final' },
+    { k: 'final', n: 'Final Approval', a: 'lead', t: 'review', pass: 'sched', rej: 'post' },
+    { k: 'sched', n: '待排期', a: 'owner', t: 'work', btn: '确认排期', pass: 'pub', f: [{ k: 'postDate', l: 'Post date', type: 'date', req: 1 }] },
+    { k: 'pub', n: '发布中', a: 'owner', t: 'work', btn: '标记已发布', pass: 'done', f: [{ k: 'postLink', l: 'Post link', type: 'url', req: 1, hint: '没有 Post link 不能完成' }] },
+    { k: 'done', n: '已发布', t: 'done' }] },
+  notice: { n: '系统通知', short: '通知', steps: [
+    { k: 'accept', n: '待执行人确认', a: 'exec', t: 'review', pass: 'copy', rej: 'fix', passL: '接受', rejL: '反馈退回' },
+    { k: 'fix', n: '需求人修改', a: 'owner', t: 'work', btn: '修改后重新提交', pass: 'accept', f: [fNote] },
+    { k: 'copy', n: '确认文案内容', a: 'exec', t: 'work', btn: '提交需求人确认', pass: 'confirm', f: [{ k: 'doc', l: '文案文档链接', type: 'url', req: 1 }, fNote] },
+    { k: 'confirm', n: '需求人确认', a: 'owner', t: 'review', pass: 'tpl', rej: 'copy', passL: '满足场景', rejL: '需调整' },
+    { k: 'tpl', n: '制作邮件模板', a: 'exec', t: 'work', btn: '提交审核', pass: 'rev', skip: it => it.channel !== '邮件', f: [{ k: 'tplLink', l: '邮件模板链接（固定模板）', type: 'url', req: 1 }, fReviewer, fNote] },
+    { k: 'rev', n: '措辞审核', a: 'lead', t: 'review', pass: 'comp', rej: it => it.channel === '邮件' ? 'tpl' : 'copy' },
+    { k: 'comp', n: '合规审核', a: 'comp', t: 'review', pass: 'local', rej: it => it.channel === '邮件' ? 'tpl' : 'copy' },
+    { k: 'local', n: 'Local 翻译', a: 'exec', t: 'work', btn: '翻译完成', pass: 'test', skip: it => it.langs.length < 2, f: [{ k: 'localLink', l: '翻译文件 / Local 模板链接', type: 'url', req: 1, hint: '邮件需要准备好各语言的 Local 模板' }] },
+    { k: 'test', n: '测试', a: 'exec', t: 'review', pass: 'done', rej: 'test', passL: '测试通过', rejL: '测试不通过' },
+    { k: 'done', n: '已上线', t: 'done' }] },
+  ads: { n: '投放', short: '投放', steps: [
+    { k: 'orderrev', n: '工单审核', a: 'lead', t: 'review', pass: 'run', rej: 'order' },
+    { k: 'order', n: '修改工单', a: 'owner', t: 'work', btn: '重新提交', pass: 'orderrev', f: [fNote] },
+    { k: 'run', n: '投放中', a: 'exec', t: 'work', btn: '投放结束', pass: 'result', f: [] },
+    { k: 'result', n: '填写效果 · 复盘', a: 'owner', t: 'work', btn: '提交并完成', pass: 'done', f: [
+      { k: 'spend', l: '实际花费（USD）', type: 'number', req: 1 }, { k: 'impr', l: '曝光', type: 'number', req: 1 },
+      { k: 'clicks', l: '点击', type: 'number', req: 1 }, { k: 'conv', l: '转化（开户 / 入金）', type: 'number', req: 1 },
+      { k: 'review', l: '复盘结论', type: 'textarea', req: 1, ph: '做得好的、要调整的、下次怎么做' }] },
+    { k: 'done', n: '已完成', t: 'done' }] },
+  web: { n: '网站内容更新', short: '网站', steps: [
+    { k: 'accept', n: '待执行人确认', a: 'exec', t: 'review', pass: 'doing', rej: 'fix', passL: '接受', rejL: '反馈退回' },
+    { k: 'fix', n: '需求人修改', a: 'owner', t: 'work', btn: '修改后重新提交', pass: 'accept', f: [fNote] },
+    { k: 'doing', n: '执行中', a: 'exec', t: 'work', btn: '完成并通知需求人', pass: 'review', f: [{ k: 'link', l: '更新后的页面链接', type: 'url', req: 1 }, fNote] },
+    { k: 'review', n: '需求人 Review', a: 'owner', t: 'review', pass: 'done', rej: 'doing', passL: '没问题', rejL: '有问题' },
+    { k: 'done', n: '已完成', t: 'done' }] },
+  landing: { n: '落地页', short: '落地页', steps: [
+    { k: 'design', n: '设计页面', a: 'exec', t: 'work', btn: '提交需求人确认', pass: 'confirm', f: [{ k: 'designLink', l: '设计稿链接', type: 'url', req: 1 }, fNote] },
+    { k: 'confirm', n: '需求人确认页面', a: 'owner', t: 'review', pass: 'trans', rej: 'design', passL: '确认', rejL: '需修改' },
+    { k: 'trans', n: '翻译', a: 'exec', t: 'work', btn: '翻译完成', pass: 'dev', skip: it => it.langs.length < 2, f: [{ k: 'transLink', l: '翻译文件链接', type: 'url', req: 1 }] },
+    { k: 'dev', n: '前端开发', a: 'exec', t: 'work', btn: '提交验收', pass: 'check', f: [{ k: 'stage', l: '测试环境链接', type: 'url', req: 1 }, fNote] },
+    { k: 'check', n: '验收', a: 'owner', t: 'review', pass: 'done', rej: 'dev', passL: '验收通过', rejL: '不通过' },
+    { k: 'done', n: '已上线', t: 'done' }] }
+};
+const TYPE_KEYS = ['social_img', 'social_vid', 'notice', 'ads', 'web', 'landing'];
+
+let SEQ = 100;
+const uid = p => p + (++SEQ);
+let CLOCK = 14 * 60 + 2;
+function now() { CLOCK += 3; const h = Math.floor(CLOCK / 60) % 24, m = CLOCK % 60; return `12-10 ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
+function addDays(n) { const d = new Date(TODAY); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+function dleft(d) { if (!d) return null; return Math.round((new Date(d + 'T10:00:00') - TODAY) / 864e5); }
+
+const stepOf = (it, k) => T[it.type].steps.find(s => s.k === (k || it.st));
+function resolve(it, k) { let s = stepOf(it, k), g = 0; while (s && s.skip && s.skip(it) && g++ < 20) s = stepOf(it, s.pass); return s ? s.k : k; }
+const rejOf = (it, s) => typeof s.rej === 'function' ? s.rej(it) : s.rej;
+const isSkipped = (it, s) => !!(s.skip && s.skip(it));
+function actorName(it, a) { return a === 'owner' ? it.owner : a === 'exec' ? (it.execs || []).join('、') : a === 'lead' ? (it.f.reviewer || it.lead) : a === 'comp' ? COMP_NAME : ''; }
+function canAct(a) { if (!a) return false; const r = S.role; if (a === 'comp') return r === '合规'; if (r === 'Admin') return true; return ACT[a] === r; }
+const canAdmin = () => S.role === 'Admin' || S.role === '市场负责人';
+function subActor(it) { const c = it.sub; if (c.cover === 'review') return 'lead'; return 'exec'; }
+function needsMe(it) {
+  const s = stepOf(it); if (s.t === 'done') return false;
+  if (s.t === 'parallel') { const c = it.sub; return (c.cover === 'review' && canAct('lead')) || ((c.edit === 'doing' || c.cover === 'doing' || c.cover === 'approved') && canAct('exec')); }
+  return canAct(s.a);
+}
+function handler(it) {
+  const s = stepOf(it); if (s.t === 'done') return '—';
+  if (s.t === 'parallel') return it.sub.cover === 'review' ? `${it.lead}（封面审核）` : it.execs.join('、');
+  return actorName(it, s.a);
+}
+
+const CH_CODE = { Instagram: 'IG', Facebook: 'FB', TikTok: 'TT', YouTube: 'YT', 'YouTube Shorts': 'YTS', LinkedIn: 'LI', X: 'X' };
+function nameOf(it) {
+  const base = `${it.brand}-${it.reg}-${it.langs.join('/')}-${it.market}`;
+  const ymd = d => (d || '').replace(/-/g, '');
+  if (T[it.type].social) return `${base}-${CH_CODE[it.channel] || it.channel}-${T[it.type].code}-${it.no}_${it.title}_${it.postDate ? ymd(it.postDate) : '待排期'}`;
+  if (it.type === 'notice') return `${base}_${it.title}_${ymd(it.due)}`;
+  if (it.type === 'ads') return `${base}-${it.channel}-${it.no}_${it.goal || it.title}_${ymd(it.start)}`;
+  return `${base}_${it.title}_${ymd(it.due)}`;
+}
+
+// ===== state =====
+const S = {
+  page: 'board', btype: 'topics', theme: 'dark', role: '市场负责人',
+  f: { brand: 'ALL', market: 'ALL', q: '' }, lf: { type: 'ALL', grp: 'ALL', mine: false },
+  todoTab: 'mine', tmode: 'series', actF: 'ALL',
+  sel: new Set(), multi: false, modal: null, drawer: null, dd: null, ddEdit: null, fv: {},
+  nr: { type: null, mode: 'single', csv: '', rows: null }, navClosed: {}
+};
+
+let items = [], topics = [], assets = [], acts = [];
+
+function mk(type, o) {
+  const it = Object.assign({ type, brand: 'ZM', reg: 'FSC', market: 'GLOBAL', langs: ['EN'], channel: '', owner: ME, execs: ['Felipe H.'], lead: 'Marcus L.', due: addDays(7), comp: false, back: false, reason: '', f: {}, log: [], notes: [] }, o);
+  it.id = uid(type === 'notice' ? 'N' : type === 'ads' ? 'A' : type === 'web' ? 'W' : type === 'landing' ? 'L' : 'S');
+  it.no = String(SEQ).padStart(3, '0');
+  if (!it.st) it.st = T[type].steps[0].k;
+  if (stepOf(it).t === 'parallel' && !it.sub) it.sub = { edit: 'doing', cover: 'doing' };
+  if (!it.sub) it.sub = { edit: 'doing', cover: 'doing' };
+  if (type === 'ads' && it.end) it.due = it.end;
+  it.log.push({ t: '12-0' + (2 + SEQ % 7) + ' 10:' + String(10 + SEQ % 40), m: T[type].social ? '从选题生成内容' : '提交需求', by: it.owner });
+  return it;
+}
+function mkTopic(o) { return Object.assign({ id: uid('T'), series: '痛点', tones: ['专业'], brand: 'ZM', market: 'GLOBAL', owner: ME, st: 'pending', reason: '', summary: '' }, o); }
+
+function seed() {
+  const t1 = mkTopic({ title: '为什么止损总是被打？', summary: '拆解止损被扫的三种常见原因，给出可执行的设置方法', series: '痛点', tones: ['专业', '数据驱动'], st: 'made' });
+  const t2 = mkTopic({ title: '连亏三次后，先别急着加仓', summary: '交易心态：识别报复性交易，给自己设一个冷静规则', series: '心理', tones: ['温暖'], market: 'LATAM', owner: 'Felipe H.', st: 'made' });
+  const t3 = mkTopic({ title: 'MT5 新手 5 分钟下单教程', summary: '从开仓到设置止盈止损，一步一步截图演示', series: '教学', tones: ['轻松'], st: 'made' });
+  const t4 = mkTopic({ title: '监管牌照到底保护了你什么', summary: '用 3 个问题讲清楚 FSC / ASIC / FMA 的区别', series: '权威', tones: ['专业'], market: 'ANZ', st: 'made' });
+  const t5 = mkTopic({ title: '黄金波动加剧时怎么控仓', summary: '波动率变大时，仓位和止损要跟着变', series: '痛点', tones: ['紧迫'], st: 'pending' });
+  const t6 = mkTopic({ title: '非农前要做的三件事', summary: '数据公布前的检查清单', series: '教学', tones: ['轻松'], market: 'KOREA', owner: 'Jiwoo K.', st: 'pending' });
+  const t7 = mkTopic({ title: '为什么交易员都在看美元指数', summary: '美元指数和黄金、欧元的关系', series: '权威', tones: ['数据驱动'], st: 'ok' });
+  const t8 = mkTopic({ title: '“再等等就回本”的心理陷阱', summary: '处置效应是什么，怎么避免', series: '心理', st: 'fail', reason: '和 11 月的选题重复，换个角度再提' });
+  const t9 = mkTopic({ title: '点差是怎么算的', summary: '用一笔真实交易算一遍点差成本', series: '教学', st: 'pending', market: 'VN', owner: 'Linh N.' });
+  topics = [t1, t2, t3, t4, t5, t6, t7, t8, t9];
+  const S_ = (type, tp, channel, st, o = {}) => mk(type, Object.assign({ title: tp.title, topic: tp.id, channel, st, market: tp.market, brand: tp.brand, comp: true, tones: tp.tones }, o));
+  items = [
+    S_('social_img', t1, 'Instagram', 'copy', { back: true, reason: '画面文案太长，封面只保留一句话', due: addDays(2) }),
+    S_('social_img', t1, 'Facebook', 'copyrev', { execs: ['Stephanie M.'], f: { reviewer: 'Marcus L.', doc: 'https://docs.google.com/d/fb-stoploss' } }),
+    S_('social_img', t2, 'Instagram', 'comp', { langs: ['PT'], execs: ['Vinicius T.'], due: addDays(1) }),
+    S_('social_img', t3, 'LinkedIn', 'design', { comp: false, due: addDays(4) }),
+    S_('social_img', t4, 'Instagram', 'final', { f: { img: 'https://figma.com/file/asic-ig', theme: '监管牌照科普' }, due: addDays(3) }),
+    S_('social_img', t4, 'Facebook', 'sched', { f: { theme: '监管牌照科普' } }),
+    S_('social_img', t2, 'Facebook', 'pub', { langs: ['ES'], postDate: addDays(0), f: { theme: '交易心态' } }),
+    S_('social_img', t3, 'Instagram', 'done', { postDate: addDays(-3), f: { postLink: 'https://instagram.com/p/mt5-101', theme: 'MT5 下单教程' } }),
+    S_('social_vid', t1, 'TikTok', 'copy', { execs: ['Daniel R.'], due: addDays(5) }),
+    S_('social_vid', t3, 'YouTube', 'copyrev', { comp: false, f: { reviewer: 'Marcus L.' } }),
+    S_('social_vid', t2, 'YouTube Shorts', 'rec', { langs: ['PT'], execs: ['Vinicius T.'], due: addDays(-1) }),
+    S_('social_vid', t3, 'TikTok', 'post', { execs: ['Felipe H.', 'Stephanie M.'], sub: { edit: 'doing', cover: 'review' }, f: { coverLink: 'https://figma.com/file/mt5-cover-v1' } }),
+    S_('social_vid', t4, 'YouTube', 'post', { execs: ['Daniel R.', 'Linh N.'], sub: { edit: 'done', cover: 'approved' } }),
+    S_('social_vid', t1, 'YouTube Shorts', 'final', { due: addDays(2) }),
+    S_('social_vid', t2, 'TikTok', 'done', { langs: ['ES'], postDate: addDays(-5), f: { postLink: 'https://tiktok.com/@zero/v/88', theme: '交易心态' } }),
+    mk('notice', { title: '入金到账提醒', channel: '邮件', langs: ['EN', 'ZH'], st: 'accept', execs: ['Linh N.'], due: addDays(6) }),
+    mk('notice', { title: '账户验证失败提醒', channel: 'App Push', st: 'fix', back: true, reason: '需要补充失败原因的分类，不然文案没法写', due: addDays(3) }),
+    mk('notice', { title: 'KYC 资料补充通知', channel: '站内信', st: 'copy', market: 'LATAM', langs: ['PT', 'ES'] }),
+    mk('notice', { title: '圣诞假期交易时间调整', channel: '邮件', st: 'confirm', langs: ['EN', 'ZH', 'KR'], due: addDays(2), f: { doc: 'https://docs.google.com/d/xmas-hours' } }),
+    mk('notice', { title: '新密码设置成功', channel: 'SMS', st: 'rev', due: addDays(4) }),
+    mk('notice', { title: '月度结单', channel: '邮件', st: 'comp', due: addDays(1) }),
+    mk('notice', { title: '保证金追缴提醒', channel: '邮件', st: 'local', langs: ['EN', 'PT', 'ES'], market: 'LATAM' }),
+    mk('notice', { title: '提现处理完成', channel: 'App Push', st: 'test', langs: ['EN'] }),
+    mk('notice', { title: '欢迎邮件 v2', channel: '邮件', st: 'done', due: addDays(-4) }),
+    mk('ads', { title: 'LATAM 黄金季 Meta 投放', channel: 'Meta', goal: '黄金季开户', market: 'LATAM', langs: ['PT', 'ES'], st: 'orderrev', start: addDays(5), end: addDays(35), budget: 12000, f: { orderLink: 'https://portal/ads/order/2291' } }),
+    mk('ads', { title: 'KOREA 新客 Google 搜索', channel: 'Google', goal: '新客注册', market: 'KOREA', langs: ['KR'], st: 'order', back: true, reason: '预算拆分不清楚，请按周列出', start: addDays(8), end: addDays(38), budget: 8000 }),
+    mk('ads', { title: 'ANZ 圣诞 KOL 合作', channel: 'KOL', goal: '品牌曝光', market: 'ANZ', st: 'run', start: addDays(-20), end: addDays(-1), budget: 5000, execs: ['Daniel R.'] }),
+    mk('ads', { title: 'GLOBAL 品牌词 TikTok', channel: 'TikTok Ads', goal: '品牌搜索', st: 'result', start: addDays(-40), end: addDays(-3), budget: 6000 }),
+    mk('ads', { title: 'VN 开户激励 Meta', channel: 'Meta', goal: '开户', market: 'VN', langs: ['VN'], st: 'done', start: addDays(-60), end: addDays(-30), budget: 4000, f: { spend: 3920, impr: 1840000, clicks: 26100, conv: 412, review: 'CPA 9.5 USD，低于目标；周末素材表现更好，下次周末加预算。' } }),
+    mk('web', { title: 'Spreads 页面点差更新', st: 'accept', execs: ['Stephanie M.'], due: addDays(3), f: { url: 'https://zeromarkets.com/pricing/spreads' } }),
+    mk('web', { title: 'Legal 文件替换', st: 'fix', back: true, reason: '附件版本不对，请上传 12 月版本的 PDF', due: addDays(2) }),
+    mk('web', { title: '交易时间页节假日安排', st: 'doing', due: addDays(1), langs: ['EN', 'ZH'] }),
+    mk('web', { title: 'Regulation 页面新增 FSC 说明', st: 'review', f: { link: 'https://staging.zeromarkets.com/regulation' } }),
+    mk('web', { title: 'Swap rates 月度更新', st: 'done', due: addDays(-2) }),
+    mk('landing', { title: '黄金季活动落地页', st: 'design', execs: ['Stephanie M.'], due: addDays(9) }),
+    mk('landing', { title: 'KR 新客注册页', st: 'confirm', market: 'KOREA', langs: ['KR'], f: { designLink: 'https://figma.com/file/kr-signup' } }),
+    mk('landing', { title: 'LATAM 交易大赛', st: 'trans', market: 'LATAM', langs: ['EN', 'PT', 'ES'], due: addDays(6) }),
+    mk('landing', { title: 'Copy Trading 介绍页', st: 'dev', execs: ['Daniel R.'], due: addDays(-2) }),
+    mk('landing', { title: '圣诞赠金活动页', st: 'check', f: { stage: 'https://staging.zeromarkets.com/xmas' }, due: addDays(1) }),
+    mk('landing', { title: 'Autochartist 工具页', st: 'done', due: addDays(-6) })
+  ];
+  items.filter(i => i.type === 'social_img' && ['sched', 'pub', 'done'].includes(i.st)).forEach(i => addAsset(i, true));
+  addAsset(items.find(i => i.type === 'social_vid' && i.st === 'done'), true);
+  acts = [
+    { t: '12-10 13:48', to: 'Marcus L.', msg: '「为什么止损总是被打？」Facebook 图文已提交文案审核', id: items[1].id },
+    { t: '12-10 11:20', to: 'Amber', msg: '「账户验证失败提醒」被执行人反馈退回：需要补充失败原因的分类', id: items.find(i => i.title === '账户验证失败提醒').id },
+    { t: '12-10 09:05', to: COMP_NAME, msg: '「月度结单」进入合规审核', id: items.find(i => i.title === '月度结单').id },
+    { t: '12-09 18:32', to: 'Amber', msg: '「ANZ 圣诞 KOL 合作」投放周期已结束，请提醒执行人标记结束并填写效果', id: items.find(i => i.title === 'ANZ 圣诞 KOL 合作').id },
+    { t: '12-09 16:10', to: 'Felipe H.', msg: '选题「连亏三次后，先别急着加仓」审核通过' }
+  ];
+}
+
+function addAsset(it, silent) {
+  if (!it) return;
+  const theme = it.f.theme || it.title;
+  assets.unshift({ id: uid('M'), theme, name: nameOf(it), kind: it.type === 'social_vid' ? '视频 + 封面' : '设计图', market: it.market, channel: it.channel, item: it.id, t: silent ? '12-0' + (3 + SEQ % 6) : '12-10' });
+}
+
+// ===== transitions =====
+function log(it, m, by) { it.log.push({ t: now(), m, by: by || ME }); }
+function notify(to, msg, it) { if (!to) return; acts.unshift({ t: now(), to, msg, id: it && it.id }); }
+let lastNotified = [];
+function arrive(it, msg) {
+  const s = stepOf(it);
+  log(it, msg);
+  let to;
+  if (s.t === 'done') to = it.owner;
+  else if (s.t === 'parallel') to = it.execs.join('、');
+  else to = actorName(it, s.a);
+  notify(to, `「${it.title}」${msg} → 现在：${s.n}`, it);
+  lastNotified.push(to);
+}
+function moveTo(it, k, msg) {
+  it.st = resolve(it, k);
+  const s = stepOf(it);
+  if (s.t === 'parallel') it.sub = { edit: 'doing', cover: 'doing' };
+  arrive(it, msg);
+}
+function doPass(it) {
+  const s = stepOf(it);
+  if (s.k === 'final') addAsset(it);
+  it.back = false; it.reason = '';
+  moveTo(it, s.pass, `${s.n}${s.passL ? '：' + s.passL : '通过'}`);
+  if (s.k === 'final') notify(it.owner, `「${it.title}」的素材已按主题「${it.f.theme || it.title}」进入素材库`, it);
+}
+function doReject(it, reason, redo) {
+  const s = stepOf(it); const to = rejOf(it, s);
+  it.reason = reason;
+  if (to === s.k) { it.back = true; log(it, `${s.n}：${s.rejL || '退回'}（${reason}）`); notify(it.execs.join('、'), `「${it.title}」${s.rejL || '退回'}：${reason}`, it); lastNotified.push(it.execs.join('、')); return; }
+  it.back = true;
+  if (it.type === 'social_vid' && to === 'post') {
+    it.st = 'post';
+    it.sub = { edit: redo === 'cover' ? 'done' : 'doing', cover: redo === 'edit' ? 'done' : 'doing' };
+    arrive(it, `Final Approval 退回（${redo === 'edit' ? '剪辑' : redo === 'cover' ? '封面' : '剪辑和封面'}）：${reason}`);
+    return;
+  }
+  it.st = to; arrive(it, `${s.n}${s.rejL ? '：' + s.rejL : '退回'}：${reason}`);
+}
+function doSubmit(it, vals) {
+  const s = stepOf(it);
+  Object.keys(vals).forEach(k => { if (k !== 'note') it.f[k] = vals[k]; });
+  if (vals.postDate) it.postDate = vals.postDate;
+  if (vals.note) it.notes.push({ t: now(), m: vals.note });
+  it.back = false; it.reason = '';
+  moveTo(it, s.pass, s.btn + (vals.note ? `（修改说明：${vals.note}）` : ''));
+}
+function subCheck(it) { if (it.sub.edit === 'done' && it.sub.cover === 'done') moveTo(it, 'final', '剪辑和封面都已完成，提交 Final Approval'); }
+function fieldsFor(it, s) { return (s.f || []).filter(f => (!f.when || f.when(it)) && (!f.backOnly || it.back)); }
+
+const ST_TOPIC = { copy: '制作中', copyrev: '制作中', comp: '制作中', design: '设计中', rec: '录制中', post: '后期中', final: '待终审', sched: '待排期', pub: '发布中', done: '已发布' };
+const ORDER_T = ['copy', 'copyrev', 'comp', 'design', 'rec', 'post', 'final', 'sched', 'pub', 'done'];
+function topicStatus(tp) {
+  if (tp.st !== 'made') return { pending: '待审核', ok: '已通过', fail: '未通过' }[tp.st];
+  const its = items.filter(i => i.topic === tp.id); if (!its.length) return '已通过';
+  const mn = its.reduce((m, i) => Math.min(m, ORDER_T.indexOf(i.st)), 99);
+  return ST_TOPIC[ORDER_T[mn]];
+}
+
+// ===== helpers =====
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const byId = id => items.find(i => i.id === id);
+const tById = id => topics.find(t => t.id === id);
+const ini = n => (n || '?').replace(/[^A-Za-z一-龥 ]/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const av = n => `<span class="av ${n === ME ? 'me' : ''}" title="${esc(n)}">${esc(ini(n))}</span>`;
+const IC = {
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  flag: '<path d="M4 22V4a1 1 0 0 1 1-1h11l-2 5 2 5H5"/>',
+  kanban: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 5-7"/>',
+  wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="16" cy="14" r="1"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', upload: '<path d="M12 3v12M7 8l5-5 5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+  download: '<path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>', chev: '<path d="m6 9 6 6 6-6"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>', bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', sel: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  mega: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>', globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>', video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8z"/>',
+  bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'
+};
+const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const LOGO = `<svg width="46" height="31" viewBox="0 0 132 88" fill="none"><path d="M21.8838 87.5253H109.378V0.03125H21.8838V87.5253ZM91.9008 70.0052H39.3938V64.1582L61.3418 34.9972H39.3938V17.5192H91.9008V23.3983L70.0378 52.5312H91.9008V70.0052Z" fill="var(--logo)"/><path d="M70.0269 52.529H91.9009L131.301 0H109.421L70.0269 52.529Z" fill="#00B955"/><path d="M61.289 35.0293H39.394L0 87.5583H21.884L61.289 35.0293Z" fill="#00B955"/></svg>`;
+
+function stColor(it) { const s = stepOf(it); if (s.t === 'done') return 'var(--brand-s)'; if (it.back) return 'var(--bad)'; if (s.a === 'comp') return 'var(--comp)'; if (s.t === 'review') return 'var(--rev)'; return 'var(--work)'; }
+function stChip(it) { const s = stepOf(it); return `<span class="chip" style="color:${stColor(it)}"><i></i>${esc(s.n)}${it.back && s.t !== 'done' ? ' · 被退回' : ''}</span>`; }
+function dueH(it) { if (stepOf(it).t === 'done') return `<span class="due">已完成</span>`; const d = dleft(it.due); if (d === null) return ''; return `<span class="due ${d < 0 ? 'bad' : d <= 3 ? 'warn' : ''}">${d < 0 ? '逾期 ' + (-d) + ' 天' : d === 0 ? '今天到期' : 'D-' + d}</span>`; }
+function chanOf(it) { return T[it.type].social ? it.channel : it.type === 'notice' ? it.channel : it.type === 'ads' ? it.channel : T[it.type].short; }
+
+function fitems() {
+  const f = S.f, q = f.q.trim().toLowerCase();
+  return items.filter(i => (f.brand === 'ALL' || i.brand === f.brand) && (f.market === 'ALL' || i.market === f.market) && (!q || (i.title + nameOf(i)).toLowerCase().includes(q)));
+}
+
+// ===== editable dropdown + fields =====
+function ddH(k, src, multi, ph) {
+  const v = S.fv[k]; const vals = multi ? (v || []) : (v ? [v] : []);
+  const open = S.dd === k;
+  let h = `<div class="dd" data-ddw="${k}"><button type="button" class="ddb" data-a="ddOpen" data-k="${k}">${vals.length ? (multi ? vals.map(x => `<span class="tag">${esc(x)}</span>`).join('') : esc(vals[0])) : `<span class="ph2">${esc(ph || '请选择')}</span>`}</button>`;
+  if (open) {
+    h += `<div class="ddp">`;
+    OPT[src].forEach(o => {
+      if (S.ddEdit && S.ddEdit.k === k && S.ddEdit.v === o) {
+        h += `<div class="dded"><input class="inp" id="ddEditIn" value="${esc(o)}"><button class="btn sm pri" data-a="ddSave" data-k="${k}" data-src="${src}" data-v="${esc(o)}">保存</button><button class="btn sm danger" data-a="ddDel" data-k="${k}" data-src="${src}" data-v="${esc(o)}">删除</button></div>`;
+      } else {
+        const on = vals.includes(o);
+        h += `<div class="ddo ${on ? 'on' : ''}" data-a="ddPick" data-k="${k}" data-v="${esc(o)}" data-m="${multi ? 1 : ''}" data-src="${src}">${multi ? `<span class="ck">${on ? ic('check', 12) : ''}</span>` : ''}${esc(o)}${canAdmin() ? '<span class="ed">双击编辑</span>' : ''}</div>`;
+      }
+    });
+    if (canAdmin()) h += `<div class="ddadd"><input class="inp" id="ddNew" placeholder="新增${esc(OPT_LABEL[src] || '选项')}"><button class="btn sm sec" data-a="ddAdd" data-k="${k}" data-src="${src}" data-m="${multi ? 1 : ''}">${ic('plus', 14)}添加</button></div>`;
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+function fieldH(f) {
+  const v = S.fv[f.k] ?? '';
+  let inner;
+  if (f.type === 'textarea') inner = `<textarea class="inp" data-fv="${f.k}" placeholder="${esc(f.ph || '')}">${esc(v)}</textarea>`;
+  else if (f.type === 'dd') inner = ddH(f.k, f.opts, f.multi, f.ph);
+  else if (f.type === 'seg') inner = `<div class="seg sm">${f.opts.map(o => `<button type="button" class="${v === o ? 'on' : ''}" data-a="fvSet" data-k="${f.k}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  else if (f.type === 'toggle') inner = `<span class="tg ${v ? 'on' : ''}" data-a="tgl" data-k="${f.k}"><span class="sw"></span>${esc(f.tl || '')}</span>`;
+  else if (f.type === 'file') inner = `<input class="inp" type="file" data-file="${f.k}" accept="${f.accept || ''}" style="padding-top:6px">`;
+  else inner = `<input class="inp" type="${f.type === 'url' ? 'url' : f.type || 'text'}" data-fv="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph || '')}">`;
+  return `<div class="fld"><label>${esc(f.l)}${f.req ? '<span class="req">*</span>' : ''}</label>${inner}${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ''}</div>`;
+}
+function missing(fields) { return fields.filter(f => f.req && (S.fv[f.k] == null || S.fv[f.k] === '' || (Array.isArray(S.fv[f.k]) && !S.fv[f.k].length))).map(f => f.l); }
+
+// ===== layout =====
+const NAV = [['My Tasks', 'list', [['todo', 'To Do List'], ['activity', 'Activity History']]], ['Influencer Management', 'users', [['x1', 'Influencers']]], ['Campaign Management', 'flag', [['x2', 'Campaigns']]], ['Task Management', 'kanban', [['board', 'Task Board'], ['list', 'Task List']]], ['Reporting', 'chart', [['x3', 'Marketing Dashboard']]], ['Budget Management', 'wallet', [['x4', 'My Applications'], ['x5', 'All Budget Applications']]], ['Ads Library', 'image', [['x6', 'Creatives'], ['assets', 'Asset Library']]]];
+const PAGE_NAME = { todo: 'To Do List', activity: 'Activity History', board: 'Task Board', list: 'Task List', new: '新建需求', assets: 'Asset Library' };
+function sideH() {
+  const todoN = items.filter(needsMe).length + (canAct('lead') ? topics.filter(t => t.st === 'pending').length : 0);
+  return `<aside class="side"><div class="logo">${LOGO}<div class="tx">ZERO Markets<small>Marketing Portal</small></div></div>${NAV.map(([g, i, subs]) => {
+    const closed = S.navClosed[g];
+    return `<button class="ng ${closed ? 'closed' : ''}" data-a="navg" data-k="${g}">${ic(i)}${g}<span class="cv">${ic('chev', 16)}</span></button>${closed ? '' : subs.map(([k, n]) => `<button class="ni ${S.page === k || (k === 'list' && S.page === 'new') ? 'on' : ''}" data-a="nav" data-k="${k}">${n}${k === 'todo' && todoN ? `<span class="cnt">${todoN}</span>` : ''}</button>`).join('')}`;
+  }).join('')}</aside>`;
+}
+function topH() {
+  const g = NAV.find(n => n[2].some(s => s[0] === S.page || (S.page === 'new' && s[0] === 'list')));
+  return `<div class="top"><div class="crumb">${g ? esc(g[0]) + ' / ' : ''}<b>${esc(PAGE_NAME[S.page] || (g ? g[2].find(s => s[0] === S.page)[1] : ''))}</b></div><div class="sp"></div>
+  <span class="muted small">演示角色</span><select class="rolesel" data-c="role">${ROLES.map(r => `<option ${r === S.role ? 'selected' : ''}>${r}</option>`).join('')}</select>
+  <button class="ib" data-a="theme" title="切换${S.theme === 'dark' ? '浅色' : '深色'}模式">${ic(S.theme === 'dark' ? 'sun' : 'moon', 19)}</button>
+  <span class="who">${av(ME)}${ME}</span></div>`;
+}
+function headH(over, title, desc, right = '') { return `<div class="ph"><div class="l"><div class="over">${esc(over)}</div><h1>${esc(title)}</h1>${desc ? `<div class="desc">${desc}</div>` : ''}</div>${right}</div>`; }
+
+// ===== tables =====
+function itemTable(list, opts = {}) {
+  if (!list.length) return `<div class="card empty" style="padding:40px">${opts.empty || '没有内容'}</div>`;
+  const ids = list.map(i => i.id); const all = ids.every(id => S.sel.has(id));
+  return `<div class="card" style="overflow:auto"><table class="tbl"><thead><tr><th style="width:40px"><input type="checkbox" data-a="selAll" data-ids="${ids.join(',')}" ${all ? 'checked' : ''}></th><th>内容</th><th>类型</th><th>当前环节</th><th>当前处理人</th><th>市场</th><th>截止</th>${opts.quick ? '<th></th>' : ''}</tr></thead><tbody>${list.map(i => {
+    const s = stepOf(i);
+    let q = '';
+    if (opts.quick && needsMe(i)) {
+      if (s.t === 'review') q = `<button class="btn sm pri" data-a="qpass" data-id="${i.id}">${esc(s.passL || '通过')}</button> <button class="btn sm sec" data-a="qrej" data-id="${i.id}">${esc(s.rejL || '退回')}</button>`;
+      else q = `<button class="btn sm sec" data-a="open" data-id="${i.id}">去处理</button>`;
+    }
+    return `<tr class="${S.sel.has(i.id) ? 'on' : ''}" data-a="open" data-id="${i.id}"><td data-a="sel" data-id="${i.id}"><input type="checkbox" data-a="sel" data-id="${i.id}" ${S.sel.has(i.id) ? 'checked' : ''}></td><td><div class="ttl">${esc(i.title)}</div><div class="mono">${esc(nameOf(i))}</div></td><td>${esc(T[i.type].n)}<div class="small muted">${esc(chanOf(i))}</div></td><td>${stChip(i)}</td><td>${esc(handler(i))}</td><td>${esc(i.market)}</td><td>${dueH(i)}</td>${opts.quick ? `<td style="white-space:nowrap">${q}</td>` : ''}</tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+
+// ===== pages =====
+function pageTodo() {
+  const mine = items.filter(needsMe);
+  const soon = mine.filter(i => { const d = dleft(i.due); return d !== null && d <= 3; });
+  const backs = items.filter(i => i.back && i.owner === ME && stepOf(i).t !== 'done');
+  const myComp = items.filter(i => i.st === 'comp' && (i.owner === ME || i.execs.includes(ME)));
+  const pendT = canAct('lead') ? topics.filter(t => t.st === 'pending') : [];
+  const tabs = [['mine', '待我处理', mine.length + pendT.length], ['sub', '我提交的', items.filter(i => i.owner === ME).length], ['comp', '合规审核', items.filter(i => i.st === 'comp').length]];
+  let body = '';
+  if (S.todoTab === 'mine') {
+    body = (pendT.length ? `<div class="gh"><h3>选题待审核</h3><span class="n">${pendT.length} 条</span></div>${topicCards(pendT)}<div class="gh"><h3>内容 / 需求</h3><span class="n">${mine.length} 条</span></div>` : '') + itemTable(mine, { quick: 1, empty: `当前角色「${S.role}」没有待处理的事项。可以在右上角切换演示角色。` });
+  } else if (S.todoTab === 'sub') {
+    body = itemTable(items.filter(i => i.owner === ME));
+  } else {
+    if (S.role === '合规') body = `<div class="info">${ic('info')}<div>合规审核只有合规角色可以操作。可以多选后批量通过或退回，退回需要写原因。</div></div>` + itemTable(items.filter(i => i.st === 'comp'), { quick: 1 });
+    else body = `<div class="card" style="padding:28px"><div class="over">只读</div><h2 style="margin:10px 0 6px">你名下有 ${myComp.length} 条内容在合规审核中</h2><div class="muted" style="margin-bottom:14px">合规审核只有合规可以操作，这里只显示数量和名称，方便你跟进。</div>${myComp.map(i => `<div style="padding:8px 0;border-top:1px solid var(--line)" class="small"><span style="color:var(--h);font-weight:600">${esc(i.title)}</span> <span class="muted">· ${esc(T[i.type].n)} · ${esc(chanOf(i))}</span></div>`).join('') || '<div class="muted small">暂无</div>'}</div>`;
+  }
+  return headH('My tasks', 'To Do List', `按当前演示角色「${esc(S.role)}」显示需要你处理的事项。勾选多条可以批量通过、退回、修改或导出。`, `<button class="btn pri" data-a="nav" data-k="new">${ic('plus', 16)}新建需求</button>`) +
+    `<div class="stats"><div class="card stat hl"><div class="k">待我处理</div><div class="v">${mine.length + pendT.length}</div></div><div class="card stat"><div class="k">3 天内到期</div><div class="v">${soon.length}</div></div><div class="card stat"><div class="k">我提交的被退回</div><div class="v">${backs.length}</div></div><div class="card stat"><div class="k">我名下合规审核中</div><div class="v">${myComp.length}</div></div></div>` +
+    `<div class="bar"><div class="seg">${tabs.map(([k, n, c]) => `<button class="${S.todoTab === k ? 'on' : ''}" data-a="todoTab" data-k="${k}">${n}<span class="n">${c}</span></button>`).join('')}</div></div>` + body;
+}
+
+function pageActivity() {
+  const list = acts.filter(a => S.actF === 'ALL' || a.to.includes(ME));
+  return headH('My tasks', 'Activity History', '流程中的每一次流转都会通过 <b style="color:var(--h)">邮件 + 站内信</b> 通知下一个处理人。点击一条可以打开对应内容。') +
+    `<div class="bar"><div class="seg"><button class="${S.actF === 'ALL' ? 'on' : ''}" data-a="actF" data-k="ALL">全部</button><button class="${S.actF === 'ME' ? 'on' : ''}" data-a="actF" data-k="ME">发给我的</button></div></div>
+    <div class="card">${list.map(a => `<div class="notice" ${a.id ? `data-a="open" data-id="${a.id}"` : ''}><div class="ico">${ic('bell', 17)}</div><div style="flex:1"><div class="m1">${esc(a.msg)}</div><div class="small muted" style="margin-top:4px">发送给 ${esc(a.to)} · <span class="tag">${ic('mail', 11)} 邮件</span><span class="tag">站内信</span></div></div><div class="small muted">${esc(a.t)}</div></div>`).join('') || '<div class="empty">暂无</div>'}</div>`;
+}
+
+function filterBar(extra = '') {
+  return `<select class="sel" data-c="fbrand"><option value="ALL">全部品牌</option>${OPT.brand.map(b => `<option ${S.f.brand === b ? 'selected' : ''}>${b}</option>`).join('')}</select>
+  <select class="sel" data-c="fmarket"><option value="ALL">全部市场</option>${OPT.market.map(b => `<option ${S.f.market === b ? 'selected' : ''}>${b}</option>`).join('')}</select>
+  <input class="search" data-c="fq" placeholder="搜索标题或命名" value="${esc(S.f.q)}">${extra}`;
+}
+
+function pageBoard() {
+  const segs = [['topics', '选题库', topics.length], ...TYPE_KEYS.map(k => [k, T[k].n, items.filter(i => i.type === k && stepOf(i).t !== 'done').length])];
+  let body;
+  if (S.btype === 'topics') body = topicsView();
+  else body = kanban(S.btype);
+  return headH('Task management', 'Task Board', '按类型看每条内容走到了哪一步。卡片可以拖到下一步，或从审核环节拖回上一步（等于退回）。打开「多选」后可以批量操作。', `<button class="btn pri" data-a="nav" data-k="new">${ic('plus', 16)}新建需求</button>`) +
+    `<div class="bar"><div class="seg">${segs.map(([k, n, c]) => `<button class="${S.btype === k ? 'on' : ''}" data-a="btype" data-k="${k}">${n}<span class="n">${c}</span></button>`).join('')}</div></div>
+    <div class="bar">${filterBar()}<span class="sp" style="flex:1"></span>${S.btype === 'topics' ? '' : `<button class="btn ${S.multi ? 'pri' : 'sec'}" data-a="multi">${ic('sel', 16)}${S.multi ? '退出多选' : '多选'}</button>`}</div>` + body;
+}
+
+function kanban(type) {
+  const list = fitems().filter(i => i.type === type);
+  const cols = T[type].steps;
+  return `<div class="kb">${cols.map(c => {
+    const its = list.filter(i => i.st === c.k);
+    const col = c.t === 'done' ? 'var(--brand)' : c.a === 'comp' ? 'var(--comp)' : c.t === 'review' ? 'var(--rev)' : 'var(--work)';
+    const cond = c.k === 'comp' && T[type].social ? '开启合规时' : c.skip ? (c.k === 'tpl' ? '仅邮件' : '仅多语言') : '';
+    return `<div class="kc" data-col="${c.k}"><div class="kh"><i style="background:${col}"></i><div>${esc(c.n)}<span class="who2">${c.t === 'done' ? '完成' : esc(c.t === 'parallel' ? '执行人 · 市场负责人' : ACT[c.a])}${cond ? ' · ' + cond : ''}</span></div><span class="n">${its.length}</span></div>${its.map(cardH).join('') || '<div class="empty">—</div>'}<div class="dhint">拖到这里</div></div>`;
+  }).join('')}</div>`;
+}
+function cardH(i) {
+  const s = stepOf(i); const sel = S.sel.has(i.id);
+  let sub = '';
+  if (s.t === 'parallel') sub = `<div class="sub">剪辑 ${i.sub.edit === 'done' ? '✓' : '进行中'} · 封面 ${{ doing: '设计中', review: '待审核', approved: '待上传定稿', done: '✓' }[i.sub.cover]}</div>`;
+  return `<div class="it ${sel ? 'sel' : ''}" draggable="true" data-drag="${i.id}" data-a="card" data-id="${i.id}">${S.multi ? `<input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1">` : ''}<div class="r1">${esc(chanOf(i))} · ${esc(i.market)} · ${esc(i.langs.join('/'))}${S.multi ? '' : dueH(i)}</div><div class="t">${esc(i.title)}</div>${i.back && s.t !== 'done' ? `<div class="back">被退回：${esc(i.reason)}</div>` : ''}${sub}<div class="r3">${av(s.t === 'done' ? i.owner : s.a === 'owner' ? i.owner : s.a === 'lead' ? (i.f.reviewer || i.lead) : s.a === 'comp' ? COMP_NAME : i.execs[0])}<span>${esc(handler(i))}</span>${needsMe(i) ? '<span class="tag g" style="margin:0 0 0 auto">待我处理</span>' : ''}</div></div>`;
+}
+
+function topicCards(list) {
+  if (!list.length) return '<div class="card empty" style="padding:30px">没有选题</div>';
+  return `<div class="tgrid">${list.map(tp => {
+    const st = topicStatus(tp); const sel = S.sel.has(tp.id);
+    const its = items.filter(i => i.topic === tp.id);
+    const c = tp.st === 'fail' ? 'var(--bad)' : tp.st === 'pending' ? 'var(--rev)' : st === '已发布' ? 'var(--brand-s)' : 'var(--work)';
+    let acts = '';
+    if (tp.st === 'pending' && canAct('lead')) acts = `<button class="btn sm pri" data-a="tpass" data-id="${tp.id}">通过</button><button class="btn sm sec" data-a="tfail" data-id="${tp.id}">不通过</button>`;
+    if (tp.st === 'ok' || tp.st === 'made') acts = `<button class="btn sm ${tp.st === 'ok' ? 'pri' : 'sec'}" data-a="gen" data-id="${tp.id}" ${tp.st === 'made' ? 'disabled' : ''}>${tp.st === 'made' ? '已生成内容' : '生成内容'}</button>`;
+    return `<div class="card topic ${sel ? 'sel' : ''}"><input type="checkbox" data-a="sel" data-id="${tp.id}" ${sel ? 'checked' : ''}><span class="chip" style="color:${c}"><i></i>${esc(st)}</span><h3>${esc(tp.title)}</h3><div class="sum">${esc(tp.summary)}</div>${tp.st === 'fail' ? `<div class="warnbox"><b>未通过：</b>${esc(tp.reason)}</div>` : ''}<div><span class="tag g">${esc(tp.series)}</span>${(tp.tones || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div><div class="ft">${av(tp.owner)}<span class="small muted">${esc(tp.owner)} · ${esc(tp.brand)} · ${esc(tp.market)}${its.length ? ' · ' + its.length + ' 条内容' : ''}</span><span style="flex:1"></span>${acts}</div></div>`;
+  }).join('')}</div>`;
+}
+function topicsView() {
+  const f = S.f, q = f.q.trim();
+  const list = topics.filter(t => (f.brand === 'ALL' || t.brand === f.brand) && (f.market === 'ALL' || t.market === f.market) && (!q || t.title.includes(q)));
+  const modes = [['series', '按系列'], ['status', '按状态'], ['form', '按形式'], ['all', '全部']];
+  let groups;
+  if (S.tmode === 'series') groups = OPT.series.map(s => [s, list.filter(t => t.series === s)]);
+  else if (S.tmode === 'status') { const sts = ['待审核', '已通过', '制作中', '设计中', '录制中', '后期中', '待终审', '待排期', '发布中', '已发布', '未通过']; groups = sts.map(s => [s, list.filter(t => topicStatus(t) === s)]); }
+  else if (S.tmode === 'form') { const fm = t => { const ty = [...new Set(items.filter(i => i.topic === t.id).map(i => T[i.type].short))]; return ty.length ? ty.join(' + ') : '还没生成内容'; }; const keys = [...new Set(list.map(fm))]; groups = keys.map(k => [k, list.filter(t => fm(t) === k)]); }
+  else groups = [['全部选题', list]];
+  return `<div class="bar"><div class="seg sm">${modes.map(([k, n]) => `<button class="${S.tmode === k ? 'on' : ''}" data-a="tmode" data-k="${k}">${n}</button>`).join('')}</div><span style="flex:1"></span><button class="btn sec" data-a="newTopic">${ic('plus', 16)}新增选题</button></div>
+  <div class="info">${ic('info')}<div>选题由负责人新增，市场负责人审核。不通过要写原因，选题留在库里。通过后点「生成内容」选择形式、渠道和执行人；生成后按钮会置灰，选题状态跟着内容自动变化。勾选多个选题可以批量通过、不通过或删除。</div></div>` +
+    groups.filter(g => g[1].length).map(([g, ls]) => `<div class="gh"><h3>${esc(g)}</h3><span class="n">${ls.length}</span></div>${topicCards(ls)}`).join('');
+}
+
+function pageList() {
+  const L = S.lf;
+  const grp = i => { const s = stepOf(i); if (s.t === 'done') return 'done'; if (i.back) return 'back'; if (s.t === 'review' || s.t === 'parallel' && i.sub.cover === 'review') return 'rev'; return 'work'; };
+  const list = fitems().filter(i => (L.type === 'ALL' || i.type === L.type) && (L.grp === 'ALL' || grp(i) === L.grp) && (!L.mine || i.owner === ME || i.execs.includes(ME)));
+  const grps = [['ALL', '全部'], ['work', '进行中'], ['rev', '审核中'], ['back', '被退回'], ['done', '已完成']];
+  return headH('Task management', 'Task List', '所有类型的需求和内容都在这里。勾选后可以批量通过 / 推进、退回、修改执行人和截止日、导出或删除。', `<button class="btn sec" data-a="newBulk">${ic('upload', 16)}批量导入</button><button class="btn pri" data-a="nav" data-k="new">${ic('plus', 16)}新建需求</button>`) +
+    `<div class="bar"><select class="sel" data-c="ltype"><option value="ALL">全部类型</option>${TYPE_KEYS.map(k => `<option value="${k}" ${L.type === k ? 'selected' : ''}>${T[k].n}</option>`).join('')}</select>${filterBar()}<span class="tg ${L.mine ? 'on' : ''}" data-a="lmine"><span class="sw"></span>只看和我有关的</span></div>
+    <div class="bar"><div class="seg sm">${grps.map(([k, n]) => `<button class="${L.grp === k ? 'on' : ''}" data-a="lgrp" data-k="${k}">${n}</button>`).join('')}</div><span class="muted small">共 ${list.length} 条</span></div>` + itemTable(list);
+}
+
+const NEW_TYPES = [
+  ['topic', '社媒内容', '先新增选题，市场负责人审核通过后再生成图文或视频', 'bulb'],
+  ['notice', '系统通知', '邮件 / 站内信 / SMS / App Push', 'bell'],
+  ['ads', '投放', '提交投放工单，投放结束后回填效果和复盘', 'mega'],
+  ['web', '网站内容更新', '官网页面内容、数据更新', 'globe'],
+  ['landing', '落地页', '活动页、注册页等新页面', 'layout'],
+  ['mkt', '营销邮件', '流程待和相关团队确认', 'mail', 1],
+  ['course', '线上教程', '流程待和相关团队确认', 'video', 1],
+  ['kol', 'KOL 合作 / 活动物料', '暂不纳入', 'users', 1]
+];
+const base4 = [{ k: 'brand', l: '品牌', type: 'dd', opts: 'brand', req: 1 }, { k: 'reg', l: '监管', type: 'dd', opts: 'reg', req: 1 }, { k: 'market', l: '市场', type: 'dd', opts: 'market', req: 1 }, { k: 'langs', l: '语言', type: 'dd', opts: 'lang', multi: 1, req: 1, hint: '选择多个语言时会自动加上翻译 / Local 环节' }];
+const NEWF = {
+  topic: [{ k: 'title', l: '选题标题', type: 'text', req: 1 }, { k: 'summary', l: '选题概要', type: 'textarea', req: 1 }, { k: 'series', l: '系列', type: 'dd', opts: 'series', req: 1 }, { k: 'tones', l: '定调标签', type: 'dd', opts: 'tone', multi: 1 }, { k: 'brand', l: '品牌', type: 'dd', opts: 'brand', req: 1 }, { k: 'market', l: '市场', type: 'dd', opts: 'market', req: 1 }],
+  notice: [{ k: 'title', l: '通知名称', type: 'text', req: 1, ph: '例如：入金到账提醒' }, { k: 'channel', l: '通知渠道', type: 'dd', opts: 'nChannel', req: 1, hint: '邮件会多一步「制作邮件模板」（固定模板）' }, { k: 'bg', l: '通知背景', type: 'textarea', req: 1, ph: '在什么场景下触发，为什么要新增' }, { k: 'content', l: '需要涵盖的内容', type: 'textarea', req: 1 }, ...base4, { k: 'due', l: '期望上线日期', type: 'date', req: 1 }, { k: 'exec', l: '执行人', type: 'dd', opts: 'exec', req: 1 }],
+  ads: [{ k: 'title', l: '投放名称', type: 'text', req: 1 }, { k: 'channel', l: '投放渠道', type: 'dd', opts: 'aChannel', req: 1 }, { k: 'goal', l: '投放目标', type: 'text', req: 1, ph: '例如：开户、入金、品牌曝光' }, { k: 'budget', l: '预算（USD）', type: 'number', req: 1 }, { k: 'start', l: '开始日期', type: 'date', req: 1 }, { k: 'end', l: '结束日期', type: 'date', req: 1 }, { k: 'orderLink', l: '投放工单链接（现有工单）', type: 'url', req: 1 }, ...base4, { k: 'lead', l: '审核人', type: 'dd', opts: 'lead', req: 1 }, { k: 'exec', l: '执行人', type: 'dd', opts: 'exec', req: 1 }],
+  web: [{ k: 'title', l: '更新内容标题', type: 'text', req: 1 }, { k: 'url', l: '页面 URL', type: 'url', req: 1 }, { k: 'content', l: '需要更新的内容', type: 'textarea', req: 1 }, ...base4, { k: 'due', l: '期望完成日期', type: 'date', req: 1 }, { k: 'exec', l: '执行人', type: 'dd', opts: 'exec', req: 1 }],
+  landing: [{ k: 'title', l: '页面名称', type: 'text', req: 1 }, { k: 'goal', l: '页面目标', type: 'textarea', req: 1 }, { k: 'ref', l: '参考链接', type: 'url' }, ...base4, { k: 'due', l: '期望上线日期', type: 'date', req: 1 }, { k: 'exec', l: '设计 / 执行人', type: 'dd', opts: 'exec', req: 1 }]
+};
+const CSV_HEAD = {
+  topic: ['选题标题', '选题概要', '系列', '品牌', '市场'],
+  notice: ['通知名称', '通知渠道', '品牌', '监管', '市场', '语言', '期望上线日期', '执行人'],
+  ads: ['投放名称', '投放渠道', '投放目标', '预算', '开始日期', '结束日期', '品牌', '监管', '市场', '语言', '执行人'],
+  web: ['更新内容标题', '页面URL', '品牌', '监管', '市场', '语言', '期望完成日期', '执行人'],
+  landing: ['页面名称', '品牌', '监管', '市场', '语言', '期望上线日期', '执行人']
+};
+function pageNew() {
+  const N = S.nr;
+  const modeSeg = `<div class="seg"><button class="${N.mode === 'single' ? 'on' : ''}" data-a="nrMode" data-k="single">单条新建</button><button class="${N.mode === 'bulk' ? 'on' : ''}" data-a="nrMode" data-k="bulk">批量导入</button></div>`;
+  const cards = `<div class="types">${NEW_TYPES.map(([k, n, d, i, off]) => `<button class="tcard ${N.type === k ? 'on' : ''} ${off ? 'off' : ''}" ${off ? '' : `data-a="nrType" data-k="${k}"`}><div class="ic">${ic(i, 20)}</div><h3>${esc(n)}</h3><div class="small muted">${esc(d)}</div></button>`).join('')}</div>`;
+  let form = '';
+  if (N.type && N.mode === 'single') {
+    const fs = NEWF[N.type];
+    form = `<div class="card" style="padding:24px;margin-top:20px;max-width:820px"><div class="over">${N.type === 'topic' ? '新增选题' : '填写需求单'}</div><h2 style="margin:8px 0 4px">${esc(NEW_TYPES.find(t => t[0] === N.type)[1])}</h2><div class="muted small" style="margin-bottom:18px">需求人：${ME}（提交人即负责人）${N.type === 'notice' ? ' · 系统通知固定走合规审核，需求单上不再设置合规开关' : ''}</div>
+    <div class="grid2">${fs.map(f => `<div style="${f.type === 'textarea' ? 'grid-column:1/-1' : ''}">${fieldH(f)}</div>`).join('')}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn sec" data-a="nav" data-k="list">取消</button><button class="btn pri" data-a="nrSubmit">${N.type === 'topic' ? '提交选题审核' : '提交需求'}</button></div></div>`;
+  }
+  if (N.type && N.mode === 'bulk') {
+    const head = CSV_HEAD[N.type];
+    form = `<div class="card" style="padding:24px;margin-top:20px;max-width:980px"><div class="over">批量导入</div><h2 style="margin:8px 0 12px">${esc(NEW_TYPES.find(t => t[0] === N.type)[1])}</h2>
+    <div class="info">${ic('info')}<div>下载模板，一行一条，按模板的列填写；多个语言用 <b>/</b> 分隔（例如 EN/ZH）。可以上传 .csv 文件，也可以直接粘贴。导入后每条都会走正常流程并通知执行人。</div></div>
+    <div class="bar"><button class="btn sec" data-a="csvTpl">${ic('download', 16)}下载模板</button><label class="btn sec" style="cursor:pointer">${ic('upload', 16)}上传 CSV<input type="file" accept=".csv,text/csv" data-csv style="display:none"></label><button class="btn ghost" data-a="csvDemo">填入示例</button></div>
+    <textarea class="inp" style="height:140px;font-family:ui-monospace,Menlo,monospace;font-size:12px" data-csvtext placeholder="${esc(head.join(','))}">${esc(N.csv)}</textarea>
+    ${N.rows ? `<div class="prev"><table class="tbl"><thead><tr><th>#</th>${head.map(h => `<th>${esc(h)}</th>`).join('')}<th>检查</th></tr></thead><tbody>${N.rows.map((r, ix) => `<tr><td>${ix + 1}</td>${head.map((h, j) => `<td>${esc(r.v[j] || '')}</td>`).join('')}<td>${r.err ? `<span style="color:var(--bad)">${esc(r.err)}</span>` : '<span style="color:var(--brand-s)">✓</span>'}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" data-a="csvParse">预览</button><button class="btn pri" data-a="csvImport" ${N.rows && N.rows.some(r => !r.err) ? '' : 'disabled'}>导入 ${N.rows ? N.rows.filter(r => !r.err).length : 0} 条</button></div></div>`;
+  }
+  return headH('Task management', '新建需求', '先选类型，再填写需求单。提交人就是这条需求的需求人和负责人，后面所有配合的人都是执行人。', modeSeg) + cards + form;
+}
+
+function pageAssets() {
+  const groups = [...new Set(assets.map(a => a.theme))];
+  return headH('Ads library', 'Asset Library', '社媒设计图、视频和封面通过 Final Approval 后，按提交时填写的「素材主题」自动进入素材库。') +
+    groups.map(g => `<div class="gh"><h3>${esc(g)}</h3><span class="n">${assets.filter(a => a.theme === g).length}</span></div><div class="assets">${assets.filter(a => a.theme === g).map(a => `<div class="asset" ${a.item ? `data-a="open" data-id="${a.item}"` : ''} style="cursor:pointer"><div class="th">${ic(a.kind.includes('视频') ? 'video' : 'image', 30)}</div><div class="ab"><div style="color:var(--h);font-weight:600">${esc(a.kind)} · ${esc(a.channel)}</div><div class="mono" style="margin-top:4px">${esc(a.name)}</div><div class="muted" style="margin-top:6px">${esc(a.market)} · 入库 ${esc(a.t)}</div></div></div>`).join('')}</div>`).join('');
+}
+function pagePh() { return headH('Marketing portal', (NAV.flatMap(n => n[2]).find(s => s[0] === S.page) || [])[1] || '', '这个页面不在本次 Task Management 原型的范围内。') + `<div class="card empty" style="padding:60px">保持现有 Portal 的页面不变</div>`; }
+
+// ===== drawer =====
+function drawerH() {
+  const it = byId(S.drawer); if (!it) return '';
+  const s = stepOf(it), D = T[it.type];
+  const meta = [['品牌', it.brand], ['监管', it.reg], ['市场', it.market], ['语言', it.langs.join(' / ')], [D.social ? '渠道' : it.type === 'notice' ? '通知渠道' : it.type === 'ads' ? '投放渠道' : '类型', chanOf(it)], ['截止', it.due + ' '],
+    ['需求人 / 负责人', it.owner], ['执行人', it.execs.join('、')], ['市场负责人', it.f.reviewer || it.lead]];
+  if (D.social) meta.push(['合规审核', it.comp ? '需要' : '不需要'], ['Post date', it.postDate || '—'], ['选题', (tById(it.topic) || {}).series || '—']);
+  if (it.type === 'ads') meta.push(['投放周期', `${it.start} → ${it.end}`], ['预算', '$' + (it.budget || 0).toLocaleString()], ['目标', it.goal]);
+  if (it.type === 'notice') meta.push(['合规审核', '固定需要'], ['多语言', it.langs.length > 1 ? '是，需 Local 翻译' : '否'], ['', '']);
+  // action panel
+  let act = '';
+  if (s.t === 'done') act = `<div class="row"><div class="lbl"><h3 style="color:var(--brand-s)">${esc(s.n)}</h3><div class="small muted">流程已完成</div></div></div>`;
+  else {
+    const head = `<div class="row"><div class="lbl"><div class="small muted">当前环节</div><h3>${esc(s.n)}</h3><div class="small muted">处理人：${esc(handler(it))}</div></div>`;
+    if (s.t === 'parallel') {
+      const c = it.sub;
+      const eRow = `<div class="row"><div class="lbl"><b style="color:var(--h)">剪辑</b> <span class="small muted">${c.edit === 'done' ? '已完成' : '进行中'}</span></div>${c.edit === 'doing' && canAct('exec') ? `<button class="btn sm pri" data-a="editDone" data-id="${it.id}">剪辑完成</button>` : ''}</div>`;
+      const cl = { doing: '设计中', review: '待市场负责人审核', approved: '审核通过，待上传定稿', done: '已完成' }[c.cover];
+      let cb = '';
+      if (c.cover === 'doing' && canAct('exec')) cb = `<button class="btn sm pri" data-a="coverSub" data-id="${it.id}">提交封面审核</button>`;
+      if (c.cover === 'review' && canAct('lead')) cb = `<button class="btn sm pri" data-a="coverPass" data-id="${it.id}">封面通过</button><button class="btn sm sec" data-a="coverRej" data-id="${it.id}">退回</button>`;
+      if (c.cover === 'approved' && canAct('exec')) cb = `<button class="btn sm pri" data-a="coverFinal" data-id="${it.id}">上传定稿</button>`;
+      act = head + `</div>${eRow}<div class="row"><div class="lbl"><b style="color:var(--h)">封面</b> <span class="small muted">${cl}</span></div>${cb}</div><div class="row small muted">剪辑和封面都完成后自动提交 Final Approval。</div>`;
+    } else if (canAct(s.a)) {
+      if (s.t === 'review') act = head + `<button class="btn sec" data-a="qrej" data-id="${it.id}">${esc(s.rejL || '退回')}</button><button class="btn pri" data-a="qpass" data-id="${it.id}">${esc(s.passL || '通过')}</button></div>`;
+      else act = head + `<button class="btn pri" data-a="submit" data-id="${it.id}">${esc(s.btn)}</button></div>`;
+    } else act = head + `<span class="small muted">等待${esc(ACT[s.a])}处理（当前演示角色：${esc(S.role)}）</span></div>`;
+  }
+  const flow = D.steps.map(st => {
+    const idx = D.steps.findIndex(x => x.k === it.st), my = D.steps.indexOf(st);
+    const done = s.t === 'done' || my < idx;
+    const cls = isSkipped(it, st) ? 'skip' : st.k === it.st ? (s.t === 'done' ? 'done' : 'cur') : done ? 'done' : '';
+    if (['fix', 'order'].includes(st.k) && st.k !== it.st) return '';
+    return `<div class="fs ${cls}"><div class="dot">${cls === 'done' ? ic('check', 12) : my + 1}</div><div><div class="nm">${esc(st.n)}</div><div class="who3">${st.t === 'done' ? '' : st.t === 'parallel' ? '剪辑师 + 封面设计师，封面需市场负责人审核' : esc(ACT[st.a]) + (isSkipped(it, st) ? ' · 本条不需要' : '')}</div></div></div>`;
+  }).join('');
+  const LBL = {}; T[it.type].steps.forEach(st => (st.f || []).forEach(f => LBL[f.k] = f.l)); Object.assign(LBL, { url: '页面 URL', orderLink: '投放工单链接', coverLink: '封面稿链接', finalCover: '封面定稿', bg: '通知背景', content: '需要涵盖的内容', goal: '页面目标', ref: '参考链接', reviewer: '审核人' });
+  const mats = Object.entries(it.f).filter(([k, v]) => v !== '' && v != null);
+  return `<div class="ov" data-a="closeDrawer"></div><div class="drawer"><div class="dh"><div style="display:flex;gap:10px;align-items:center"><div class="over" style="flex:1">${esc(D.n)}</div>${stChip(it)}<button class="ib" data-a="closeDrawer">${ic('x')}</button></div><h2 style="margin:10px 0 6px;font-size:22px">${esc(it.title)}</h2><div class="mono">${esc(nameOf(it))}</div></div>
+  <div class="db">${it.back && s.t !== 'done' ? `<div class="warnbox"><b>被退回：</b>${esc(it.reason)}<div class="small muted" style="margin-top:4px">重新提交时需要填写「修改后的内容」</div></div>` : ''}
+  <div class="sec"><div class="act">${act}</div></div>
+  <div class="sec"><div class="st">基本信息</div><div class="meta">${meta.map(([k, v]) => `<div><div class="k">${esc(k)}</div><div class="v">${k === '截止' ? dueH(it) + ' <span class="small muted">' + esc(it.due) + '</span>' : esc(v)}</div></div>`).join('')}</div></div>
+  <div class="sec"><div class="st">流程</div><div class="flow">${flow}</div></div>
+  ${mats.length ? `<div class="sec"><div class="st">已提交的材料</div><div class="kv">${mats.map(([k, v]) => `<div class="k">${esc(LBL[k] || k)}</div><div class="v">${/^https?:/.test(v) ? `<a href="#" onclick="return false">${esc(v)}</a>` : esc(v)}</div>`).join('')}</div></div>` : ''}
+  ${it.notes.length ? `<div class="sec"><div class="st">修改说明</div><div class="log">${it.notes.map(n => `<div class="e"><div class="t">${esc(n.t)}</div>${esc(n.m)}</div>`).join('')}</div></div>` : ''}
+  <div class="sec"><div class="st">记录 · 每一步都已通过邮件和站内信通知</div><div class="log">${it.log.slice().reverse().map(e => `<div class="e"><div class="t">${esc(e.t)} · ${esc(e.by)}</div>${esc(e.m)}</div>`).join('')}</div></div>
+  ${canAdmin() || it.owner === ME ? `<div style="display:flex;gap:8px;border-top:1px solid var(--line);padding-top:16px"><button class="btn sec sm" data-a="bulkEditOne" data-id="${it.id}">修改执行人 / 截止日</button><span style="flex:1"></span>${canAdmin() ? `<button class="btn danger sm" data-a="delOne" data-id="${it.id}">删除</button>` : ''}</div>` : ''}
+  </div></div>`;
+}
+
+// ===== modal =====
+function modalH() {
+  const M = S.modal; if (!M) return '';
+  return `<div class="ov m" data-a="closeModal"></div><div class="modal"><div class="mh"><h2>${esc(M.title)}</h2><button class="ib" data-a="closeModal">${ic('x')}</button></div><div class="mb">${M.intro ? `<div class="muted" style="margin-bottom:14px">${M.intro}</div>` : ''}${(M.fields || []).map(fieldH).join('')}</div><div class="mf"><button class="btn sec" data-a="closeModal">取消</button><button class="btn ${M.danger ? 'danger' : 'pri'}" data-a="modalOk">${esc(M.ok || '确认')}</button></div></div>`;
+}
+
+// ===== batch bar =====
+function batchH() {
+  if (!S.sel.size) return '';
+  const ids = [...S.sel];
+  const its = ids.map(byId).filter(Boolean), tps = ids.map(tById).filter(Boolean);
+  if (tps.length && !its.length) {
+    const canL = canAct('lead');
+    const pend = tps.filter(t => t.st === 'pending').length;
+    return `<div class="bbar"><span class="cnt">已选 ${tps.length} 个选题</span>${canL ? `<button class="btn sm pri" data-a="bTpass" ${pend ? '' : 'disabled'}>${ic('check', 14)}通过 ${pend}</button><button class="btn sm sec" data-a="bTfail" ${pend ? '' : 'disabled'}>不通过</button>` : ''}${canAdmin() ? `<span class="div"></span><button class="btn sm danger" data-a="bTdel">删除</button>` : ''}<button class="btn sm ghost" data-a="clearSel">取消</button></div>`;
+  }
+  const passable = its.filter(i => { const s = stepOf(i); return needsMe(i) && (s.t === 'review' || (s.t === 'work' && !fieldsFor(i, s).some(f => f.req))); });
+  const rejable = its.filter(i => { const s = stepOf(i); return needsMe(i) && s.t === 'review'; });
+  const editable = canAdmin() || its.every(i => i.owner === ME);
+  return `<div class="bbar"><span class="cnt">已选 ${its.length} 条</span><button class="btn sm pri" data-a="bPass" ${passable.length ? '' : 'disabled'}>${ic('check', 14)}通过 / 推进 ${passable.length}</button><button class="btn sm sec" data-a="bRej" ${rejable.length ? '' : 'disabled'}>退回 ${rejable.length}</button><span class="div"></span><button class="btn sm sec" data-a="bEdit" ${editable ? '' : 'disabled'}>批量修改</button><button class="btn sm sec" data-a="bExport">${ic('download', 14)}导出</button>${canAdmin() ? `<button class="btn sm danger" data-a="bDel">删除</button>` : ''}<button class="btn sm ghost" data-a="clearSel">取消</button></div>`;
+}
+
+let toastT;
+function toast(m) { clearTimeout(toastT); const old = document.querySelector('.toast'); if (old) old.remove(); const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = `<span class="ok">${ic('check', 13)}</span><span>${esc(m)}</span>`; document.body.appendChild(d); toastT = setTimeout(() => d.remove(), 3200); }
+function notifiedMsg() { const n = [...new Set(lastNotified.join('、').split('、').filter(Boolean))]; lastNotified = []; return n.length ? `已通过邮件 / 站内信通知 ${n.slice(0, 4).join('、')}${n.length > 4 ? ' 等' : ''}` : ''; }
+
+function render() {
+  document.documentElement.dataset.theme = S.theme;
+  const P = { todo: pageTodo, activity: pageActivity, board: pageBoard, list: pageList, new: pageNew, assets: pageAssets }[S.page] || pagePh;
+  const ae = document.activeElement; const fk = ae && (ae.dataset.fv || ae.dataset.c); const pos = ae && ae.selectionStart;
+  document.getElementById('app').innerHTML = `<div class="app">${sideH()}<main class="main">${topH()}${P()}</main></div>${S.drawer ? drawerH() : ''}${modalH()}${batchH()}`;
+  if (fk) { const el = document.querySelector(`[data-fv="${fk}"],[data-c="${fk}"]`); if (el && el.tagName !== 'SELECT') { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) { } } }
+  if (S.dd) { const ni = document.getElementById(S.ddEdit ? 'ddEditIn' : 'ddNew'); if (S.ddEdit && ni) ni.focus(); }
+}
+
+// ===== actions =====
+OPT.redo = ['剪辑和封面', '剪辑', '封面'];
+function openForm(title, fields, run, o = {}) { S.fv = Object.assign({}, o.init || {}); S.dd = null; S.ddEdit = null; S.modal = Object.assign({ title, fields, run }, o); render(); }
+function closeModal() { S.modal = null; S.dd = null; S.ddEdit = null; render(); }
+function done(msg) { const n = notifiedMsg(); render(); toast(msg + (n ? '；' + n : '')); }
+
+function submitItem(it) {
+  const s = stepOf(it); const fs = fieldsFor(it, s);
+  if (!fs.length) { doSubmit(it, {}); return done(`${s.btn}`); }
+  const init = {}; fs.forEach(f => { if (it.f[f.k] != null) init[f.k] = it.f[f.k]; });
+  if (fs.some(f => f.k === 'reviewer') && !init.reviewer) init.reviewer = it.lead;
+  openForm(s.btn, fs, v => { doSubmit(it, v); done(s.btn); }, { init, ok: s.btn, intro: it.back ? `<span style="color:var(--bad)">被退回：${esc(it.reason)}</span>` : '' });
+}
+function rejectForm(list) {
+  const vid = list.some(i => i.type === 'social_vid' && i.st === 'final');
+  const s0 = stepOf(list[0]);
+  const fields = [{ k: 'reason', l: list.length > 1 ? `退回原因（${list.length} 条共用）` : '原因', type: 'textarea', req: 1, ph: '一句话说清楚要改什么' }];
+  if (vid) fields.push({ k: 'redo', l: '退回到', type: 'seg', opts: OPT.redo });
+  openForm(list.length > 1 ? `批量退回 ${list.length} 条` : (s0.rejL || '退回') + ' · ' + list[0].title, fields, v => {
+    list.forEach(i => doReject(i, v.reason, v.redo === '剪辑' ? 'edit' : v.redo === '封面' ? 'cover' : 'both'));
+    done(list.length > 1 ? `已退回 ${list.length} 条` : '已退回');
+  }, { ok: '确认退回', danger: 1, init: { redo: '剪辑和封面' } });
+}
+function passOne(it) { const s = stepOf(it); doPass(it); done(`${s.n}：${s.passL || '已通过'}`); }
+
+function batchPass(list) {
+  let ok = 0, skip = 0;
+  list.forEach(i => { const s = stepOf(i); if (!needsMe(i)) { skip++; return; } if (s.t === 'review') { doPass(i); ok++; } else if (s.t === 'work' && !fieldsFor(i, s).some(f => f.req)) { doSubmit(i, {}); ok++; } else skip++; });
+  S.sel.clear(); done(`已处理 ${ok} 条${skip ? `，跳过 ${skip} 条（不在你能直接通过的环节，或需要先填写材料）` : ''}`);
+}
+function batchEdit(list) {
+  openForm(list.length > 1 ? `批量修改 ${list.length} 条` : '修改执行人 / 截止日', [
+    { k: 'execs', l: '执行人（不选则不改）', type: 'dd', opts: 'exec', multi: 1 },
+    { k: 'lead', l: '市场负责人 / 审核人（不选则不改）', type: 'dd', opts: 'lead' },
+    { k: 'due', l: '截止日（不填则不改）', type: 'date' }], v => {
+      list.forEach(i => { const ch = []; if (v.execs && v.execs.length) { i.execs = v.execs.slice(); ch.push('执行人 → ' + v.execs.join('、')); } if (v.lead) { i.lead = v.lead; i.f.reviewer = v.lead; ch.push('审核人 → ' + v.lead); } if (v.due) { i.due = v.due; ch.push('截止日 → ' + v.due); } if (ch.length) { log(i, '修改：' + ch.join('；')); if (v.execs && v.execs.length) { notify(v.execs.join('、'), `「${i.title}」指派给你`, i); lastNotified.push(v.execs.join('、')); } } });
+      S.sel.clear(); done(`已更新 ${list.length} 条`);
+    }, { ok: '保存' });
+}
+function batchDelete(list, isTopic) {
+  openForm(`删除 ${list.length} ${isTopic ? '个选题' : '条'}？`, [], () => {
+    const ids = new Set(list.map(x => x.id));
+    if (isTopic) topics = topics.filter(t => !ids.has(t.id)); else items = items.filter(i => !ids.has(i.id));
+    S.sel.clear(); S.drawer = null; closeModal(); toast(`已删除 ${list.length} ${isTopic ? '个选题' : '条'}`);
+  }, { ok: '删除', danger: 1, intro: '删除后无法恢复。正在进行中的内容会同时通知执行人。' });
+}
+function exportCSV(list) {
+  const rows = [['命名', '标题', '类型', '当前环节', '当前处理人', '需求人', '执行人', '市场', '语言', '截止日']].concat(list.map(i => [nameOf(i), i.title, T[i.type].n, stepOf(i).n, handler(i), i.owner, i.execs.join('/'), i.market, i.langs.join('/'), i.due]));
+  download('task-export.csv', rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n'));
+  toast(`已导出 ${list.length} 条`);
+}
+let DLNS; try { window.claude && window.claude.use && window.claude.use('downloads').then(d => DLNS = d).catch(() => { }); } catch (e) { }
+async function download(name, text) {
+  if (DLNS) { try { await DLNS.save({ filename: name, data: '\ufeff' + text }); return; } catch (e) { toast('下载已取消'); return; } }
+  downloadLink(name, text);
+}
+function downloadLink(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+
+function topicPass(list) { list.forEach(t => { if (t.st !== 'pending') return; t.st = 'ok'; notify(t.owner, `选题「${t.title}」审核通过，可以生成内容`); lastNotified.push(t.owner); }); S.sel.clear(); done(`已通过 ${list.length} 个选题`); }
+function topicFail(list) { openForm(list.length > 1 ? `${list.length} 个选题不通过` : '选题不通过', [{ k: 'reason', l: '原因', type: 'textarea', req: 1 }], v => { list.forEach(t => { if (t.st !== 'pending') return; t.st = 'fail'; t.reason = v.reason; notify(t.owner, `选题「${t.title}」未通过：${v.reason}`); lastNotified.push(t.owner); }); S.sel.clear(); done('已标记不通过，选题留在库里'); }, { ok: '确认', danger: 1 }); }
+function genForm(tp) {
+  openForm('生成内容 · ' + tp.title, [
+    { k: 'form', l: '形式', type: 'seg', opts: OPT.form, req: 1 },
+    { k: 'channels', l: '渠道（每个渠道生成一条内容）', type: 'dd', opts: 'sChannel', multi: 1, req: 1 },
+    { k: 'langs', l: '语言', type: 'dd', opts: 'lang', multi: 1, req: 1 },
+    { k: 'tones', l: '定调标签', type: 'dd', opts: 'tone', multi: 1 },
+    { k: 'exec', l: '执行人', type: 'dd', opts: 'exec', req: 1 },
+    { k: 'due', l: '截止日', type: 'date', req: 1 },
+    { k: 'comp', l: '合规审核', type: 'toggle', tl: '这批内容需要合规审核' }], v => {
+      const type = v.form === '视频' ? 'social_vid' : 'social_img';
+      v.channels.forEach(ch => { const it = mk(type, { title: tp.title, topic: tp.id, channel: ch, langs: v.langs.slice(), execs: [v.exec], due: v.due, comp: !!v.comp, brand: tp.brand, market: tp.market, owner: tp.owner, tones: v.tones }); items.unshift(it); notify(v.exec, `「${tp.title}」${T[type].short} · ${ch} 指派给你：撰写${type === 'social_vid' ? '脚本' : ''}文案`, it); lastNotified.push(v.exec); });
+      tp.st = 'made'; tp.tones = v.tones && v.tones.length ? v.tones : tp.tones;
+      done(`已生成 ${v.channels.length} 条${v.form}内容，选题状态变为「制作中」`);
+    }, { ok: '生成', init: { form: '图文', langs: ['EN'], tones: (tp.tones || []).slice(), comp: true, due: addDays(10) } });
+}
+function nrBuild(type, v) {
+  if (type === 'topic') { const tp = mkTopic({ title: v.title, summary: v.summary, series: v.series, tones: v.tones || [], brand: v.brand, market: v.market, owner: ME, st: 'pending' }); topics.unshift(tp); notify('Marcus L.', `新选题「${tp.title}」待审核`); lastNotified.push('Marcus L.'); return tp; }
+  const it = mk(type, { title: v.title, channel: v.channel || '', brand: v.brand, reg: v.reg, market: v.market, langs: (v.langs && v.langs.length ? v.langs : ['EN']).slice(), due: v.due || v.end || addDays(14), execs: [v.exec || 'Felipe H.'], lead: v.lead || 'Marcus L.', goal: v.goal, budget: +v.budget || 0, start: v.start, end: v.end, f: {} });
+  ['bg', 'content', 'url', 'orderLink', 'ref'].forEach(k => { if (v[k]) it.f[k] = v[k]; }); if (type === 'landing' && v.goal) it.f.goal = v.goal;
+  items.unshift(it); const s = stepOf(it); notify(actorName(it, s.a), `新${T[type].n}需求「${it.title}」→ 现在：${s.n}`, it); lastNotified.push(actorName(it, s.a));
+  return it;
+}
+function parseCSV() {
+  const N = S.nr, head = CSV_HEAD[N.type]; const lines = N.csv.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (lines.length && lines[0].split(',')[0].trim() === head[0]) lines.shift();
+  N.rows = lines.map(l => { const v = l.split(',').map(x => x.trim()); let err = ''; if (v.length < head.length) err = `少了 ${head.length - v.length} 列`; else if (v.some(x => !x)) err = '有空值'; else { const mi = head.indexOf('市场'); if (mi >= 0 && !OPT.market.includes(v[mi])) err = '市场不在选项里'; const bi = head.indexOf('品牌'); if (!err && bi >= 0 && !OPT.brand.includes(v[bi])) err = '品牌不在选项里'; } return { v, err }; });
+}
+function rowToV(type, r) {
+  const h = CSV_HEAD[type], g = n => r[h.indexOf(n)];
+  const v = { brand: g('品牌'), reg: g('监管') || 'FSC', market: g('市场'), langs: (g('语言') || 'EN').split('/'), exec: g('执行人') };
+  if (type === 'topic') return Object.assign(v, { title: g('选题标题'), summary: g('选题概要'), series: g('系列') });
+  if (type === 'notice') return Object.assign(v, { title: g('通知名称'), channel: g('通知渠道'), due: g('期望上线日期') });
+  if (type === 'ads') return Object.assign(v, { title: g('投放名称'), channel: g('投放渠道'), goal: g('投放目标'), budget: g('预算'), start: g('开始日期'), end: g('结束日期') });
+  if (type === 'web') return Object.assign(v, { title: g('更新内容标题'), url: g('页面URL'), due: g('期望完成日期') });
+  return Object.assign(v, { title: g('页面名称'), due: g('期望上线日期') });
+}
+const CSV_DEMO = {
+  topic: '为什么要设置追踪止损,用两张图讲清楚追踪止损,教学,ZM,GLOBAL\n周一开盘跳空怎么办,跳空的原因和应对,痛点,ZM,LATAM',
+  notice: '入金失败提醒,App Push,ZM,FSC,GLOBAL,EN/ZH,2026-12-28,Linh N.\n账户休眠提醒,邮件,ZM,FSC,LATAM,PT/ES,2027-01-05,Felipe H.\n登录异常提醒,SMS,BIID,FSC,GLOBAL,EN,2026-12-22,Linh N.',
+  ads: 'MENA 斋月 Meta,Meta,开户,9000,2027-02-15,2027-03-20,ZM,FSC,MENA,EN,Daniel R.\nANZ 新年 Google,Google,入金,6000,2027-01-02,2027-01-31,ZM,ASIC,ANZ,EN,Daniel R.',
+  web: '首页 Banner 更新,https://zeromarkets.com,ZM,FSC,GLOBAL,EN/ZH,2026-12-18,Stephanie M.\nETFs 页面新增产品,https://zeromarkets.com/trading/etfs,ZM,FSC,GLOBAL,EN,2026-12-24,Stephanie M.',
+  landing: '新年入金活动页,ZM,FSC,GLOBAL,EN/ZH/KR,2027-01-02,Stephanie M.\nVN 开户礼页面,ZM,FSC,VN,VN,2026-12-30,Linh N.'
+};
+
+function sel(id) { S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); }
+
+document.addEventListener('click', e => {
+  if (S.dd && !e.target.closest('.dd')) { S.dd = null; S.ddEdit = null; render(); if (!e.target.closest('[data-a]')) return; }
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id, k = el.dataset.k;
+  if (a !== 'sel' && e.target.closest('[data-a="sel"]')) return;
+  const it = id && byId(id);
+  switch (a) {
+    case 'nav': S.page = k; S.sel.clear(); S.drawer = null; S.multi = false; if (k === 'new') S.nr = { type: null, mode: 'single', csv: '', rows: null }; S.fv = {}; window.scrollTo(0, 0); render(); break;
+    case 'navg': S.navClosed[k] = !S.navClosed[k]; render(); break;
+    case 'theme': S.theme = S.theme === 'dark' ? 'light' : 'dark'; render(); break;
+    case 'btype': S.btype = k; S.sel.clear(); render(); break;
+    case 'multi': S.multi = !S.multi; if (!S.multi) S.sel.clear(); render(); break;
+    case 'card': if (S.multi) { sel(id); render(); } else { S.drawer = id; render(); } break;
+    case 'open': S.drawer = id; render(); break;
+    case 'closeDrawer': S.drawer = null; render(); break;
+    case 'closeModal': closeModal(); break;
+    case 'modalOk': { const M = S.modal; const miss = missing(M.fields || []); if (miss.length) { toast('请填写：' + miss.join('、')); return; } const v = Object.assign({}, S.fv); S.modal = null; S.dd = null; M.run(v); break; }
+    case 'sel': e.stopPropagation(); sel(id); render(); break;
+    case 'selAll': { e.stopPropagation(); const ids = el.dataset.ids.split(','); const all = ids.every(x => S.sel.has(x)); ids.forEach(x => all ? S.sel.delete(x) : S.sel.add(x)); render(); break; }
+    case 'clearSel': S.sel.clear(); render(); break;
+    case 'todoTab': S.todoTab = k; S.sel.clear(); render(); break;
+    case 'actF': S.actF = k; render(); break;
+    case 'tmode': S.tmode = k; render(); break;
+    case 'lgrp': S.lf.grp = k; render(); break;
+    case 'lmine': S.lf.mine = !S.lf.mine; render(); break;
+    case 'qpass': e.stopPropagation(); passOne(it); break;
+    case 'qrej': e.stopPropagation(); rejectForm([it]); break;
+    case 'submit': submitItem(it); break;
+    case 'editDone': it.sub.edit = 'done'; log(it, '剪辑完成'); notify(it.owner, `「${it.title}」剪辑完成`, it); lastNotified.push(it.owner); subCheck(it); done('剪辑完成'); break;
+    case 'coverSub': openForm('提交封面审核', [{ k: 'coverLink', l: '封面稿链接', type: 'url', req: 1 }], v => { it.f.coverLink = v.coverLink; it.sub.cover = 'review'; log(it, '提交封面审核'); notify(it.lead, `「${it.title}」封面待审核`, it); lastNotified.push(it.lead); done('已提交封面审核'); }, { ok: '提交' }); break;
+    case 'coverPass': it.sub.cover = 'approved'; log(it, '封面审核通过'); notify(it.execs.join('、'), `「${it.title}」封面通过，请上传定稿`, it); lastNotified.push(it.execs.join('、')); done('封面已通过'); break;
+    case 'coverRej': openForm('封面退回', [{ k: 'reason', l: '原因', type: 'textarea', req: 1 }], v => { it.sub.cover = 'doing'; it.reason = v.reason; log(it, '封面退回：' + v.reason); notify(it.execs.join('、'), `「${it.title}」封面退回：${v.reason}`, it); lastNotified.push(it.execs.join('、')); done('封面已退回'); }, { ok: '退回', danger: 1 }); break;
+    case 'coverFinal': openForm('上传封面定稿', [{ k: 'finalCover', l: '定稿图链接', type: 'url', req: 1 }], v => { it.f.finalCover = v.finalCover; it.sub.cover = 'done'; log(it, '上传封面定稿'); subCheck(it); done('封面完成'); }, { ok: '上传' }); break;
+    case 'tpass': topicPass([tById(id)]); break;
+    case 'tfail': topicFail([tById(id)]); break;
+    case 'gen': genForm(tById(id)); break;
+    case 'newTopic': S.page = 'new'; S.nr = { type: 'topic', mode: 'single', csv: '', rows: null }; S.fv = { brand: 'ZM', market: 'GLOBAL', tones: [] }; render(); break;
+    case 'newBulk': S.page = 'new'; S.nr = { type: 'notice', mode: 'bulk', csv: '', rows: null }; render(); break;
+    case 'bPass': batchPass([...S.sel].map(byId).filter(Boolean)); break;
+    case 'bRej': { const l = [...S.sel].map(byId).filter(i => i && needsMe(i) && stepOf(i).t === 'review'); rejectForm(l); break; }
+    case 'bEdit': batchEdit([...S.sel].map(byId).filter(Boolean)); break;
+    case 'bExport': exportCSV([...S.sel].map(byId).filter(Boolean)); break;
+    case 'bDel': batchDelete([...S.sel].map(byId).filter(Boolean)); break;
+    case 'bTpass': topicPass([...S.sel].map(tById).filter(t => t && t.st === 'pending')); break;
+    case 'bTfail': topicFail([...S.sel].map(tById).filter(t => t && t.st === 'pending')); break;
+    case 'bTdel': batchDelete([...S.sel].map(tById).filter(Boolean), true); break;
+    case 'bulkEditOne': batchEdit([it]); break;
+    case 'delOne': batchDelete([it]); break;
+    case 'ddOpen': S.dd = S.dd === k ? null : k; S.ddEdit = null; render(); break;
+    case 'ddPick': { if (e.detail > 1) return; const v = el.dataset.v; if (el.dataset.m) { const arr = (S.fv[k] || []).slice(); const ix = arr.indexOf(v); ix >= 0 ? arr.splice(ix, 1) : arr.push(v); S.fv[k] = arr; } else { S.fv[k] = v; S.dd = null; } render(); break; }
+    case 'ddAdd': { const inp = document.getElementById('ddNew'); const v = inp.value.trim(); if (!v) return; const src = el.dataset.src; if (!OPT[src].includes(v)) OPT[src].push(v); if (el.dataset.m) S.fv[k] = [...(S.fv[k] || []), v]; else { S.fv[k] = v; S.dd = null; } render(); toast(`已新增选项「${v}」，所有需求单的下拉里都能用`); break; }
+    case 'ddSave': { const src = el.dataset.src, old = el.dataset.v, nv = document.getElementById('ddEditIn').value.trim(); if (!nv) return; const ix = OPT[src].indexOf(old); OPT[src][ix] = nv; const cur = S.fv[k]; if (Array.isArray(cur)) S.fv[k] = cur.map(x => x === old ? nv : x); else if (cur === old) S.fv[k] = nv; S.ddEdit = null; render(); toast(`已把「${old}」改为「${nv}」`); break; }
+    case 'ddDel': { const src = el.dataset.src, old = el.dataset.v; OPT[src] = OPT[src].filter(x => x !== old); const cur = S.fv[k]; if (Array.isArray(cur)) S.fv[k] = cur.filter(x => x !== old); else if (cur === old) S.fv[k] = ''; S.ddEdit = null; render(); toast(`已删除选项「${old}」`); break; }
+    case 'tgl': S.fv[k] = !S.fv[k]; render(); break;
+    case 'fvSet': S.fv[k] = el.dataset.v; render(); break;
+    case 'nrMode': S.nr.mode = k; S.nr.rows = null; render(); break;
+    case 'nrType': S.nr.type = k; S.nr.rows = null; S.nr.csv = ''; S.fv = { brand: 'ZM', reg: 'FSC', market: 'GLOBAL', langs: ['EN'], tones: [] }; S.dd = null; render(); break;
+    case 'nrSubmit': { const fs = NEWF[S.nr.type]; const miss = missing(fs); if (miss.length) { toast('请填写：' + miss.join('、')); return; } const r = nrBuild(S.nr.type, Object.assign({}, S.fv)); const n = notifiedMsg(); if (S.nr.type === 'topic') { S.page = 'board'; S.btype = 'topics'; S.tmode = 'status'; } else { S.page = 'list'; S.drawer = r.id; } S.fv = {}; render(); toast('已提交' + (n ? '；' + n : '')); break; }
+    case 'csvTpl': download(`template-${S.nr.type}.csv`, CSV_HEAD[S.nr.type].join(',')); toast('模板已下载'); break;
+    case 'csvDemo': S.nr.csv = CSV_HEAD[S.nr.type].join(',') + '\n' + CSV_DEMO[S.nr.type]; parseCSV(); render(); break;
+    case 'csvParse': parseCSV(); render(); break;
+    case 'csvImport': { const ok = S.nr.rows.filter(r => !r.err); ok.forEach(r => nrBuild(S.nr.type, rowToV(S.nr.type, r.v))); const n = notifiedMsg(); const t = S.nr.type; S.nr = { type: null, mode: 'single', csv: '', rows: null }; if (t === 'topic') { S.page = 'board'; S.btype = 'topics'; } else { S.page = 'list'; S.lf.type = t; } render(); toast(`已导入 ${ok.length} 条` + (n ? '；' + n : '')); break; }
+  }
+});
+document.addEventListener('dblclick', e => {
+  const o = e.target.closest('.ddo'); if (!o || !canAdmin()) return;
+  S.ddEdit = { k: o.dataset.k, v: o.dataset.v }; render();
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.fv) { S.fv[t.dataset.fv] = t.value; return; }
+  if (t.dataset.c === 'fq') { S.f.q = t.value; render(); return; }
+  if (t.hasAttribute('data-csvtext')) { S.nr.csv = t.value; }
+});
+document.addEventListener('change', e => {
+  const t = e.target, c = t.dataset.c;
+  if (c === 'role') { S.role = t.value; S.sel.clear(); render(); toast(`已切换为「${t.value}」视角`); }
+  if (c === 'fbrand') { S.f.brand = t.value; render(); }
+  if (c === 'fmarket') { S.f.market = t.value; render(); }
+  if (c === 'ltype') { S.lf.type = t.value; render(); }
+  if (t.hasAttribute('data-csv') && t.files[0]) { const r = new FileReader(); r.onload = () => { S.nr.csv = String(r.result).replace(/^﻿/, ''); parseCSV(); render(); }; r.readAsText(t.files[0]); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (S.dd) { S.dd = null; S.ddEdit = null; render(); } else if (S.modal) closeModal(); else if (S.drawer) { S.drawer = null; render(); } }
+  if (e.key === 'Enter' && e.target.id === 'ddNew') { const b = document.querySelector('[data-a="ddAdd"]'); b && b.click(); }
+  if (e.key === 'Enter' && e.target.id === 'ddEditIn') { const b = document.querySelector('[data-a="ddSave"]'); b && b.click(); }
+});
+
+// ===== drag & drop =====
+function dropRule(it, to) {
+  const s = stepOf(it); if (it.st === to) return null;
+  if (s.t === 'done') return { msg: '已完成的内容不能移动' };
+  const nxt = resolve(it, s.pass);
+  if (s.t === 'parallel') {
+    if (to === nxt) { const miss = [it.sub.edit !== 'done' ? '剪辑' : '', it.sub.cover !== 'done' ? '封面（审核通过并上传定稿）' : ''].filter(Boolean); return { msg: '还没完成：' + miss.join('、'), open: 1 }; }
+    return { msg: '剪辑和封面请在详情里分别操作', open: 1 };
+  }
+  if (!canAct(s.a)) return { msg: `「${s.n}」由${ACT[s.a]}处理（当前演示角色：${S.role}）` };
+  if (to === nxt) return s.t === 'review' ? { a: 'pass' } : { a: 'submit' };
+  if (s.t === 'review' && to === rejOf(it, s)) return { a: 'reject' };
+  return { msg: '只能拖到下一步；审核环节可以拖回上一步（等于退回）' };
+}
+let dragId = null;
+document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('[data-drag]'); if (!c) return; dragId = c.dataset.drag; c.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', dragId); } catch (x) { } document.querySelectorAll('.kc').forEach(k => k.classList.add('drop')); });
+document.addEventListener('dragend', () => { dragId = null; document.querySelectorAll('.dragging').forEach(x => x.classList.remove('dragging')); document.querySelectorAll('.kc').forEach(k => k.classList.remove('drop', 'over')); });
+document.addEventListener('dragover', e => { const k = e.target.closest && e.target.closest('.kc'); if (!k || !dragId) return; e.preventDefault(); document.querySelectorAll('.kc.over').forEach(x => x !== k && x.classList.remove('over')); k.classList.add('over'); });
+document.addEventListener('drop', e => {
+  const k = e.target.closest && e.target.closest('.kc'); if (!k || !dragId) return; e.preventDefault();
+  const to = k.dataset.col, it = byId(dragId); dragId = null;
+  document.querySelectorAll('.kc').forEach(x => x.classList.remove('drop', 'over'));
+  if (S.sel.has(it.id) && S.sel.size > 1) {
+    const list = [...S.sel].map(byId).filter(Boolean); let ok = 0, skip = 0; const rej = [];
+    list.forEach(i => { const r = dropRule(i, to); if (!r || r.msg) { skip++; return; } if (r.a === 'pass') { doPass(i); ok++; } else if (r.a === 'reject') rej.push(i); else if (!fieldsFor(i, stepOf(i)).some(f => f.req)) { doSubmit(i, {}); ok++; } else skip++; });
+    S.sel.clear();
+    if (rej.length) { rejectForm(rej); return; }
+    return done(`批量拖动：已处理 ${ok} 条${skip ? `，跳过 ${skip} 条` : ''}`);
+  }
+  const r = dropRule(it, to); if (!r) return;
+  if (r.msg) { if (r.open) S.drawer = it.id; render(); toast(r.msg); return; }
+  if (r.a === 'pass') passOne(it); else if (r.a === 'reject') rejectForm([it]); else submitItem(it);
+});
+
+seed();
+render();
+</script></body></html>
