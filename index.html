@@ -1,4 +1,4 @@
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Task Management Prototype v14 · ZERO Markets</title><style>:root,[data-theme=dark]{--bg:#060a0e;--shell:#0b1118;--cont:#0f161e;--raised:#151f2a;--over:#1b2733;--line:#1a222b;--line2:#2b3847;--h:#fafafa;--b:#c5cdd6;--m:#8a99a8;--brand:#00b955;--brand-s:#00b955;--brand-h:#00a54c;--on:#060a0e;--hov:#ffffff0d;--prs:#ffffff17;--sh:0 16px 40px #000a;--work:#5aa2ff;--rev:#f5a524;--comp:#a78bfa;--bad:#f0525a;--logo:#fff;color-scheme:dark}
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Task Management Prototype v16 · ZERO Markets</title><style>:root,[data-theme=dark]{--bg:#060a0e;--shell:#0b1118;--cont:#0f161e;--raised:#151f2a;--over:#1b2733;--line:#1a222b;--line2:#2b3847;--h:#fafafa;--b:#c5cdd6;--m:#8a99a8;--brand:#00b955;--brand-s:#00b955;--brand-h:#00a54c;--on:#060a0e;--hov:#ffffff0d;--prs:#ffffff17;--sh:0 16px 40px #000a;--work:#5aa2ff;--rev:#f5a524;--comp:#a78bfa;--bad:#f0525a;--logo:#fff;color-scheme:dark}
 [data-theme=light]{--bg:#f4f6f7;--shell:#fff;--cont:#f4f6f7;--raised:#fff;--over:#eef1f3;--line:#e3e8eb;--line2:#cdd5db;--h:#0b1118;--b:#2c393e;--m:#66757f;--brand:#00b955;--brand-s:#00894a;--brand-h:#00a54c;--on:#060a0e;--hov:#0b11180a;--prs:#0b111814;--sh:0 16px 40px #0b111826;--work:#2f7de1;--rev:#c47a00;--comp:#7c5ce6;--bad:#d93843;--logo:#0b1118;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--b);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -20,13 +20,13 @@ svg{flex:none}
 .crumb{color:var(--m);font-weight:600;font-size:13px}.crumb b{color:var(--h)}
 .top .sp{flex:1}
 .ib{width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer}.ib:hover{background:var(--hov);color:var(--h)}
-.av{width:28px;height:28px;border-radius:50%;background:var(--over);color:var(--h);display:inline-grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line2)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--over);color:var(--h);display:inline-grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line2);flex:none}
 .av.me{background:var(--brand);color:var(--on);border-color:var(--brand)}
 .who{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--h);padding-right:6px}
 .rolesel{height:36px;border:1px solid var(--line2);background:var(--cont);color:var(--h);border-radius:999px;padding:0 12px;font-weight:600;cursor:pointer}
 .over{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand-s)}
 .over:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--brand)}
-.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}.ph .l{flex:1;min-width:280px}
+.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}.ph>.l{flex:1;min-width:280px}
 h1{font-size:34px;line-height:1.15;font-weight:800;color:var(--h);margin:10px 0 6px;letter-spacing:-.015em}
 h2{font-size:20px;font-weight:800;color:var(--h);margin:0}
 h3{font-size:15px;font-weight:700;color:var(--h);margin:0}
@@ -284,8 +284,9 @@ textarea.inp{height:86px;padding:10px 12px;resize:vertical;line-height:1.5}
 .ph2{border:1px dashed var(--line2);border-radius:14px;padding:48px;text-align:center;color:var(--m)}
 .persona{display:flex;align-items:center;gap:16px;border:1px solid var(--line2);border-radius:16px;padding:16px 20px;background:var(--cont);margin-bottom:20px;flex-wrap:wrap}
 .persona .av{width:44px;height:44px;font-size:15px}
-.persona .pb{flex:1;min-width:280px}.persona .pn{font-weight:800;color:var(--h);font-size:16px}.persona .pa{color:var(--b);font-size:13px;margin-top:4px;max-width:640px}
+.persona .pb{flex:1;min-width:280px}.persona .pn{font-weight:800;color:var(--h);font-size:16px}
 .psts{display:flex;gap:10px}.pst{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--shell);min-width:108px}
+.myhead{align-items:center;margin-bottom:18px}
 .pst .n{font-size:22px;font-weight:800;line-height:1.1}.pst .l{font-size:11.5px;color:var(--m);font-weight:600}
 .top .btn.pri.sm{margin-right:6px}
 /* v12 */
@@ -323,101 +324,82 @@ body.rzing{cursor:col-resize;user-select:none}
 .mt td.cmc{color:var(--m);padding:0;position:relative}
 .mt td.cmc b{position:absolute;top:7px;right:8px;font-size:10px;background:var(--work);color:#fff;border-radius:8px;min-width:15px;height:15px;line-height:15px;padding:0 3px}
 .mt tr.row:hover td.cmc{color:var(--h)}
-</style></head><body><div id="app"><div class="app"><aside class="side"><div class="logo"><svg width="46" height="31" viewBox="0 0 132 88" fill="none"><path d="M21.8838 87.5253H109.378V0.03125H21.8838V87.5253ZM91.9008 70.0052H39.3938V64.1582L61.3418 34.9972H39.3938V17.5192H91.9008V23.3983L70.0378 52.5312H91.9008V70.0052Z" fill="var(--logo)"></path><path d="M70.0269 52.529H91.9009L131.301 0H109.421L70.0269 52.529Z" fill="#00B955"></path><path d="M61.289 35.0293H39.394L0 87.5583H21.884L61.289 35.0293Z" fill="#00B955"></path></svg><div class="tx">ZERO Markets<small>Marketing Portal</small></div></div>
-    <button class="ng " data-a="navg" data-k="My Tasks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>My Tasks<span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button><button class="ni on" data-a="go" data-k="mywork">My Work<span class="cnt">7</span></button><button class="ni " data-a="go" data-k="history">My History<span class="cnt">21</span></button>
-    <button class="ng " data-a="navg" data-k="Task Management"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 7v7M12 7v4M16 7v9"></path></svg>Task Management<span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button><div class="sp2" style="padding-left:42px">Marketing space</div><button class="ni " data-a="go" data-k="board" data-b="social">Social Media</button><button class="ni " data-a="go" data-k="board" data-b="notice">System Notices</button><button class="ni " data-a="go" data-k="board" data-b="routine">Routine Notices</button><button class="ni " data-a="go" data-k="board" data-b="web">Website Updates</button><button class="ni " data-a="go" data-k="board" data-b="landing">Landing Pages</button><button class="ni " data-a="go" data-k="board" data-b="ads">Ads</button><button class="ni " data-a="go" data-k="settings">Routing &amp; fields</button>
-    <button class="ng " data-a="navg" data-k="Influencer Management"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Influencer Management<span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button><button class="ni " data-a="go" data-k="ph" data-b="x1">Influencers</button><button class="ng " data-a="navg" data-k="Campaign Management"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h11l-2 5 2 5H5"></path></svg>Campaign Management<span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button><button class="ni " data-a="go" data-k="ph" data-b="x2">Campaigns</button><button class="ng " data-a="navg" data-k="Reporting"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 16l4-6 4 3 5-7"></path></svg>Reporting<span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button><button class="ni " data-a="go" data-k="ph" data-b="x3">Marketing Dashboard</button><button class="ng " data-a="navg" data-k="Budget Management"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"></path><circle cx="16" cy="14" r="1"></circle></svg>Budget Management<span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button><button class="ni " data-a="go" data-k="ph" data-b="x4">My Applications</button><button class="ni " data-a="go" data-k="ph" data-b="x5">All Budget Applications</button><button class="ng " data-a="navg" data-k="Ads Library"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Ads Library<span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button><button class="ni " data-a="go" data-k="ph" data-b="x6">Creatives</button><button class="ni " data-a="go" data-k="ph" data-b="x7">Asset Library</button>
-  </aside><main class="main"><div class="top"><div class="crumb">My Tasks / <b>My Work</b></div><div class="sp"></div>
-    <button class="btn pri sm" data-a="new"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg> New request</button>
-    <button class="ib" data-a="theme" title="Switch theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path></svg></button>
-    <span class="bell rel"><button class="ib" data-a="bell" title="In-app messages"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="dot">1</span></button></span>
-    <span class="rel"><span class="whois" data-a="menu" data-m="who"><span class="av me" title="Nikki · Market Lead · GLOBAL">N</span><span class="nm2">Nikki<small>Marketing · Market Lead · GLOBAL</small></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
-      </span>
-  </div><div class="ph"><div class="l"><div class="over">My Tasks</div><h1>Good morning, Nikki</h1></div></div><div class="persona"><span class="av me" title="Nikki · Market Lead · GLOBAL">N</span><div class="pb"><div class="pn">Nikki <span class="muted small">· Marketing · Market Lead · GLOBAL</span></div><div class="pa">Market lead for GLOBAL. Sees and edits every task that touches GLOBAL, reviews topics, copy and final output, and can act on any step except compliance review. Sets up routing for GLOBAL.</div></div>
-    <div class="psts"><div class="pst"><div class="n" style="color:#579bfc">7</div><div class="l">Waiting for me</div></div><div class="pst"><div class="n" style="color:#fdab3d">18</div><div class="l">Open in GLOBAL</div></div><div class="pst"><div class="n" style="color:#e2445c">0</div><div class="l">Overdue</div></div></div></div><div class="tb"><button class="btn pri" data-a="new"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg> New request</button><input class="q" data-a="q" placeholder="Search tasks / tags" value=""><span class="rel"><button class="tbb " data-a="menu" data-m="fBoard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 7v7M12 7v4M16 7v9"></path></svg>Board</button></span><span class="rel"><button class="tbb " data-a="menu" data-m="fMkt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"></path></svg>Market</button></span><span class="rel"><button class="tbb " data-a="menu" data-m="fStatus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>Status</button></span><span class="rel"><button class="tbb " data-a="menu" data-m="fDue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Status Deadline</button></span></div><div class="grp"><div class="gh2" style="color:#579bfc"><span data-a="grp" data-k="myw" data-c="0" style="display:flex;align-items:center;gap:8px"><span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span><span class="gt">Waiting for me · This week</span><span class="gn">7 tasks</span></span></div><div class="tw"><table class="mt" style="--gc:#579bfc;--minw:1216px"><colgroup><col style="width:38px"><col data-ck="nm" style="width:340px"><col style="width:48px"><col data-ck="board" style="width:150px"><col data-ck="type" style="width:210px"><col data-ck="mkt" style="width:140px"><col data-ck="st" style="width:160px"><col data-ck="due" style="width:130px"></colgroup>
-    <thead><tr><th><input type="checkbox" data-a="selall" data-ids="I105,I109,I110,I124,I130,I132,I113"></th><th class="nm">Task<span class="rz" data-rz="nm" title="Drag to resize"></span></th><th></th><th>Board<span class="rz" data-rz="board" title="Drag to resize"></span></th><th>Type<span class="rz" data-rz="type" title="Drag to resize"></span></th><th>Market<span class="rz" data-rz="mkt" title="Drag to resize"></span></th><th>Status<span class="rz" data-rz="st" title="Drag to resize"></span></th><th>Status Deadline<span class="rz" data-rz="due" title="Drag to resize"></span></th></tr></thead>
-    <tbody><tr class="row " data-a="open" data-id="I105">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I105"></td>
-      <td class="nm"><div class="nmw"><span class="xs " data-a="xsub" data-id="I105" title="4 subitems"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg><b>4</b></span><span class="tx" title="SVG-EN-GLOBAL_MULTI-PLATFORM_110_Spreads_20261216">SVG-EN-GLOBAL_MULTI-PLATFORM_110_Spreads_20261216</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg><b>1</b></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#a25ddc">Video</span><span class="ttag o">Long video</span><span class="ttag o">Short video</span></td><td><span class="ttag o">GLOBAL</span></td><td class="stc"><div style="background:#fdab3d">Final Approval</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I109">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I109"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_YT_long_116_Inflation_20261230">SVG-EN-GLOBAL_YT_long_116_Inflation_20261230</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#a25ddc">Video</span><span class="ttag o">Long video</span></td><td><span class="ttag o">GLOBAL</span></td><td class="stc"><div style="background:#fdab3d">Copy Review</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I110">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I110"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_YT_long_117_Dollar-Index_20270106">SVG-EN-GLOBAL_YT_long_117_Dollar-Index_20270106</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#a25ddc">Video</span><span class="ttag o">Long video</span></td><td><span class="ttag o">GLOBAL</span></td><td class="stc"><div style="background:#fdab3d">Topic Review</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I124">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I124"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-MULTI_NTC-EMAIL-INAPP_046_Christmas-Trading-Hours-Update_20261220">SVG-EN-MULTI_NTC-EMAIL-INAPP_046_Christmas-Trading-Hours-Update_20261220</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>System Notices</td><td style="text-align:left"><span class="ttag o">Email</span><span class="ttag o">In-app</span></td><td><span class="ttag o">GLOBAL</span><span class="ttag o">KR</span></td><td class="stc"><div style="background:#fdab3d">Wording Review</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I130">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I130"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_RTN-NONFA_031_Non-Farm-January_20270109">SVG-EN-GLOBAL_RTN-NONFA_031_Non-Farm-January_20270109</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Routine Notices</td><td style="text-align:left"><span class="ttag o">Non-farm</span></td><td><span class="ttag o">GLOBAL</span></td><td class="stc"><div style="background:#579bfc">Review</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I132">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I132"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-MULTI_RTN-HOLID_033_Holiday-TradingView-Hours-Christmas_20261221">SVG-EN-MULTI_RTN-HOLID_033_Holiday-TradingView-Hours-Christmas_20261221</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Routine Notices</td><td style="text-align:left"><span class="ttag o">Holiday TradingView Hours</span></td><td><span class="ttag o">GLOBAL</span><span class="ttag o">KR</span></td><td class="stc"><div style="background:#579bfc">Review</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I113">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I113"></td>
-      <td class="nm"><div class="nmw"><span class="xs " data-a="xsub" data-id="I113" title="4 subitems"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg><b>4</b></span><span class="tx" title="SVG-EN-GLOBAL_MULTI-PLATFORM_118_Interest-Rates_20270112">SVG-EN-GLOBAL_MULTI-PLATFORM_118_Interest-Rates_20270112</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#a25ddc">Video</span><span class="ttag o">Long video</span><span class="ttag o">Short video</span></td><td><span class="ttag o">GLOBAL</span></td><td class="stc"><div style="background:#fdab3d">Copy Review</div></td><td><span class="due2 ">Dec 16</span></td></tr><tr class="sum"><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="dist"><i style="background:#fdab3d;width:71.42857142857143%" title="5"></i><i style="background:#579bfc;width:28.57142857142857%" title="2"></i></div></td><td></td></tr></tbody></table></div></div><div class="grp"><div class="gh2" style="color:#fdab3d"><span data-a="grp" data-k="mymkt" data-c="0" style="display:flex;align-items:center;gap:8px"><span class="cv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span><span class="gt">My markets · GLOBAL · handled by others</span><span class="gn">18 tasks</span></span></div><div class="tw"><table class="mt" style="--gc:#fdab3d;--minw:1316px"><colgroup><col style="width:38px"><col data-ck="nm" style="width:340px"><col style="width:48px"><col data-ck="board" style="width:150px"><col data-ck="type" style="width:210px"><col data-ck="mkt" style="width:140px"><col data-ck="who" style="width:100px"><col data-ck="st" style="width:160px"><col data-ck="due" style="width:130px"></colgroup>
-    <thead><tr><th><input type="checkbox" data-a="selall" data-ids="I106,I107,I108,I114,I115,I116,I117,I118,I125,I126,I128,I131,I134,I135,I136,I139,I140,I141"></th><th class="nm">Task<span class="rz" data-rz="nm" title="Drag to resize"></span></th><th></th><th>Board<span class="rz" data-rz="board" title="Drag to resize"></span></th><th>Type<span class="rz" data-rz="type" title="Drag to resize"></span></th><th>Market<span class="rz" data-rz="mkt" title="Drag to resize"></span></th><th>Owner<span class="rz" data-rz="who" title="Drag to resize"></span></th><th>Status<span class="rz" data-rz="st" title="Drag to resize"></span></th><th>Status Deadline<span class="rz" data-rz="due" title="Drag to resize"></span></th></tr></thead>
-    <tbody><tr class="row " data-a="open" data-id="I106">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I106"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_YT_long_114_Hedging-What-It-Means_20261218">SVG-EN-GLOBAL_YT_long_114_Hedging-What-It-Means_20261218</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#a25ddc">Video</span><span class="ttag o">Long video</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Felipe Campos · Design &amp; Video Editing Lead">FC</span><span class="av " title="Edson · UI Reviewer">E</span></span></td><td class="stc"><div style="background:#579bfc">Edit + Cover</div></td><td><span class="due2 bad">Dec 11</span></td></tr><tr class="row " data-a="open" data-id="I107">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I107"></td>
-      <td class="nm"><div class="nmw"><span class="xs " data-a="xsub" data-id="I107" title="2 subitems"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg><b>2</b></span><span class="tx" title="SVG-EN-GLOBAL_MULTI-PLATFORM_115_Margin-Call_20261223">SVG-EN-GLOBAL_MULTI-PLATFORM_115_Margin-Call_20261223</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#a25ddc">Video</span><span class="ttag o">Long video</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Felipe Campos · Design &amp; Video Editing Lead">FC</span></span></td><td class="stc"><div style="background:#579bfc">Edit + Cover</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I108">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I108"></td>
-      <td class="nm"><div class="nmw"><span class="xs " data-a="xsub" data-id="I108" title="3 subitems"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg><b>3</b></span><span class="tx" title="SVG-EN-GLOBAL_MULTI-PLATFORM_041_Gold-In-60s_20261225">SVG-EN-GLOBAL_MULTI-PLATFORM_041_Gold-In-60s_20261225</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#a25ddc">Video</span><span class="ttag o">Short video</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Marcos Praça · Video Recording Lead">MP</span></span></td><td class="stc"><div style="background:#579bfc">Recording</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I114">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I114"></td>
-      <td class="nm"><div class="nmw"><span class="xs " data-a="xsub" data-id="I114" title="3 subitems"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg><b>3</b></span><span class="tx" title="SVG-EN-GLOBAL_MULTI-PLATFORM_087_Weekly-Outlook-W51_20261215">SVG-EN-GLOBAL_MULTI-PLATFORM_087_Weekly-Outlook-W51_20261215</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#2f7de1">Image Post</span><span class="ttag o">Carousel</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#579bfc">Publishing</div></td><td><span class="due2 warn">Dec 14</span></td></tr><tr class="row " data-a="open" data-id="I115">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I115"></td>
-      <td class="nm"><div class="nmw"><span class="xs " data-a="xsub" data-id="I115" title="2 subitems"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg><b>2</b></span><span class="tx" title="SVG-EN-GLOBAL_MULTI-PLATFORM_088_NFP-Preview_20261219">SVG-EN-GLOBAL_MULTI-PLATFORM_088_NFP-Preview_20261219</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#2f7de1">Image Post</span><span class="ttag o">Carousel</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Felipe Campos · Design &amp; Video Editing Lead">FC</span></span></td><td class="stc"><div style="background:#579bfc">Design</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I116">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I116"></td>
-      <td class="nm"><div class="nmw"><span class="xs " data-a="xsub" data-id="I116" title="3 subitems"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg><b>3</b></span><span class="tx" title="SVG-EN-GLOBAL_MULTI-PLATFORM_089_Year-End-Hours_20261222">SVG-EN-GLOBAL_MULTI-PLATFORM_089_Year-End-Hours_20261222</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#2f7de1">Image Post</span><span class="ttag o">Single</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#579bfc">Copywriting</div></td><td><span class="due2 ">Dec 16</span></td></tr><tr class="row " data-a="open" data-id="I117">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I117"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_INS_IMG_090_Christmas_20261224">SVG-EN-GLOBAL_INS_IMG_090_Christmas_20261224</span><span class="bk">Returned</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#2f7de1">Image Post</span><span class="ttag o">Single</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#e2445c">Copywriting</div></td><td><span class="due2 bad">Dec 12</span></td></tr><tr class="row " data-a="open" data-id="I118">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I118"></td>
-      <td class="nm"><div class="nmw"><span class="xs " data-a="xsub" data-id="I118" title="2 subitems"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg><b>2</b></span><span class="tx" title="SVG-EN-GLOBAL_MULTI-PLATFORM_091_Gold-Outlook-2027_20261229">SVG-EN-GLOBAL_MULTI-PLATFORM_091_Gold-Outlook-2027_20261229</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Social Media</td><td style="text-align:left"><span class="ttag" style="background:#2f7de1">Image Post</span><span class="ttag o">Carousel</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amelia · Compliance">A</span></span></td><td class="stc"><div style="background:#a25ddc">Compliance Review</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I125">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I125"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_NTC-APPPU-SMS_047_MT5-Server-Upgrade-Maintenance_20261218">SVG-EN-GLOBAL_NTC-APPPU-SMS_047_MT5-Server-Upgrade-Maintenance_20261218</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>System Notices</td><td style="text-align:left"><span class="ttag o">App Push</span><span class="ttag o">SMS</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="muted">—</span></td><td class="stc"><div style="background:#579bfc">Testing</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I126">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I126"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_NTC-EMAIL_048_New-Deposit-Withdrawal-Page_20261223">SVG-EN-GLOBAL_NTC-EMAIL_048_New-Deposit-Withdrawal-Page_20261223</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>System Notices</td><td style="text-align:left"><span class="ttag o">Email</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#579bfc">Email Template</div></td><td><span class="due2 ">Dec 16</span></td></tr><tr class="row " data-a="open" data-id="I128">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I128"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_NTC-EMAIL_050_Updated-Risk-Disclosure-Wording_20261224">SVG-EN-GLOBAL_NTC-EMAIL_050_Updated-Risk-Disclosure-Wording_20261224</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>System Notices</td><td style="text-align:left"><span class="ttag o">Email</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#fdab3d">Pending Acceptance</div></td><td><span class="due2 ">Dec 17</span></td></tr><tr class="row " data-a="open" data-id="I131">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I131"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-MULTI_RTN-WTIRO_032_WTI-Rollover-December_20261216">SVG-EN-MULTI_RTN-WTIRO_032_WTI-Rollover-December_20261216</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Routine Notices</td><td style="text-align:left"><span class="ttag o">WTI Rollover</span></td><td><span class="ttag o">GLOBAL</span><span class="ttag o">KR</span></td><td><span class="avs"><span class="av " title="Sarah · Local · KO (SVG)">S</span></span></td><td class="stc"><div style="background:#579bfc">Publish Confirmation</div></td><td><span class="due2 warn">Dec 14</span></td></tr><tr class="row " data-a="open" data-id="I134">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I134"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_RTN-NEWCO_035_New-Spread-Table-Announcement_20261222">SVG-EN-GLOBAL_RTN-NEWCO_035_New-Spread-Table-Announcement_20261222</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Routine Notices</td><td style="text-align:left"><span class="ttag o">New Content</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#579bfc">Write &amp; Configure</div></td><td><span class="due2 ">Dec 16</span></td></tr><tr class="row " data-a="open" data-id="I135">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I135"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_WEB-HELPC_012_Help-Center-Withdrawal-FAQ_20261218">SVG-EN-GLOBAL_WEB-HELPC_012_Help-Center-Withdrawal-FAQ_20261218</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Website Updates</td><td style="text-align:left"><span class="ttag o">Help Center</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="aiyu · Front-end Developer">A</span></span></td><td class="stc"><div style="background:#579bfc">Updating</div></td><td><span class="due2 ">Dec 16</span></td></tr><tr class="row " data-a="open" data-id="I136">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I136"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_WEB-HOMEP_013_Homepage-Banner-Christmas_20261216">SVG-EN-GLOBAL_WEB-HOMEP_013_Homepage-Banner-Christmas_20261216</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Website Updates</td><td style="text-align:left"><span class="ttag o">Homepage</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#fdab3d">Requester Review</div></td><td><span class="due2 warn">Dec 14</span></td></tr><tr class="row " data-a="open" data-id="I139">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I139"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_LP-IB_010_IB-Recruitment-Page_20270108">SVG-EN-GLOBAL_LP-IB_010_IB-Recruitment-Page_20270108</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Landing Pages</td><td style="text-align:left"><span class="ttag o">IB</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="aiyu · Front-end Developer">A</span></span></td><td class="stc"><div style="background:#579bfc">Front-end Dev</div></td><td><span class="due2 warn">Dec 15</span></td></tr><tr class="row " data-a="open" data-id="I140">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I140"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_LP-CAMPA_011_Christmas-Trading-Contest_20261218">SVG-EN-GLOBAL_LP-CAMPA_011_Christmas-Trading-Contest_20261218</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Landing Pages</td><td style="text-align:left"><span class="ttag o">Campaign</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#fdab3d">Acceptance</div></td><td><span class="due2 warn">Dec 14</span></td></tr><tr class="row " data-a="open" data-id="I141">
-      <td data-stop="1"><input type="checkbox" data-a="sel" data-id="I141"></td>
-      <td class="nm"><div class="nmw"><span class="tx" title="SVG-EN-GLOBAL_ADS-META_021_Meta-Christmas-Account-Opening_20261226">SVG-EN-GLOBAL_ADS-META_021_Meta-Christmas-Account-Opening_20261226</span></div></td><td class="cmc" title="Updates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></td>
-      <td>Ads</td><td style="text-align:left"><span class="ttag o">Meta</span></td><td><span class="ttag o">GLOBAL</span></td><td><span class="avs"><span class="av " title="Amber · Content &amp; Publishing">A</span></span></td><td class="stc"><div style="background:#579bfc">Running</div></td><td><span class="due2 ">Dec 26</span></td></tr><tr class="sum"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class="dist"><i style="background:#579bfc;width:72.22222222222221%" title="13"></i><i style="background:#e2445c;width:5.555555555555555%" title="1"></i><i style="background:#a25ddc;width:5.555555555555555%" title="1"></i><i style="background:#fdab3d;width:16.666666666666664%" title="3"></i></div></td><td></td></tr></tbody></table></div></div></main></div></div><script>// ===== v12 · data & workflow =====
+/* v15 */
+.updin{width:100%;min-height:120px;resize:vertical;line-height:1.5;padding:10px 12px;font:inherit}
+.updf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}
+.updf .upl{margin:0}
+.updm{white-space:pre-wrap;word-break:break-word}
+.modal.wide{width:1060px}
+.wfbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.wfl{border:1px solid var(--line2);border-radius:12px;overflow:hidden;margin-top:12px}
+.wfr{padding:14px;border-top:1px solid var(--line2)}
+.wfr:first-child{border-top:0}
+.wfr.opt .wfi{border-style:dashed}
+.wftop{display:flex;align-items:flex-start;gap:11px}
+.wfi{width:28px;height:28px;border-radius:50%;border:2px solid var(--c,#8a99a8);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--h);flex:none;margin-top:2px}
+.wfn{flex:1;min-width:0}
+.wfn .inp{height:36px;font-weight:600;width:100%}
+.wfn b{color:var(--h)}
+.wfn .small{margin-top:4px}
+.wfk{font-weight:700}
+.wfx{flex:none}
+.wfo{margin-top:10px;padding-left:39px}
+.wfgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px 14px}
+.wfgrid.one{grid-template-columns:minmax(220px,340px)}
+.wfgrid .fld{margin-bottom:0}
+.wfgrid .fld>label{font-size:11px;color:var(--m);margin-bottom:4px}
+.wfgrid .inp{height:34px;font-size:13px;width:100%}
+.wfo .note{font-size:12px;color:var(--m);padding-top:2px}
+.wfx .ib[disabled]{opacity:.3;cursor:not-allowed}
+.wfadd{display:grid;grid-template-columns:auto 1.4fr 1.2fr 1fr 1.2fr auto;gap:8px;align-items:center;margin-top:14px;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px}
+.wfadd .inp{height:34px;font-size:13px}
+.wfadd b{color:var(--h);font-size:13px}
+.blrow{display:grid;grid-template-columns:30px 1.3fr 1.5fr 1fr 34px;gap:8px;align-items:center;margin-bottom:8px}
+.blrow .inp{height:34px;font-size:13px}
+.blrow .wfi{width:24px;height:24px}
+.ok2{display:inline-flex;align-items:center;gap:5px;color:#00b955;font-weight:600;font-size:13px}
+.wfbar .typ2 button{white-space:nowrap;padding:0 16px}
+.updf{align-items:flex-start}
+/* v16 · workflow overview in the nav + spaces & markets */
+.sph{display:flex;align-items:center;gap:2px;margin:2px 0}
+.sph .ng{flex:1;min-width:0;width:auto;padding:8px 8px;font-size:13px}
+.sph .sq{width:20px;height:20px;border-radius:6px;background:var(--brand);color:var(--on);display:grid;place-items:center;font-size:10px;font-weight:800;flex:none}
+.wfcard{background:var(--shell);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;margin-bottom:16px}
+.wfh2{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.wfh2 .l{flex:1;min-width:240px}
+.wfh2 h3{font-size:16px}
+.wfh2 .d{color:var(--m);font-size:12.5px;margin-top:3px;max-width:720px}
+.wfstats{display:flex;gap:8px;align-items:center;margin-left:auto}
+.wftype{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.wftt{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--m);font-weight:600;margin-bottom:13px}
+.wfscroll{overflow-x:auto;padding-bottom:6px}
+.wfrow{display:flex;align-items:flex-start;min-width:max-content}
+.wfcol{flex:none;width:178px}
+.wn{border:1px solid var(--line2);border-radius:12px;background:var(--cont);padding:11px 12px;border-top:4px solid var(--c);min-height:106px;position:relative}
+.wn.opt{border-style:dashed;border-top-style:solid;background:transparent}
+.wn .wt{display:flex;align-items:flex-start;gap:7px}
+.wn .no{width:21px;height:21px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--h);flex:none}
+.wn .nm{font-weight:800;color:var(--h);font-size:12.5px;line-height:1.35}
+.wn .cnt{margin-left:auto;background:var(--over);color:var(--h);font-size:10.5px;font-weight:800;border-radius:999px;padding:0 6px;line-height:17px;flex:none}
+.wn .kind{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin:7px 0 0 28px}
+.wn .own{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--m);margin-top:8px;line-height:1.35;min-height:20px}
+.wn .own .av{width:20px;height:20px;font-size:8px;flex:none}
+.wfb{margin-top:8px;padding-top:7px;border-top:1px dashed color-mix(in srgb,var(--bad) 40%,var(--line2));font-size:10px;color:var(--bad);font-weight:700;line-height:1.35}
+.wex{border:1px dashed color-mix(in srgb,var(--bad) 60%,var(--line2));background:color-mix(in srgb,var(--bad) 7%,transparent);border-radius:9px;padding:7px 9px;margin:8px 0 0 14px;font-size:10.5px;color:var(--b);line-height:1.4}
+.wex b{color:var(--bad);display:block;font-size:10px;letter-spacing:.03em;margin-bottom:1px}
+.warr{flex:none;width:34px;display:grid;place-items:center;color:var(--line2);height:106px}
+.wflegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--m);font-weight:600}
+.wflegend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:5px}
+.topnav{height:36px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--m);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.topnav:hover{background:var(--hov);color:var(--h)}
+.topnav.on{background:var(--over);border-color:var(--line2);color:var(--h)}
+.topnav.icononly{width:38px;padding:0;justify-content:center}
+.wfemp{padding:34px;text-align:center;color:var(--m);border:1px dashed var(--line2);border-radius:14px}
+</style></head><body><div id="app"></div><script>// ===== v12 · data & workflow =====
 const TODAY = new Date('2026-12-14T10:00:00');
 const ORGS = { mkt: 'Marketing', comp: 'Compliance', local: 'Local Team', tech: 'Tech' };
 const P = {
-  nikki: { n: 'Nikki', org: 'mkt', t: 'Market Lead · GLOBAL', lead: ['GLOBAL'], about: 'Market lead for GLOBAL. Sees and edits every task that touches GLOBAL, reviews topics, copy and final output, and can act on any step except compliance review. Sets up routing for GLOBAL.' },
+  nikki: { n: 'Nikki', org: 'mkt', t: 'Admin · Market Lead · GLOBAL', lead: ['GLOBAL'], admin: true, about: 'Admin of the Marketing space and market lead for GLOBAL. Creates brand-new business lines, edits any workflow, and as GLOBAL lead reviews topics, copy and final output.' },
   amber: { n: 'Amber', org: 'mkt', t: 'Content & Publishing', about: 'Raises topics, writes copy and scripts, owns scheduling and publishing, and executes notices and ads.' },
   felipe: { n: 'Felipe Campos', org: 'mkt', t: 'Design & Video Editing Lead', about: 'Leads the image, cover and video-editing team. Uploads design and cover files; approved files go straight into the Asset Library.' },
   marcos: { n: 'Marcos Praça', org: 'mkt', t: 'Video Recording Lead', about: 'Owns video recording. Tasks reach him once the script is approved (and compliance / localization when needed).' },
@@ -441,8 +423,15 @@ const ROUTE = {
   GLOBAL: { lead: 'nikki', cw: 'amber', comp: 'amelia', des: 'felipe', vid: 'marcos', edit: 'felipe', cov: 'felipe', ui: 'edson', fin: 'nikki', exec: 'amber', dev: 'aiyu', mail: 'amber' },
   KR: { lead: 'nick', cw: 'amber', comp: 'amelia', des: 'felipe', vid: 'marcos', edit: 'felipe', cov: 'felipe', ui: 'edson', fin: 'nick', exec: 'amber', dev: 'aiyu', mail: 'sarah' },
 };
+// business lines each market runs — market leads add existing lines to their market, the Admin creates brand-new ones
+const MKTB = { GLOBAL: ['social', 'notice', 'routine', 'web', 'landing', 'ads'], KR: ['social', 'notice', 'routine'] };
+// per-market, per-step owner overrides set in the Workflow editor: STEPOWN[market][type][stepKey] = person
+const STEPOWN = { GLOBAL: {}, KR: {} };
 // language owners
 const LANGS = { PT: { email: 'allysson', other: 'mariana' }, ES: 'carlos', KO: { SVG: 'sarah', FMA: 'tony' }, CN: 'jonathan', VN: 'jonny' };
+// per-type translation owners set in the Workflow editor: LANGOWN[type]['PT|email'] = person
+const LANGOWN = {};
+const langOwnerFor = (type, l, k) => ((LANGOWN[type] || {})[l + '|' + (k || '')]) || (typeof LANGS[l] === 'string' ? LANGS[l] : LANGS[l][k]);
 const BRANDS = ['SVG', 'FMA'];
 // option lists — market leads and step owners can add to these in Settings
 const OPTS = {
@@ -544,11 +533,24 @@ const BOARDS = {
   landing: { n: 'Landing Pages', types: ['landing'], desc: 'Design → confirm → translation → dev → UI + compliance review → acceptance.', cols: ['type', 'mkt', 'lang', 'who', 'st', 'due', 'date'], dateL: 'Go-live', roles: ['des', 'dev', 'ui', 'comp'] },
   ads: { n: 'Ads', types: ['ads'], desc: 'Plan review → campaign order → UI + compliance → order review → run → results & retro.', cols: ['type', 'mkt', 'who', 'st', 'due', 'date', 'res'], dateL: 'Campaign End', roles: ['lead', 'ui', 'comp', 'exec'] },
 };
+const isAdmin = (p = S.me) => !!(P[p] && P[p].admin);
+const leadMkts = (p = S.me) => (P[p] && P[p].lead) || [];
+// people granted Space settings access by an Admin or market lead
+const SETACC = new Set();
+const canSettings = () => isAdmin() || leadMkts().length > 0 || SETACC.has(S.me);
+const mktsFor = b => Object.keys(MKTB).filter(m => MKTB[m].includes(b));
+const SP = () => SPACES.find(s => s.id === S.space) || SPACES[0];
+function spaceBoards(sp) { const s = sp || SP(); return s.boards.filter(b => BOARDS[b] && mktsFor(b).length); }
+const allBoards = () => [...new Set(SPACES.flatMap(s => s.boards))].filter(b => BOARDS[b]);
+const canWF = b => isAdmin() || leadMkts().some(m => MKTB[m].includes(b));
+const wfMkts = b => isAdmin() ? mktsFor(b) : leadMkts().filter(m => MKTB[m].includes(b));
+const canLine = m => isAdmin() || leadMkts().includes(m);
+function ownerOf(it, s) { return (it.so && it.so[s.k]) || it.who[s.a] || ((STEPOWN[it.markets[0]] || {})[it.type] || {})[s.k] || routeOf(it, s.a); }
 const isFixed = it => it.type === 'routine' && it.tags[0] !== 'New Content';
 const TAGKEY = { social_img: 'imgFormats', social_vid: 'vidFormats', notice: 'channels', routine: 'routineTypes', web: 'pages', landing: 'lpTypes', ads: 'adChannels' };
 
 // ===== state =====
-const S = { me: 'nikki', view: { k: 'mywork' }, open: null, sel: new Set(), q: '', fPerson: '', fStatus: '', fMkt: '', edit: false, closed: new Set(), menu: null, modal: null, rej: false, tab: 'table', theme: 'dark', bell: false, nav: {}, up: {}, xo: new Set(), colw: {}, fBoard: '', fDue: '' };
+const S = { me: 'nikki', space: 'mkt', wfMkt: 'GLOBAL', view: { k: 'mywork' }, open: null, sel: new Set(), q: '', fPerson: '', fStatus: '', fMkt: '', edit: false, closed: new Set(), menu: null, modal: null, rej: false, tab: 'table', theme: 'dark', bell: false, nav: {}, up: {}, xo: new Set(), colw: {}, fBoard: '', fDue: '' };
 let items = [], assets = [], inbox = [];
 let SEQ = 100; const uid = () => 'I' + (++SEQ);
 let CLOCK = 10 * 60;
@@ -568,9 +570,10 @@ const routeOf = (it, r) => (ROUTE[it.markets[0]] || ROUTE.GLOBAL)[r];
 function langOwners(it, l) {
   if (it.lo && it.lo[l]) return [it.lo[l]];
   const o = LANGS[l]; if (!o) return [];
-  if (typeof o === 'string') return [o];
-  if (l === 'KO') return [o[it.brand] || o.SVG];
-  if (l === 'PT') { const r = []; const email = it.tags.includes('Email'); const other = it.board === 'social' || it.board === 'landing' || it.tags.some(t => t !== 'Email') || !email; if (email) r.push(o.email); if (other) r.push(o.other); return r; }
+  const own = k => langOwnerFor(it.type, l, k);
+  if (typeof o === 'string') return [own('')];
+  if (l === 'KO') return [own(it.brand) || own('SVG')];
+  if (l === 'PT') { const r = []; const email = it.tags.includes('Email'); const other = it.board === 'social' || it.board === 'landing' || it.tags.some(t => t !== 'Email') || !email; if (email) r.push(own('email')); if (other) r.push(own('other')); return r; }
   return [];
 }
 function handlers(it) {
@@ -582,7 +585,7 @@ function handlers(it) {
   if (s.t === 'multi') return it.reviewers.filter(p => !it.rv[p]);
   if (s.t === 'mpub') return it.markets.filter(m => !it.mp[m]).map(m => mailOwner(it, m));
   if (it.subs.length && s.k === 'pub') return [...new Set(it.subs.filter(x => s.k === 'sched' ? !x.date : x.st !== 'published').map(x => x.owner))];
-  return [it.who[s.a]].filter(Boolean);
+  return [ownerOf(it, s)].filter(Boolean);
 }
 const mailOwner = (it, m) => (it.mo && it.mo[m]) || (ROUTE[m] || ROUTE.GLOBAL).mail;
 const mine = it => handlers(it).includes(S.me);
@@ -594,7 +597,7 @@ function involved(it, p) {
   if (it.who.owner === p) return true;
   if (it.draft) return false;
   const st = T[it.type].steps, ci = st.findIndex(s => s.k === it.st);
-  return st.some((s, i) => i <= ci && !skipped(it, s) && (s.t === 'par' ? [it.who.edit, it.who.cov, it.who.ui].includes(p) : s.t === 'multi' ? it.reviewers.includes(p) : s.t === 'mpub' ? it.markets.some(m => mailOwner(it, m) === p) : s.t === 'langs' ? it.langs.some(l => langOwners(it, l).includes(p)) : s.a && it.who[s.a] === p));
+  return st.some((s, i) => i <= ci && !skipped(it, s) && (s.t === 'par' ? [it.who.edit, it.who.cov, it.who.ui].includes(p) : s.t === 'multi' ? it.reviewers.includes(p) : s.t === 'mpub' ? it.markets.some(m => mailOwner(it, m) === p) : s.t === 'langs' ? it.langs.some(l => langOwners(it, l).includes(p)) : s.a && ownerOf(it, s) === p));
 }
 const inSpace = () => P[S.me].org === 'mkt';
 function visible(it) { if (it.draft) return it.who.owner === S.me; return inSpace() || involved(it, S.me) || isLead(it); }
@@ -620,6 +623,7 @@ function mk(board, type, o) {
   const it = Object.assign({ id: uid(), board, type, name: '', title: '', subs: [], reviewers: [], rv: {}, mp: {}, lo: {}, mo: {}, brief: '', tags: [], plat: [], topic: [], markets: ['GLOBAL'], langs: [], ls: {}, brand: 'SVG', who: {}, st: null, due: '', date: '', url: '', comp: true, mode: 'fixed', needTest: false, f: {}, files: {}, log: [], upd: [], back: '', needInfo: false, sub: { edit: 'doing', cover: 'doing' }, done: {}, draft: false }, o);
   const roles = BOARDS[board].roles; const rl = Array.isArray(roles) ? roles : roles[type === 'social_vid' ? 'vid' : 'img'];
   it.who = Object.assign({ owner: o.owner || 'amber' }, Object.fromEntries(rl.map(r => [r, routeOf(it, r)])), o.who || {});
+  it.so = Object.assign({}, (STEPOWN[it.markets[0]] || {})[type] || {}, o.so || {});
   if (!it.name) { it.seq = it.seq || SEQN[type]++; it.name = genName(it, it.seq); }
   if (o.multi && !it.subs.length) it.subs = subsFor(it, it.seq || SEQN[type]++, it.who.owner);
   if (!it.st) it.st = firstOf(it);
@@ -677,12 +681,10 @@ function seed() {
     mk('web', 'web', { title: 'Homepage banner · Christmas', tags: ['Homepage'], st: 'review', due: '2026-12-14', date: '2026-12-16', f: { page: 'https://svg.example.com/?v=xmas' } }),
     mk('web', 'web', { title: 'Product page · gold spreads', tags: ['Product Page'], st: 'done', due: '2026-11-25', date: '2026-11-28', url: 'https://svg.example.com/gold' }),
 
-    mk('landing', 'landing', { title: 'Account opening · Korea', tags: ['Account Opening'], markets: ['KR'], langs: ['KO'], st: 'local', due: '2026-12-16', date: '2026-12-30', owner: 'nick', f: { fig: 'https://figma.com/file/kr-account' } }),
     mk('landing', 'landing', { title: 'IB recruitment page', tags: ['IB'], st: 'dev', due: '2026-12-15', date: '2027-01-08', f: { fig: 'https://figma.com/file/ib-page' } }),
     mk('landing', 'landing', { title: 'Christmas trading contest', tags: ['Campaign'], st: 'check', due: '2026-12-14', date: '2026-12-18', f: { stage: 'https://stage.svg.example.com/xmas' } }),
 
     mk('ads', 'ads', { title: 'Meta · Christmas account opening', tags: ['Meta'], st: 'run', due: '2026-12-26', date: '2026-12-26', f: { orderNo: 'AD-2312' }, owner: 'nikki' }),
-    mk('ads', 'ads', { title: 'Google · KR gold keywords', tags: ['Google'], markets: ['KR'], st: 'planrev', due: '2026-12-15', date: '2027-01-10', owner: 'nick', who: { exec: 'nick' }, files: { plan: [fl('kr_gold_keywords_plan.pdf')] } }),
     mk('ads', 'ads', { title: 'TikTok · November acquisition', tags: ['TikTok Ads'], st: 'done', due: '2026-11-30', date: '2026-11-30', f: { spend: 8200, conv: 164, retro: 'CPA below target; creative B performed best.' }, owner: 'nikki' }),
   );
   items.forEach(it => { if (!it.title) { const p = it.name.split('_'); it.seq = +p[p.length - 2]; it.title = p[p.length - 1].replace(/-/g, ' '); } rename(it); });
@@ -815,6 +817,7 @@ const IC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
   chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', hist: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+  flow: '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3a2 2 0 0 0 2 2h9v1"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', clip: '<path d="m21.4 11.6-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>', link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>', globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>', plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
 };
 const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
@@ -917,20 +920,19 @@ const mktMenu = () => `<span class="rel"><button class="tbb ${S.fMkt ? 'on' : ''
 
 // ===== pages =====
 function pageBoard(bid) {
-  const b = BOARDS[bid];
+  const b = BOARDS[bid], sp = SPACES.find(s => s.id === S.view.s) || SP();
   const all = items.filter(it => it.board === bid && visible(it));
-  const tabs = `<div class="vt"><button class="${S.tab === 'table' ? 'on' : ''}" data-a="tab" data-v="table">Main Table</button><button class="${S.tab === 'flow' ? 'on' : ''}" data-a="tab" data-v="flow">Workflow</button>${bid === 'social' ? `<button class="${S.tab === 'assets' ? 'on' : ''}" data-a="tab" data-v="assets">Asset Library <span class="muted">${assets.length}</span></button>` : ''}</div>`;
-  const top = head('Task Management · Marketing space', b.n, b.desc) + tabs;
+  const tabs = `<div class="vt"><button class="${S.tab === 'table' ? 'on' : ''}" data-a="tab" data-v="table">Main Table</button>${bid === 'social' ? `<button class="${S.tab === 'assets' ? 'on' : ''}" data-a="tab" data-v="assets">Asset Library <span class="muted">${assets.length}</span></button>` : ''}</div>`;
+  const top = head(`Task Management · ${sp.n} space`, b.n, b.desc) + tabs;
   if (S.tab === 'assets' && bid === 'social') return top + pageAssets();
   const people = [...new Set(all.flatMap(handlers))];
   const stats = [...new Set(all.map(stLabel))];
   const tb = `<div class="tb">
-    <span class="newb"><button class="btn pri" data-a="new" data-board="${bid}">New request</button><button class="btn pri rel" data-a="menu" data-m="newm">${ic('chev', 14)}${S.menu === 'newm' ? `<div class="menu" style="left:auto;right:0"><div class="mi" data-a="import" data-board="${bid}">Bulk import (CSV)</div></div>` : ''}</button></span>
+    <span class="newb"><button class="btn pri" data-a="new" data-board="${bid}">New ${esc(b.n)} request</button><button class="btn pri rel" data-a="menu" data-m="newm">${ic('chev', 14)}${S.menu === 'newm' ? `<div class="menu" style="left:auto;right:0"><div class="mi" data-a="import" data-board="${bid}">Bulk import (CSV)</div></div>` : ''}</button></span>
     <input class="q" data-a="q" placeholder="Search tasks / tags" value="${esc(S.q)}">
     ${filterBar(all, { person: 1 })}
   </div>`;
   const list = filtered(all);
-  if (S.tab === 'flow') return top + tb + flowView(b, list);
   const cur = TODAY.toISOString().slice(0, 7);
   const byM = {}; list.forEach(it => { const k = (it.date || it.due || TODAY.toISOString()).slice(0, 7); (byM[k] = byM[k] || []).push(it); });
   const keys = Object.keys(byM).sort().reverse();
@@ -951,6 +953,100 @@ function flowView(b, list) {
     return `<div class="frow"><div class="frt">${chip(T[type].n, FMTC[T[type].n] || '#5f6b75')} workflow <span class="muted small" style="font-weight:600">${nt(its.length)} · dashed steps only run when needed</span></div><div class="fr">${boxes}</div></div>`;
   }).join('')}</div>`;
 }
+// ===== v16 · workflow overview page =====
+const WF_KIND = s => s.t === 'done' ? ['End', '#00b955'] : s.t === 'review' ? ['Review', '#fdab3d'] : s.t === 'multi' ? ['Review · all', '#fdab3d'] : s.t === 'langs' ? ['Per language', '#579bfc'] : s.t === 'par' ? ['In parallel', '#579bfc'] : s.t === 'mpub' ? ['Per market', '#579bfc'] : ['Work', '#579bfc'];
+function wfOwners(type, s, mk) {
+  if (s.t === 'done' || s.t === 'multi' || s.a === 'owner') return [];
+  if (s.t === 'par') return [ROUTE[mk].edit, ROUTE[mk].cov, ROUTE[mk].ui];
+  if (s.t === 'langs') return [];
+  if (s.t === 'mpub') return Object.keys(ROUTE).map(m => ROUTE[m].mail);
+  return [stepOwnerVal(mk, type, s)];
+}
+function wfOwnerLabel(type, s, mk) {
+  if (s.t === 'done') return 'Workflow complete';
+  if (s.t === 'par') return `Edit ${pn(ROUTE[mk].edit)} · Cover ${pn(ROUTE[mk].cov)}`;
+  if (s.t === 'langs') return `Languages: ${Object.keys(LANGS).join(' · ')}`;
+  if (s.t === 'multi') return 'Picked on each request';
+  if (s.t === 'mpub') return 'Each market’s email publisher';
+  if (s.a === 'owner') return 'Requester';
+  return pn(stepOwnerVal(mk, type, s));
+}
+function wfChart(type, mk) {
+  const st = T[type].steps, main = st.filter(s => s.k !== 'fix'), fixes = st.filter(s => s.k === 'fix');
+  const idx = k => main.findIndex(s => s.k === k);
+  const live = items.filter(it => !it.draft && it.type === type);
+  const cols = main.map((s, i) => {
+    const [kl, kc] = WF_KIND(s), n = live.filter(it => it.st === s.k).length;
+    const own = [...new Set(wfOwners(type, s, mk))], lab = wfOwnerLabel(type, s, mk);
+    const fix = fixes.find(f => f.next === s.k);
+    const bi = s.rej && s.t !== 'done' ? idx(s.rej) : -1;
+    const back = bi >= 0 && bi < i ? main[bi] : null;
+    return `<div class="wfcol"><div class="wn ${s.skip ? 'opt' : ''}" style="--c:${kc}">
+      <div class="wt"><span class="no">${i + 1}</span><span class="nm">${esc(s.n)}</span>${n ? `<span class="cnt">${n}</span>` : ''}</div>
+      <div class="kind" style="color:${kc}">${kl}${s.skip ? ' · when needed' : ''}</div>
+      <div class="own">${own.length ? avs(own) : ''}<span>${esc(lab)}</span></div>
+      ${back ? `<div class="wfb">↩ Sent back to ${esc(back.n)}</div>` : ''}
+      </div>${fix ? `<div class="wex"><b>↩ If sent back</b>${esc(fix.n)} · requester revises, then back to “${esc(s.n)}”</div>` : ''}</div>${i < main.length - 1 ? `<div class="warr">${ic('arrow', 15)}</div>` : ''}`;
+  }).join('');
+  return `<div class="wfscroll"><div class="wfrow">${cols}</div></div>`;
+}
+function pageWorkflow() {
+  const sp = SPACES.find(s => s.id === S.view.s) || SP();
+  const boards = spaceBoards(sp), mkts = [...new Set(boards.flatMap(b => mktsFor(b)))];
+  if (!S.wfMkt || !mkts.includes(S.wfMkt)) S.wfMkt = mkts.includes('GLOBAL') ? 'GLOBAL' : (mkts[0] || 'GLOBAL');
+  const cards = boards.map(bid => {
+    const b = BOARDS[bid], types = b.types.filter(t => T[t]);
+    return `<div class="wfcard"><div class="wfh2"><div class="l"><h3>${esc(b.n)}</h3><div class="d">${esc(b.desc)}</div></div><div class="wfstats">
+      <button class="btn sec sm" data-a="go" data-k="board" data-b="${bid}" data-s="${sp.id}">Open board</button>
+      ${canWF(bid) ? `<button class="btn sec sm" data-a="wf" data-board="${bid}">${ic('edit', 14)} Edit workflow</button>` : ''}</div></div>
+      ${types.map(type => `<div class="wftype"><div class="wftt">${chip(T[type].n, FMTC[T[type].n] || '#5f6b75')}<span>${nt(items.filter(it => !it.draft && it.type === type).length)} in this flow</span></div>${wfChart(type, S.wfMkt)}</div>`).join('')}
+    </div>`;
+  }).join('');
+  return head(`Task Management · ${sp.n} space`, 'Workflow', 'Every business line in one place — steps and owners per market. Dashed steps only run when needed; “↩” on a review shows the step it sends the work back to.') +
+    `<div class="tb"><div class="chips"><span class="muted small" style="align-self:center;font-weight:700">Owners for</span>${mkts.map(m => `<button class="${S.wfMkt === m ? 'on' : ''}" data-a="wfm" data-v="${m}" title="Market lead: ${esc(pn(ROUTE[m].lead))}">${m}</button>`).join('') || '<span class="muted small">No markets yet</span>'}</div></div>` +
+    (cards || `<div class="wfemp">No business lines in this space yet — add one in Space settings.</div>`) +
+    `<div class="wflegend"><span><i style="color:#579bfc"></i>Work</span><span><i style="color:#fdab3d"></i>Review</span><span><i style="color:#a25ddc"></i>Compliance</span><span><i style="color:#00b955"></i>End</span><span><b style="color:var(--bad)">↩</b> Sends work back</span><span>Dashed card · only when needed</span></div>`;
+}
+function boardRoles(b) { const r = BOARDS[b].roles; return [...new Set(Array.isArray(r) ? r : Object.values(r).flat())]; }
+function stepOwnerVal(m, type, s) { return ((STEPOWN[m] || {})[type] || {})[s.k] || ROUTE[m][s.a]; }
+function wfModal(m) {
+  const b = BOARDS[m.board], type = m.type, st = T[type].steps, edit = canWF(m.board), mk = m.mkt;
+  const mkts = edit ? wfMkts(m.board) : mktsFor(m.board);
+  const pick = (attr, k, val) => edit ? `<select class="inp sm" ${attr}="${k}">${Object.keys(P).map(p => `<option value="${p}" ${val === p ? 'selected' : ''}>${P[p].n}</option>`).join('')}</select>` : `${av(val)} ${pn(val)}`;
+  const own = s => {
+    if (s.t === 'done') return '<div class="note">—</div>';
+    if (s.t === 'par') return `<div class="wfgrid">${[[RL.edit, 'edit', ROUTE[mk].edit], [RL.cov, 'cov', ROUTE[mk].cov], ['UI review', 'ui', ROUTE[mk].ui]].map(([lb, k, val]) => `<div class="fld"><label>${lb}</label>${pick('data-wfr', k, val)}</div>`).join('')}</div>`;
+    if (s.t === 'langs') {
+      const combos = Object.entries(LANGS).flatMap(([l, o]) => typeof o === 'string' ? [[l, l + '|', '', l]] : Object.entries(o).map(([k]) => [`${l} · ${k === 'email' ? 'Email' : k === 'other' ? 'Social / in-app' : k}`, l + '|' + k, k, l]));
+      return `<div class="wfgrid">${combos.map(([lb, key, k, l]) => `<div class="fld"><label>${esc(lb)}</label>${pick('data-wfl', key, langOwnerFor(type, l, k))}</div>`).join('')}</div>`;
+    }
+    if (s.t === 'multi') return '<div class="note">Picked by the requester on each request</div>';
+    if (s.t === 'mpub') return `<div class="wfgrid">${mktsFor(m.board).map(x => `<div class="fld"><label>${x} email</label>${edit && wfMkts(m.board).includes(x) ? pick('data-wfmail', x, ROUTE[x].mail) : `${av(ROUTE[x].mail)} ${pn(ROUTE[x].mail)}`}</div>`).join('')}</div>`;
+    if (s.a === 'owner') return '<div class="note">The requester</div>';
+    return `<div class="wfgrid one"><div class="fld"><label>Step owner</label>${pick('data-wfo', s.k, stepOwnerVal(mk, type, s))}</div></div>`;
+  };
+  const kind = s => s.t === 'done' ? ['End', '#00b955'] : s.t === 'review' || s.t === 'multi' ? ['Review', '#fdab3d'] : s.t === 'langs' ? ['Per language', '#579bfc'] : s.t === 'par' ? ['In parallel', '#579bfc'] : s.t === 'mpub' ? ['Per market', '#579bfc'] : ['Work', '#579bfc'];
+  const cond = s => s.k === 'fix' ? 'Only when sent back' : s.skip ? 'Only when needed' : '';
+  const rows = st.map((s, i) => { const [kl, kc] = kind(s); const busy = items.some(it => !it.draft && it.type === type && it.st === s.k);
+    return `<div class="wfr ${s.skip ? 'opt' : ''}"><div class="wftop"><span class="wfi" style="--c:${kc}">${i + 1}</span>
+      <div class="wfn">${edit && s.t !== 'done' ? `<input class="inp" data-wfn="${s.k}" value="${esc(s.n)}">` : `<b>${esc(s.n)}</b>`}<div class="muted small"><span class="wfk" style="color:${kc}">${kl}</span>${cond(s) ? ' · ' + cond(s) : ''}</div></div>
+      <div class="wfx">${edit && s.t !== 'done' && s.k !== 'fix' ? `<button class="ib" data-a="wfdel" data-v="${s.k}" title="${busy ? 'Tasks are on this step right now' : 'Remove step'}" ${busy ? 'disabled' : ''}>${ic('trash', 16)}</button>` : ''}</div></div>
+      <div class="wfo">${own(s)}</div></div>`; }).join('');
+  const add = edit ? `<div class="wfadd"><b>Add a step</b><input class="inp" id="wfaddn" placeholder="Step name, e.g. Legal check"><select class="inp" id="wfaddk"><option value="work">Do the work</option><option value="review">Review · approve or send back</option></select><select class="inp" id="wfaddp">${Object.keys(P).map(p => `<option value="${p}">${P[p].n}</option>`).join('')}</select><select class="inp" id="wfaddpos">${st.filter(s => s.t !== 'done').map(s => `<option value="${s.k}" ${s === st[st.length - 2] ? 'selected' : ''}>after ${esc(s.n)}</option>`).join('')}</select><button class="btn pri sm" data-a="wfadd">Add</button></div>` : '';
+  const body = `<div class="wfbar">${b.types.length > 1 ? `<div class="typ2">${b.types.map(x => `<button class="${x === type ? 'on' : ''}" data-a="wftype" data-v="${x}">${esc(T[x].n)}</button>`).join('')}</div>` : ''}
+    <div class="chips"><span class="muted small" style="align-self:center">Owners for</span>${mkts.map(x => `<button class="${x === mk ? 'on' : ''}" data-a="wfmkt" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div class="info"><span>${edit ? `Steps are shared by every market. Step owners are per market (you’re editing ${mk}); translation owners apply to this type across markets. Changes apply to new requests — to change who handles an open task, edit that task.` : 'Only the Admin and market leads can change this workflow.'}</span></div>
+    <div class="wfl">${rows}</div>${add}`;
+  return [`${b.n} · Workflow`, body, `<button class="btn sec" data-a="mclose">Done</button>`];
+}
+function linesH(sp) {
+  const s0 = sp || SP(), mk = Object.keys(MKTB);
+  const cell = (b, m) => MKTB[m].includes(b) ? `<span class="ok2">${ic('check', 13)} Running</span>` : canLine(m) ? `<button class="btn sec sm" data-a="blon" data-b="${b}" data-m="${m}">${ic('plus', 13)} Add to ${m}</button>` : '<span class="muted">—</span>';
+  return `<div class="gh"><h3>Business lines in ${esc(s0.n)}</h3>${isAdmin() ? `<button class="btn pri sm" data-a="newbl" style="margin-left:auto">${ic('plus', 14)} New business line</button>` : ''}</div>
+    <div class="muted small" style="margin:-4px 0 10px">Market leads add an existing line to their own market. Step and language owners are set in Workflow. ${isAdmin() ? 'As Admin you can also create a brand-new line.' : 'Brand-new lines are created by the Admin (Nikki).'}</div>
+    <div class="tw"><table class="mt" style="--gc:#00b955;--minw:700px"><colgroup><col style="width:38px"><col style="width:260px">${mk.map(() => '<col>').join('')}</colgroup><thead><tr><th></th><th class="nm">Business line</th>${mk.map(m => `<th>${m} <span class="muted small">· ${pn(ROUTE[m].lead)}</span></th>`).join('')}</tr></thead>
+    <tbody>${s0.boards.filter(b => BOARDS[b]).map(b => `<tr><td></td><td class="nm"><b>${esc(BOARDS[b].n)}</b>${BOARDS[b].custom ? ' <span class="ttag o">New</span>' : ''}</td>${mk.map(m => `<td>${cell(b, m)}</td>`).join('')}</tr>`).join('') || `<tr><td></td><td class="nm muted" colspan="${mk.length + 1}">No business lines in this space yet</td></tr>`}</tbody></table></div>`;
+}
 function pageMyWork() {
   const me = P[S.me], vis = items.filter(visible), active = vis.filter(it => !it.draft && stepOf(it).t !== 'done');
   const drafts = filtered(vis.filter(it => it.draft && it.who.owner === S.me));
@@ -960,15 +1056,16 @@ function pageMyWork() {
   const myMkts = me.lead || [];
   const inMkt = filtered(active.filter(it => !mine(it) && isLead(it)));
   const reqs = filtered(active.filter(it => it.who.owner === S.me && !mine(it) && !isLead(it)));
-  const later = it => { const st = T[it.type].steps, ci = st.findIndex(x => x.k === it.st); return st.some((s, i) => i > ci && !skipped(it, s) && (s.t === 'par' ? [it.who.edit, it.who.cov, it.who.ui] : s.t === 'langs' ? it.langs.flatMap(l => langOwners(it, l)) : [it.who[s.a]]).includes(S.me)); };
+  const later = it => { const st = T[it.type].steps, ci = st.findIndex(x => x.k === it.st); return st.some((s, i) => i > ci && !skipped(it, s) && (s.t === 'par' ? [it.who.edit, it.who.cov, it.who.ui] : s.t === 'langs' ? it.langs.flatMap(l => langOwners(it, l)) : [ownerOf(it, s)]).includes(S.me)); };
   const upcoming = filtered(active.filter(it => !mine(it) && !isLead(it) && it.who.owner !== S.me && later(it)));
   const stat = (n, l, c) => `<div class="pst"><div class="n" style="color:${c}">${n}</div><div class="l">${l}</div></div>`;
-  const strip = `<div class="persona">${av(S.me)}<div class="pb"><div class="pn">${esc(me.n)} <span class="muted small">· ${esc(ORGS[me.org])} · ${esc(me.t)}</span></div><div class="pa">${esc(me.about)}</div></div>
-    <div class="psts">${stat(now_.length, 'Waiting for me', '#579bfc')}${myMkts.length ? stat(inMkt.length, `Open in ${myMkts.join(' / ')}`, '#fdab3d') : stat(reqs.length, 'My requests in progress', '#a25ddc')}${stat(g.o.length, 'Overdue', '#e2445c')}${drafts.length ? stat(drafts.length, 'Drafts to submit', DRAFTC) : upcoming.length ? stat(upcoming.length, 'Coming my way', '#00b955') : ''}</div></div>`;
+  const h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const stats = `<div class="psts">${stat(now_.length, 'Waiting for me', '#579bfc')}${myMkts.length ? stat(inMkt.length, `Open in ${myMkts.join(' / ')}`, '#fdab3d') : stat(reqs.length, 'My requests in progress', '#a25ddc')}${stat(g.o.length, 'Overdue', '#e2445c')}${drafts.length ? stat(drafts.length, 'Drafts to submit', DRAFTC) : upcoming.length ? stat(upcoming.length, 'Coming my way', '#00b955') : ''}</div>`;
+  const top = `<div class="ph myhead"><div class="l"><div class="over">My Tasks</div><h1>${greet}, ${esc(me.n)}</h1></div>${stats}</div>`;
   const C1 = ['board', 'type', 'mkt', 'st', 'due'];
   const G = [['o', 'Overdue', '#e2445c'], ['t', 'Due today', '#fdab3d'], ['w', 'This week', '#579bfc'], ['l', 'Later', '#8a99a8']];
   const mineH = G.filter(x => g[x[0]].length).map(x => group('my' + x[0], `Waiting for me · ${x[1]}`, g[x[0]].sort((a, c) => (a.due || '').localeCompare(c.due || '')), x[2], C1, {})).join('') || '<div class="card empty" style="padding:28px;margin-bottom:28px">Nothing is waiting for you right now</div>';
-  return head('My Tasks', `Good morning, ${me.n}`, '') + strip +
+  return top +
     `<div class="tb"><button class="btn pri" data-a="new">${ic('plus', 15)} New request</button><input class="q" data-a="q" placeholder="Search tasks / tags" value="${esc(S.q)}">${filterBar(vis.filter(it => !it.draft), { board: 1 })}</div>` +
     (drafts.length ? group('mydraft', 'My drafts · not submitted yet', drafts, DRAFTC, ['board', 'type', 'mkt', 'lang', 'due'], {}, `<button class="btn pri sm" data-a="suball" style="margin-left:auto">Submit all ${drafts.length}</button>`) : '') +
     mineH +
@@ -1015,13 +1112,49 @@ function pageAssets() {
 function pagePh(name) { return head('Marketing Portal', name, '') + `<div class="ph2">This module already exists in the Marketing Portal and isn’t part of this prototype.</div>`; }
 const canRoute = () => !!P[S.me].lead;
 const canOpts = () => canRoute() || Object.values(ROUTE).some(r => Object.values(r).includes(S.me));
+function spacesH() {
+  return `<div class="gh"><h3>Spaces</h3>${isAdmin() ? `<button class="btn pri sm" data-a="newsp" style="margin-left:auto">${ic('plus', 14)} New space</button>` : ''}</div>
+    <div class="muted small" style="margin:-4px 0 10px">A space groups business lines and markets. Each space has its own settings, boards and workflow.</div>
+    <div class="tw"><table class="mt" style="--gc:#579bfc;--minw:760px"><colgroup><col style="width:38px"><col style="width:220px"><col style="width:260px"><col><col style="width:150px"></colgroup><thead><tr><th></th><th class="nm">Space</th><th style="text-align:left">Markets</th><th>Business lines</th><th></th></tr></thead><tbody>
+    ${SPACES.map(s => { const ms = [...new Set(s.boards.flatMap(b => mktsFor(b)))]; return `<tr><td></td><td class="nm"><b>${esc(s.n)}</b>${s.id === S.space ? ' <span class="ttag" style="background:var(--brand);color:var(--on)">Current</span>' : ''}</td><td style="text-align:left">${ms.map(m => chip(m)).join('') || '<span class="muted">—</span>'}</td><td>${s.boards.filter(b => BOARDS[b]).length}</td><td><button class="btn sec sm" data-a="go" data-k="settings" data-s="${s.id}">Open settings</button></td></tr>`; }).join('')}
+    </tbody></table></div>`;
+}
+function marketsH() {
+  const mk = Object.keys(ROUTE);
+  return `<div class="gh"><h3>Markets</h3>${isAdmin() ? `<button class="btn pri sm" data-a="newmk" style="margin-left:auto">${ic('plus', 14)} New market</button>` : ''}</div>
+    <div class="muted small" style="margin:-4px 0 10px">A market has its own lead and routing. Add a market, then give it business lines; step owners are set in its Workflow.</div>
+    <div class="tw"><table class="mt" style="--gc:#579bfc;--minw:820px"><colgroup><col style="width:38px"><col style="width:150px"><col style="width:230px"><col></colgroup><thead><tr><th></th><th class="nm">Market</th><th>Market lead</th><th style="text-align:left">Business lines running</th></tr></thead><tbody>
+    ${mk.map(m => `<tr><td></td><td class="nm"><b>${esc(m)}</b></td><td style="text-align:left">${av(ROUTE[m].lead)} ${pn(ROUTE[m].lead)}</td><td style="text-align:left">${MKTB[m].map(b => chip(BOARDS[b] ? BOARDS[b].n : b)).join('') || '<span class="muted">None yet</span>'}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+function typeMainOwner(m, type) {
+  const s = T[type].steps.find(x => x.t === 'work' && x.a && x.a !== 'owner' && !x.skip);
+  return s ? stepOwnerVal(m, type, s) : ROUTE[m].lead;
+}
+function keyOwnersH(sp) {
+  const mk = Object.keys(ROUTE), types = [...new Set(sp.boards.filter(b => BOARDS[b]).flatMap(b => BOARDS[b].types))];
+  return `<div class="gh" style="margin-top:26px"><h3>Key owners</h3></div>
+    <div class="muted small" style="margin:-4px 0 10px">The short list for this space. Step and language owners are set in each Workflow.</div>
+    <div class="tw"><table class="mt" style="--gc:#00b955;--minw:760px"><colgroup><col style="width:38px"><col style="width:220px">${mk.map(() => '<col>').join('')}</colgroup><thead><tr><th></th><th class="nm">Owner</th>${mk.map(m => `<th>${m}</th>`).join('')}</tr></thead><tbody>
+    <tr><td></td><td class="nm"><b>Market lead</b></td>${mk.map(m => `<td style="text-align:left">${av(ROUTE[m].lead)} ${pn(ROUTE[m].lead)}</td>`).join('')}</tr>
+    ${types.map(t => `<tr><td></td><td class="nm"><b>${esc(T[t].n)}</b></td>${mk.map(m => { const p = typeMainOwner(m, t); return `<td style="text-align:left">${av(p)} ${pn(p)}</td>`; }).join('')}</tr>`).join('')}
+    </tbody></table></div>`;
+}
+function accessH() {
+  if (!isAdmin() && !leadMkts().length) return '';
+  const people = Object.keys(P).filter(p => !isAdmin(p) && !((P[p].lead || []).length));
+  return `<div class="gh" style="margin-top:26px"><h3>Settings access</h3></div>
+    <div class="muted small" style="margin:-4px 0 10px">Space settings is visible to Admins and market leads. Click a person to give or remove access.</div>
+    <div class="card" style="padding:14px 18px"><div class="chips">${people.map(p => `<button class="${SETACC.has(p) ? 'on' : ''}" data-a="setacc" data-v="${p}" title="${SETACC.has(p) ? 'Remove access' : 'Give access'}">${esc(P[p].n)}</button>`).join('')}</div></div>`;
+}
 function pageSettings() {
-  const roles = Object.keys(ROUTE.GLOBAL);
+  const sp = SPACES.find(s => s.id === S.view.s) || SP();
   const OL = { imgFormats: 'Image formats', vidFormats: 'Video formats', platforms: 'Publishing platforms', topics: 'Topics', channels: 'Notice channels', routineTypes: 'Routine notice types', pages: 'Website pages', lpTypes: 'Landing page types', adChannels: 'Ad channels' };
-  const sel = (m, r) => canRoute() && (P[S.me].lead || []).includes(m) ? `<select class="inp" data-route="${m}|${r}">${Object.keys(P).map(p => `<option value="${p}" ${ROUTE[m][r] === p ? 'selected' : ''}>${P[p].n}</option>`).join('')}</select>` : `${av(ROUTE[m][r])} ${pn(ROUTE[m][r])}`;
-  return head('Task Management', 'Routing & fields', 'New requests are assigned automatically from this table — requesters never pick reviewers. Market leads set routing for their own market; market leads and step owners can add field options.') +
-    `<div class="gh"><h3>Routing by market</h3></div><div class="tw"><table class="mt" style="--gc:#00b955;--minw:700px"><colgroup><col style="width:38px"><col style="width:220px">${Object.keys(ROUTE).map(() => '<col>').join('')}</colgroup><thead><tr><th></th><th class="nm">Step owner</th>${Object.keys(ROUTE).map(m => `<th>${m}</th>`).join('')}</tr></thead><tbody>${roles.map(r => `<tr><td></td><td class="nm"><b>${RL[r]}</b></td>${Object.keys(ROUTE).map(m => `<td style="text-align:left">${sel(m, r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <div class="gh" style="margin-top:26px"><h3>Language owners</h3></div><div class="card" style="padding:14px 18px"><div class="kv">${Object.entries(LANGS).map(([l, o]) => `<div class="k">${l}</div><div class="v">${typeof o === 'string' ? pn(o) : l === 'PT' ? `Email · ${pn(o.email)} &nbsp;·&nbsp; Social / in-app · ${pn(o.other)}` : Object.entries(o).map(([b, p]) => `${b} · ${pn(p)}`).join(' &nbsp;·&nbsp; ')}</div>`).join('')}</div></div>
+  const lscope = o => typeof o === 'string' ? 'All formats' : Object.keys(o).map(k => k === 'email' ? 'Email' : k === 'other' ? 'Social / in-app' : k).join(' · ');
+  return head(`Task Management · ${sp.n} space`, 'Space settings', 'Which business lines each market runs, the key owners, and the options on request forms. Step and language owners are set in each Workflow.') +
+    spacesH() + `<div style="height:22px"></div>` + marketsH() + `<div style="height:22px"></div>` + linesH(sp) + keyOwnersH(sp) +
+    `<div class="gh" style="margin-top:26px"><h3>Languages</h3></div><div class="card" style="padding:14px 18px"><div class="kv">${Object.entries(LANGS).map(([l, o]) => `<div class="k">${l}</div><div class="v">${lscope(o)}</div>`).join('')}</div></div>
+    ${accessH()}
     <div class="gh" style="margin-top:26px"><h3>Field options</h3></div>${Object.entries(OL).map(([k, l]) => `<div class="card" style="padding:12px 16px;margin-bottom:10px"><div style="font-weight:700;color:var(--h);margin-bottom:8px">${l}</div><div class="chips" style="align-items:center">${OPTS[k].map(x => `<button class="on" style="cursor:default">${esc(x)}</button>`).join('')}${canOpts() ? `<input class="inp" data-opt="${k}" placeholder="+ Add option, Enter" style="width:180px;height:30px">` : ''}</div></div>`).join('')}`;
 }
 
@@ -1049,7 +1182,7 @@ function fieldH(f, it) {
   const req = f.req ? '<span class="req">*</span>' : '';
   const v = it.f[f.k] || (f.k === 'date' ? it.date : f.k === 'url' ? it.url : '');
   if (f.type === 'textarea') return `<div class="fld"><label>${f.l}${req}</label><textarea class="inp" data-f="${f.k}">${esc(v)}</textarea>${upl(f.k)}</div>`;
-  if (f.type === 'person') return `<div class="fld"><label>${f.l}${req}</label><select class="inp" data-f="${f.k}"><option value="">Choose a person…</option>${Object.keys(P).map(p => `<option value="${p}">${P[p].n} · ${P[p].t}</option>`).join('')}</select></div>`;
+  if (f.type === 'person') return `<div class="fld"><label>${f.l}${req}</label><select class="inp" data-f="${f.k}"><option value="">Choose a person…</option>${Object.keys(P).map(p => `<option value="${p}">${P[p].n}</option>`).join('')}</select></div>`;
   if (f.type === 'people') return `<div class="fld"><label>${f.l}</label><div class="chips">${Object.keys(P).filter(p => p !== S.me).map(p => `<button class="${(S.cc || []).includes(p) ? 'on' : ''}" data-a="cc" data-v="${p}">@${esc(P[p].n)}</button>`).join('')}</div></div>`;
   if (f.type === 'link') return `<div class="fld"><label>${f.l}${req} <span class="muted" style="font-weight:500">— paste a link or upload</span></label><input class="inp" data-f="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph || 'https://…')}">${upl(f.k)}${(it.files[f.k] || []).length ? `<div class="hint">Already attached: ${(it.files[f.k] || []).map(x => esc(x.name)).join(', ')}</div>` : ''}</div>`;
   return `<div class="fld"><label>${f.l}${req}</label><input class="inp" type="${f.type === 'url' ? 'text' : f.type}" data-f="${f.k}" value="${esc(v)}" placeholder="${esc(f.ph || '')}"></div>`;
@@ -1111,19 +1244,7 @@ function waiting(it) {
   const left = rows.filter(r => !r[2]);
   return `<div class="wl"><div class="st">Progress · ${rows.length - left.length} of ${rows.length} done</div>${rows.map(r => `<div class="wr ${r[2] ? 'ok' : ''}"><span class="d">${r[2] ? ic('check', 11) : ''}</span><span>${esc(r[0])}${r[3] ? ' · ' + r[3] : ''}</span><span class="muted">${r[1].map(pn).join(' / ')}</span><span class="muted small" style="margin-left:auto">${r[2] ? 'Done' : 'Not done yet'}</span></div>`).join('')}</div>`;
 }
-function stepper(it) {
-  const st = T[it.type].steps, ci = st.findIndex(s => s.k === it.st), isDone = !it.draft && stepOf(it).t === 'done';
-  let n = 0;
-  return st.filter(s => !skipped(it, s) || s.k === it.st).map(s => {
-    const i = st.indexOf(s); n++;
-    const cls = it.draft ? '' : s.k === it.st ? (isDone ? 'done' : 'cur' + (it.back ? ' back' : '')) : i < ci ? 'done' : '';
-    const d = it.done[s.k];
-    const who = s.t === 'done' ? '' : s.t === 'par' ? `${RL.edit} <b>${pn(it.who.edit)}</b> + ${RL.cov} <b>${pn(it.who.cov)}</b> → UI review <b>${pn(it.who.ui)}</b>` : s.t === 'langs' ? it.langs.map(l => `${l} <b>${langOwners(it, l).map(pn).join(' / ')}</b>`).join(' · ') : s.t === 'multi' ? `Reviewers · <b>${it.reviewers.map(pn).join(', ')}</b>` : s.t === 'mpub' ? it.markets.map(m => `${m} <b>${pn(mailOwner(it, m))}</b>`).join(' · ') : `${esc(RL[s.a])} · <b>${pn(it.who[s.a])}</b>`;
-    const tail = d && cls === 'done' ? ` · done ${d.t}` : cls.startsWith('cur') ? (it.back ? ' · sent back, waiting for changes' : ' · in progress') : '';
-    return `<div class="fs ${cls}"><div class="dot">${cls === 'done' ? ic('check', 12) : n}</div><div><div class="nm">${esc(s.n)}</div><div class="who3">${who}${tail}</div></div></div>`;
-  }).join('');
-}
-const psel = (attr, k, val) => `<select class="inp" ${attr}="${k}">${Object.keys(P).map(p => `<option value="${p}" ${val === p ? 'selected' : ''}>${P[p].n} · ${P[p].t}</option>`).join('')}</select>`;
+const psel = (attr, k, val) => `<select class="inp" ${attr}="${k}">${Object.keys(P).map(p => `<option value="${p}" ${val === p ? 'selected' : ''}>${P[p].n}</option>`).join('')}</select>`;
 function editPanel(it) {
   const roles = Object.keys(it.who).filter(r => r !== 'owner');
   return `<div class="sec cur" id="editp"><div class="st">Edit task</div>
@@ -1155,10 +1276,9 @@ function drawerH() {
       ${it.type === 'routine' ? `<div class="k">Email type</div><div class="v">${isFixed(it) ? 'Fixed template — reviewers approve, each market confirms sending' : 'New content · test ' + (it.needTest ? 'required' : 'not required')}</div>${it.reviewers.length ? `<div class="k">Reviewers</div><div class="v">${it.reviewers.map(pn).join(', ')}</div>` : ''}` : ''}
       ${it.brief ? `<div class="k">Brief</div><div class="v">${esc(it.brief)}</div>` : ''}
     </div>${filesH(it) ? `<div class="st" style="margin-top:16px">Files & links</div>${filesH(it)}` : ''}</div>
-    <div class="sec"><div class="st">Workflow</div><div class="flow">${stepper(it)}</div></div>
-    ${canEdit(it) ? (S.edit ? editPanel(it) : `<div class="sec"><button class="btn sec sm" data-a="edit">${ic('edit', 14)} Edit ${isLead(it) ? 'people, markets & dates' : 'markets & dates'}</button> <span class="muted small">${isLead(it) ? 'As market lead' : 'Draft — only you can see it'}</span></div>`) : ''}
-    <div class="sec"><div class="st">Updates</div><div class="upd"><input class="inp" id="updin" placeholder="Write an update — @Name gets an in-app message"><button class="btn sec" data-a="upd">Post</button></div>${upl('upd', 'Attach')}
-      ${it.upd.map(u => `<div class="log"><div class="e"><b style="color:var(--h)">${pn(u.by)}</b> ${esc(u.m)}${(u.files || []).map(f => ` <a class="fchip" href="${esc(f.href)}" target="_blank" rel="noopener">${ic('file', 13)} ${esc(f.name)}</a>`).join('')}<div class="t">${u.t}</div></div></div>`).join('')}</div>
+    ${canEdit(it) ? (S.edit ? editPanel(it) : `<div class="sec"><button class="btn sec sm" data-a="edit">${ic('edit', 14)} Edit Details</button> <span class="muted small">${isLead(it) ? 'As market lead' : 'Draft — only you can see it'}</span></div>`) : ''}
+    <div class="sec"><div class="st">Updates</div><textarea class="inp updin" id="updin" rows="5" placeholder="Write an update — @Name gets an in-app message. Ctrl / ⌘ + Enter to post."></textarea><div class="updf">${upl('upd', 'Attach')}<button class="btn pri sm" data-a="upd">Post update</button></div>
+      ${it.upd.map(u => `<div class="log"><div class="e updm"><b style="color:var(--h)">${pn(u.by)}</b> ${esc(u.m)}${(u.files || []).map(f => ` <a class="fchip" href="${esc(f.href)}" target="_blank" rel="noopener">${ic('file', 13)} ${esc(f.name)}</a>`).join('')}<div class="t">${u.t}</div></div></div>`).join('')}</div>
     <div class="sec"><div class="st">Activity · every handoff goes out by email + in-app message</div><div class="log">${it.log.map(l => `<div class="e">${esc(l.m)}<div class="t">${l.t} · ${pn(l.by)}</div></div>`).join('')}</div></div>
   </div></aside>`;
 }
@@ -1183,13 +1303,13 @@ function modalH() {
     const b = BOARDS[m.board], v = m.v, type = v.type, tags = OPTS[TAGKEY[type]];
     const cc = [...new Set(v.markets.map(x => ROUTE[x].lead))];
     const multi = ['social_vid', 'social_img', 'notice'].includes(type);
-    title = m.editId ? 'Edit draft' : 'New request';
-    body = `<div class="fld"><label>Request type</label><div class="chips">${SPACES[0].boards.map(x => `<button class="${m.board === x ? 'on' : ''}" data-a="nboard" data-v="${x}">${esc(BOARDS[x].n)}</button>`).join('')}</div></div>
+    title = m.editId ? 'Edit draft' : m.lock ? `New request · ${b.n}` : 'New request';
+    body = `${m.lock ? '' : `<div class="fld"><label>Request type</label><div class="chips">${spaceBoards().map(x => `<button class="${m.board === x ? 'on' : ''}" data-a="nboard" data-v="${x}">${esc(BOARDS[x].n)}</button>`).join('')}</div></div>`}
     <div class="grid2"><div class="fld"><label>Brand</label><div class="chips">${BRANDS.map(x => `<button class="${v.brand === x ? 'on' : ''}" data-a="nv" data-k="brand" data-v="${x}">${x}</button>`).join('')}</div></div>
-    <div class="fld"><label>Markets<span class="req">*</span></label><div class="chips">${Object.keys(ROUTE).map(x => `<button class="${v.markets.includes(x) ? 'on' : ''}" data-a="nmkt" data-v="${x}">${x}</button>`).join('')}</div><div class="hint">${cc.map(pn).join(', ')} (market lead${cc.length > 1 ? 's' : ''}) CC’d on submit</div></div></div>
+    <div class="fld"><label>Markets<span class="req">*</span></label><div class="chips">${mktsFor(m.board).map(x => `<button class="${v.markets.includes(x) ? 'on' : ''}" data-a="nmkt" data-v="${x}">${x}</button>`).join('')}</div><div class="hint">${cc.map(pn).join(', ')} (market lead${cc.length > 1 ? 's' : ''}) CC’d on submit</div></div></div>
     <div class="fld"><label>${m.board === 'social' ? 'Topic name' : 'Title'}<span class="req">*</span> <span class="muted" style="font-weight:500">— the only part of the name you type</span></label><input class="inp" data-v="title" value="${esc(v.title)}" placeholder="${m.board === 'social' ? 'e.g. Stop Loss' : 'e.g. Christmas trading hours'}"></div>
     ${m.board === 'social' ? `<div class="fld"><label>Format</label><div class="typ2"><button class="${type === 'social_img' ? 'on' : ''}" data-a="nv" data-k="type" data-v="social_img">Image Post</button><button class="${type === 'social_vid' ? 'on' : ''}" data-a="nv" data-k="type" data-v="social_vid">Video</button></div></div>` : ''}
-    <div class="fld"><label>${{ social_vid: 'Video format (pick any)', social_img: 'Image format (pick any)', notice: 'Channels (pick any)', routine: 'Notice type', web: 'Page', landing: 'Page type', ads: 'Ad channel' }[type]}<span class="req">*</span></label><div class="chips">${tags.map(t => `<button class="${v.tags.includes(t) ? 'on' : ''}" data-a="ntag" data-v="${esc(t)}" data-multi="${multi ? 1 : 0}">${esc(t)}</button>`).join('')}</div></div>
+    <div class="fld"><label>${{ social_vid: 'Video format (pick any)', social_img: 'Image format (pick any)', notice: 'Channels (pick any)', routine: 'Notice type', web: 'Page', landing: 'Page type', ads: 'Ad channel' }[type] || 'Request type'}<span class="req">*</span></label><div class="chips">${tags.map(t => `<button class="${v.tags.includes(t) ? 'on' : ''}" data-a="ntag" data-v="${esc(t)}" data-multi="${multi ? 1 : 0}">${esc(t)}</button>`).join('')}</div></div>
     ${m.board === 'social' ? `<div class="fld"><label>Publishing platforms (pick any)<span class="req">*</span></label><div class="chips">${OPTS.platforms.map(t => `<button class="${v.plat.includes(t) ? 'on' : ''}" data-a="nplat" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
       <div class="fld"><label>Topic <span class="muted" style="font-weight:500">— what the content is about</span><span class="req">*</span></label><div class="chips">${OPTS.topics.map(t => `<button class="${v.topic.includes(t) ? 'on' : ''}" data-a="ntopic" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>` : ''}
     ${type === 'routine' && v.tags.length && v.tags[0] !== 'New Content' ? `<div class="fld"><label>Reviewers <span class="muted" style="font-weight:500">— pick any; all of them approve before sending</span><span class="req">*</span></label><div class="chips">${Object.keys(P).filter(p => p !== S.me).map(p => `<button class="${v.reviewers.includes(p) ? 'on' : ''}" data-a="nrv" data-v="${p}">${esc(P[p].n)}</button>`).join('')}</div><div class="hint">Fixed template: no translation, configuration or test — each market’s email publisher confirms sending.</div></div>` : ''}
@@ -1203,6 +1323,39 @@ function modalH() {
     <div class="nprev" id="nprev">${namePreview(v, m.board)}</div>
     ${routingPreview(v, m.board)}`;
     foot = m.editId ? `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn sec" data-a="mdraft">Save changes</button><button class="btn pri" data-a="mok">Save & submit</button>` : `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn sec" data-a="mdraft">Save as draft</button><button class="btn pri" data-a="mok">Create & submit</button>`;
+  } else if (m.k === 'wf') { [title, body, foot] = wfModal(m);
+  } else if (m.k === 'enable') {
+    const b = BOARDS[m.board], roles = boardRoles(m.board);
+    title = `Add ${b.n} to ${m.mkt}`;
+    body = `<div class="info">${esc(b.n)} will appear for ${m.mkt}: ${m.mkt} can be picked as a market on new ${esc(b.n)} requests, and these people are notified at each step. You can change anyone later in the Workflow.</div><div class="grid2">${roles.map(r => `<div class="fld"><label>${esc(RL[r])}</label>${psel('data-enr', r, ROUTE[m.mkt][r] || ROUTE.GLOBAL[r])}</div>`).join('')}</div>`;
+    foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Add business line</button>`;
+  } else if (m.k === 'newbl') {
+    title = 'New business line';
+    const v = m.v;
+    body = `<div class="info">For work this space doesn’t cover yet. It appears in the sidebar for the markets you pick; market leads can then change any step and owner in its Workflow.</div>
+    <div class="grid2"><div class="fld"><label>Name<span class="req">*</span></label><input class="inp" data-bl="n" value="${esc(v.n)}" placeholder="e.g. Webinars"></div><div class="fld"><label>Code in task names</label><input class="inp" data-bl="code" value="${esc(v.code)}" placeholder="e.g. WBN" maxlength="5"></div></div>
+    <div class="fld"><label>Description</label><input class="inp" data-bl="desc" value="${esc(v.desc)}" placeholder="What this line covers"></div>
+    <div class="grid2"><div class="fld"><label>Request types <span class="muted" style="font-weight:500">— comma separated</span></label><input class="inp" data-bl="types" value="${esc(v.types)}" placeholder="e.g. Live webinar, Recorded"></div><div class="fld"><label>Date label</label><input class="inp" data-bl="dateL" value="${esc(v.dateL)}" placeholder="e.g. Event date"></div></div>
+    <div class="fld"><label>Markets<span class="req">*</span></label><div class="chips">${Object.keys(ROUTE).map(x => `<button class="${v.mk.includes(x) ? 'on' : ''}" data-a="blmkt" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div class="fld"><label>Workflow steps <span class="muted" style="font-weight:500">— in order; a review that sends back returns to the step before it</span></label>
+      ${v.steps.map((x, i) => `<div class="blrow"><span class="wfi">${i + 1}</span><input class="inp" data-bls="${i}|n" value="${esc(x.n)}" placeholder="Step name"><select class="inp" data-bls="${i}|t"><option value="work" ${x.t === 'work' ? 'selected' : ''}>Do the work</option><option value="review" ${x.t === 'review' ? 'selected' : ''}>Review · approve or send back</option></select><select class="inp" data-bls="${i}|p">${Object.keys(P).map(p => `<option value="${p}" ${x.p === p ? 'selected' : ''}>${P[p].n}</option>`).join('')}</select>${v.steps.length > 1 ? `<button class="ib" data-a="bldel" data-v="${i}" title="Remove">${ic('x', 15)}</button>` : ''}</div>`).join('')}
+      <button class="btn ghost sm" data-a="bladd">${ic('plus', 14)} Add step</button></div>`;
+    foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Create business line</button>`;
+  } else if (m.k === 'newmk') {
+    title = 'New market';
+    const v = m.v;
+    body = `<div class="info">The new market starts with GLOBAL routing. Change step owners here later in Space settings or in each workflow.</div>
+      <div class="grid2"><div class="fld"><label>Market code<span class="req">*</span></label><input class="inp" data-mk="code" value="${esc(v.code)}" placeholder="e.g. BR" maxlength="5"><div class="hint">2–5 letters, used as the market name everywhere.</div></div>
+      <div class="fld"><label>Market lead<span class="req">*</span></label><select class="inp" data-mk="lead">${Object.keys(P).map(p => `<option value="${p}" ${v.lead === p ? 'selected' : ''}>${P[p].n}</option>`).join('')}</select></div></div>
+      <div class="fld"><label>Business lines this market runs <span class="muted" style="font-weight:500">— pick any</span></label><div class="chips">${allBoards().map(b => `<button class="${v.mk.includes(b) ? 'on' : ''}" data-a="mkmk" data-v="${b}">${esc(BOARDS[b].n)}</button>`).join('')}</div></div>`;
+    foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Add market</button>`;
+  } else if (m.k === 'newsp') {
+    title = 'New space';
+    const v = m.v;
+    body = `<div class="info">A space groups business lines and markets for one team. It gets its own sidebar section, boards, workflow summary and settings.</div>
+      <div class="fld"><label>Space name<span class="req">*</span></label><input class="inp" data-sp="n" value="${esc(v.n)}" placeholder="e.g. Partnerships"></div>
+      <div class="fld"><label>Business lines to include</label><div class="chips">${allBoards().map(b => `<button class="${v.boards.includes(b) ? 'on' : ''}" data-a="spb" data-v="${b}">${esc(BOARDS[b].n)}</button>`).join('')}</div><div class="hint">You can add more lines later from its Space settings.</div></div>`;
+    foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Create space</button>`;
   } else if (m.k === 'import') {
     title = `Bulk import · ${BOARDS[m.board].n}`;
     body = `<div class="info">One task per line: name, ${m.board === 'social' ? 'format, platform, topic, ' : 'tag, '}${BOARDS[m.board].dateL} (YYYY-MM-DD). Imported tasks are saved as drafts — review them, then submit together.</div><textarea class="inp" id="csv" style="height:180px;font-family:ui-monospace,monospace;font-size:12px">${esc(m.csv || '')}</textarea><div style="margin-top:8px"><button class="btn ghost sm" data-a="csvdemo">Fill in an example</button></div>`;
@@ -1212,7 +1365,7 @@ function modalH() {
     body = `<div class="fld"><label>Reason<span class="req">*</span></label><textarea class="inp" id="brejr"></textarea>${upl('brej', 'Attach files')}</div>`;
     foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn danger" data-a="mok">Send back</button>`;
   }
-  return `<div class="ov m" data-a="mclose"></div><div class="modal"><div class="mh"><h2>${esc(title)}</h2><button class="ib" data-a="mclose">${ic('x')}</button></div><div class="mb">${body}</div><div class="mf">${foot}</div></div>`;
+  return `<div class="ov m" data-a="mclose"></div><div class="modal ${m.k === 'wf' ? 'wide' : ''}"><div class="mh"><h2>${esc(title)}</h2><button class="ib" data-a="mclose">${ic('x')}</button></div><div class="mb">${body}</div><div class="mf">${foot}</div></div>`;
 }
 
 // ===== portal shell =====
@@ -1221,21 +1374,22 @@ function sideH() {
   const me = P[S.me];
   const myN = items.filter(it => visible(it) && mine(it)).length;
   const invN = invited().filter(it => stepOf(it).t !== 'done').length;
-  const on = (k, b) => S.view.k === k && (!b || S.view.b === b) ? 'on' : '';
+  const on = (k, b, s) => S.view.k === k && (!b || S.view.b === b) && (!s || (S.view.s || S.space) === s) ? 'on' : '';
   const grp = (g, i, inner) => `<button class="ng ${S.nav[g] ? 'closed' : ''}" data-a="navg" data-k="${g}">${ic(i)}${g}<span class="cv">${ic('chev', 16)}</span></button>${S.nav[g] ? '' : inner}`;
-  const ni = (k, b, label, cnt) => `<button class="ni ${on(k, b)}" data-a="go" data-k="${k}" ${b ? `data-b="${b}"` : ''}>${esc(label)}${cnt ? `<span class="cnt">${cnt}</span>` : ''}</button>`;
+  const ni = (k, b, label, cnt, s) => `<button class="ni ${on(k, b, s)}" data-a="go" data-k="${k}" ${b ? `data-b="${b}"` : ''} ${s ? `data-s="${s}"` : ''}>${esc(label)}${cnt ? `<span class="cnt">${cnt}</span>` : ''}</button>`;
+  const spaceGrp = sp => `<div class="sph"><button class="ng ${S.nav['sp:' + sp.id] ? 'closed' : ''}" data-a="navg" data-k="sp:${sp.id}"><span class="sq">${esc((sp.n || 'S')[0].toUpperCase())}</span>${esc(sp.n)}<span class="cv">${ic('chev', 16)}</span></button></div>${S.nav['sp:' + sp.id] ? '' : spaceBoards(sp).map(b => ni('board', b, BOARDS[b].n, '', sp.id)).join('')}`;
   return `<aside class="side"><div class="logo">${LOGO}<div class="tx">ZERO Markets<small>Marketing Portal</small></div></div>
     ${grp('My Tasks', 'list', ni('mywork', '', 'My Work', myN) + (inSpace() ? '' : ni('invited', '', 'Invited to Me', invN)) + ni('history', '', 'My History', histOf(S.me).length))}
-    ${grp('Task Management', 'kanban', inSpace() ? `<div class="sp2" style="padding-left:42px">Marketing space</div>${SPACES[0].boards.map(b => ni('board', b, BOARDS[b].n)).join('')}${ni('settings', '', 'Routing & fields')}` : `<div class="lock" style="margin-left:30px">${ic('lock', 15)}<span>${esc(ORGS[me.org])} isn’t part of the Marketing space. You see tasks you raise or that reach your step — and you can still raise new requests.</span></div>`)}
+    ${grp('Task Management', 'kanban', inSpace() ? SPACES.map(spaceGrp).join('') : `<div class="lock" style="margin-left:30px">${ic('lock', 15)}<span>${esc(ORGS[me.org])} isn’t part of the Marketing space. You see tasks you raise or that reach your step — and you can still raise new requests.</span></div>`)}
     ${OTHER.map(([g, i, subs]) => grp(g, i, subs.map(([k, n]) => ni('ph', k, n)).join(''))).join('')}
   </aside>`;
 }
 function topH() {
-  const me = P[S.me];
+  const me = P[S.me], sp = SPACES.find(s => s.id === S.view.s) || SP();
   const unread = inbox.filter(n => n.to === S.me && !n.read).length;
-  const crumb = S.view.k === 'board' ? `Task Management / <b>${esc(BOARDS[S.view.b].n)}</b>` : S.view.k === 'settings' ? 'Task Management / <b>Routing & fields</b>' : S.view.k === 'invited' ? 'My Tasks / <b>Invited to Me</b>' : S.view.k === 'history' ? 'My Tasks / <b>My History</b>' : S.view.k === 'ph' ? `<b>${esc(OTHER.flatMap(o => o[2]).find(x => x[0] === S.view.b)[1])}</b>` : 'My Tasks / <b>My Work</b>';
-  return `<div class="top"><div class="crumb">${crumb}</div><div class="sp"></div>
-    <button class="btn pri sm" data-a="new">${ic('plus', 14)} New request</button>
+  const crumb = S.view.k === 'board' ? `Task Management / <b>${esc(BOARDS[S.view.b].n)}</b>` : S.view.k === 'workflow' ? 'Task Management / <b>Workflow</b>' : S.view.k === 'settings' ? `Task Management / <b>${esc(sp.n)} space settings</b>` : S.view.k === 'invited' ? 'My Tasks / <b>Invited to Me</b>' : S.view.k === 'history' ? 'My Tasks / <b>My History</b>' : S.view.k === 'ph' ? `<b>${esc(OTHER.flatMap(o => o[2]).find(x => x[0] === S.view.b)[1])}</b>` : 'My Tasks / <b>My Work</b>';
+  const nav = inSpace() ? `<button class="topnav icononly ${S.view.k === 'workflow' ? 'on' : ''}" data-a="go" data-k="workflow" title="Workflow" aria-label="Workflow">${ic('flow', 16)}</button>${canSettings() ? `<button class="topnav icononly ${S.view.k === 'settings' ? 'on' : ''}" data-a="go" data-k="settings" data-s="${S.space}" title="Space settings" aria-label="Space settings">${ic('gear', 16)}</button>` : ''}` : '';
+  return `<div class="top"><div class="crumb">${crumb}</div>${nav}<div class="sp"></div>
     <button class="ib" data-a="theme" title="Switch theme">${ic(S.theme === 'dark' ? 'sun' : 'moon', 19)}</button>
     <span class="bell rel"><button class="ib" data-a="bell" title="In-app messages">${ic('bell', 19)}${unread ? `<span class="dot">${unread}</span>` : ''}</button>${S.bell ? `<div class="npanel">${inbox.filter(n => n.to === S.me).slice(0, 30).map(n => `<div class="np" data-a="nopen" data-id="${n.id}">${esc(n.m)}<div class="t">${n.t} · email + in-app</div></div>`).join('') || '<div class="np muted">No messages</div>'}</div>` : ''}</span>
     <span class="rel"><span class="whois" data-a="menu" data-m="who">${av(S.me)}<span class="nm2">${esc(me.n)}<small>${esc(ORGS[me.org])} · ${esc(me.t)}</small></span>${ic('chev', 14)}</span>
@@ -1260,9 +1414,11 @@ let toastT;
 function toast(m) { clearTimeout(toastT); let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.innerHTML = `<span class="ok">${ic('check', 12)}</span>${esc(m)}`; toastT = setTimeout(() => t.remove(), 3200); }
 function render() {
   document.documentElement.dataset.theme = S.theme;
-  if (['board', 'settings'].includes(S.view.k) && !inSpace()) S.view = { k: 'mywork' };
+  if (!SPACES.some(s => s.id === S.space)) S.space = SPACES[0].id;
+  if (['board', 'settings', 'workflow'].includes(S.view.k) && !inSpace()) S.view = { k: 'mywork' };
+  if (S.view.k === 'settings' && !canSettings()) S.view = { k: 'mywork' };
   const v = S.view;
-  const page = v.k === 'board' ? pageBoard(v.b) : v.k === 'settings' ? pageSettings() : v.k === 'invited' ? pageInvited() : v.k === 'history' ? pageHistory() : v.k === 'ph' ? pagePh(OTHER.flatMap(o => o[2]).find(x => x[0] === v.b)[1]) : pageMyWork();
+  const page = v.k === 'board' ? pageBoard(v.b) : v.k === 'workflow' ? pageWorkflow() : v.k === 'settings' ? pageSettings() : v.k === 'invited' ? pageInvited() : v.k === 'history' ? pageHistory() : v.k === 'ph' ? pagePh(OTHER.flatMap(o => o[2]).find(x => x[0] === v.b)[1]) : pageMyWork();
   const fa = document.activeElement, fk = fa && fa.dataset ? fa.dataset.a : null, pos = fa && fa.selectionStart;
   const keep = {}; document.querySelectorAll('.drawer [data-f], .drawer [data-pf], .drawer [data-lf], .drawer #rejr, .drawer #updin, .modal #brejr').forEach(el => { keep[el.dataset.f || el.dataset.pf || el.dataset.lf || el.id] = el.value; });
   const ds = document.querySelector('.drawer'), dsTop = ds ? ds.scrollTop : 0;
@@ -1290,12 +1446,14 @@ function readStep(it) {
   const miss = (s.f || []).filter(f => f.req && !v[f.k] && !(v.files[f.k] || []).length && !(it.files[f.k] || []).length);
   return { v, miss };
 }
-function newModal(board, name) {
-  board = board || 'social';
-  const b = BOARDS[board], type = b.types[0];
-  const mk0 = P[S.me].lead ? [P[S.me].lead[0]] : ['GLOBAL'];
+function newModal(board, name, lock) {
+  board = board || spaceBoards()[0] || SPACES[0].boards.find(b => BOARDS[b] && mktsFor(b).length) || 'social';
+  const b = BOARDS[board], type = b.types[0], on = mktsFor(board);
+  const mine0 = leadMkts().find(m => on.includes(m));
+  const mk0 = [mine0 || (on.includes('GLOBAL') ? 'GLOBAL' : on[0])];
   S.up = {};
   S.modal = { k: 'new', board, v: { title: name || '', type, brand: 'SVG', tags: [], plat: [], topic: [], markets: mk0, langs: mk0.includes('KR') ? ['KO'] : [], comp: type !== 'routine', needTest: false, reviewers: [mk0.length ? ROUTE[mk0[0]].lead : 'nikki'].filter(p => p !== S.me), due: addDays(3), date: addDays(10), brief: '' } };
+  if (lock) S.modal.lock = true;
   render(); setTimeout(() => { const el = document.querySelector('[data-v=title]'); el && el.focus(); }, 0);
 }
 function syncModal() {
@@ -1349,8 +1507,8 @@ function importCSV() {
 }
 let DLNS; try { window.claude && window.claude.use && window.claude.use('downloads').then(d => DLNS = d).catch(() => { }); } catch (e) { }
 async function download(name, text) {
-  if (DLNS) { try { await DLNS.save({ filename: name, data: '&#xFEFF;' + text }); return; } catch (e) { toast('Download cancelled'); return; } }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['&#xFEFF;' + text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  if (DLNS) { try { await DLNS.save({ filename: name, data: '﻿' + text }); return; } catch (e) { toast('Download cancelled'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
 }
 function exportSel() {
   const list = items.filter(it => S.sel.has(it.id));
@@ -1363,7 +1521,11 @@ const tog = (arr, x) => arr.includes(x) ? arr.filter(y => y !== x) : [...arr, x]
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.dataset.up) { const k = el.dataset.up; S.up[k] = (S.up[k] || []).concat([...el.files].map(f => ({ name: f.name, href: URL.createObjectURL(f) }))); if (S.modal) syncModal(); render(); }
-  if (el.dataset.route) { const [m, r] = el.dataset.route.split('|'); ROUTE[m][r] = el.value; toast(`${m} · ${RL[r]} now routes to ${pn(el.value)} for new requests`); }
+  if (el.dataset.wfn != null && S.modal) { const s = stepOf({ type: S.modal.type }, el.dataset.wfn), v = el.value.trim(); if (v && v !== s.n) { s.n = v; toast(`Renamed to “${v}”`); render(); } }
+  if (el.dataset.wfo && S.modal) { const m = S.modal.mkt, ty = S.modal.type; ((STEPOWN[m] = STEPOWN[m] || {})[ty] = STEPOWN[m][ty] || {})[el.dataset.wfo] = el.value; toast(`${m} · “${stepOf({ type: ty }, el.dataset.wfo).n}” now goes to ${pn(el.value)} on new requests`); }
+  if (el.dataset.wfr && S.modal) { ROUTE[S.modal.mkt][el.dataset.wfr] = el.value; toast(`${S.modal.mkt} · ${RL[el.dataset.wfr]} → ${pn(el.value)}`); }
+  if (el.dataset.wfmail) { ROUTE[el.dataset.wfmail].mail = el.value; toast(`${el.dataset.wfmail} emails → ${pn(el.value)}`); }
+  if (el.dataset.wfl && S.modal) { const key = el.dataset.wfl, ty = S.modal.type; (LANGOWN[ty] = LANGOWN[ty] || {})[key] = el.value; toast(`${T[ty].n} · ${key.split('|')[0]} translation → ${pn(el.value)}`); }
 });
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-a]');
@@ -1382,11 +1544,27 @@ document.addEventListener('click', e => {
     case 'mrejok': { const r = document.getElementById('rejr').value.trim(); if (!r) return toast('Please give a reason'); multiReject(it, r); return done('Sent back to the requester'); }
     case 'mpub1': mailOk(it, t.dataset.v); return done(`${t.dataset.v} email confirmed`);
     case 'editdraft': { S.up = {}; S.modal = { k: 'new', board: it.board, editId: it.id, seq: it.seq, v: { title: it.title, type: it.type, brand: it.brand, tags: [...it.tags], plat: [...it.plat], topic: [...it.topic], markets: [...it.markets], langs: [...it.langs], comp: it.comp, needTest: it.needTest, reviewers: [...it.reviewers], due: it.due, date: it.date, brief: it.brief } }; break; }
+    case 'wf': { const b = t.dataset.board, ms = canWF(b) ? wfMkts(b) : mktsFor(b); S.menu = null; S.modal = { k: 'wf', board: b, type: BOARDS[b].types[0], mkt: ms.includes(S.wfMkt) ? S.wfMkt : ms[0] }; break; }
+    case 'wftype': S.modal.type = t.dataset.v; break;
+    case 'wfmkt': S.modal.mkt = t.dataset.v; break;
+    case 'wfdel': { if (t.disabled) return; delStep(S.modal.type, t.dataset.v); break; }
+    case 'wfadd': { const n = document.getElementById('wfaddn').value.trim(); if (!n) return toast('Give the step a name'); addStep(S.modal.board, S.modal.type, n, document.getElementById('wfaddk').value, document.getElementById('wfaddp').value, document.getElementById('wfaddpos').value, S.modal.mkt); toast(`Added “${n}” — applies to new requests`); break; }
+    case 'blon': S.modal = { k: 'enable', board: t.dataset.b, mkt: t.dataset.m }; break;
+    case 'newbl': S.modal = { k: 'newbl', v: { n: '', code: '', desc: '', types: '', dateL: 'Due Date', mk: ['GLOBAL'], steps: [{ n: 'Do the work', t: 'work', p: 'amber' }, { n: 'Review', t: 'review', p: 'nikki' }] } }; break;
+    case 'blmkt': { syncBl(); const v = S.modal.v, x = t.dataset.v; v.mk = v.mk.includes(x) ? v.mk.filter(y => y !== x) : [...v.mk, x]; break; }
+    case 'bladd': syncBl(); S.modal.v.steps.push({ n: '', t: 'work', p: 'amber' }); break;
+    case 'bldel': syncBl(); S.modal.v.steps.splice(+t.dataset.v, 1); break;
     case 'xsub': S.xo.has(id) ? S.xo.delete(id) : S.xo.add(id); break;
     case 'ssched': { const ds = {}; document.querySelectorAll('[data-sd]').forEach(el => { if (el.value) ds[el.dataset.sd] = el.value; }); if (!Object.keys(ds).length) return toast('Pick the post dates'); subSched(it, ds); return done('Schedule confirmed'); }
     case 'spub': { const el = document.querySelector(`[data-su="${t.dataset.v}"]`), u = el ? el.value.trim() : ''; if (!u) return toast('Add the post link'); subPub(it, t.dataset.v, u); return done('Marked as published'); }
     case 'navg': S.nav[t.dataset.k] = !S.nav[t.dataset.k]; break;
-    case 'go': S.view = { k: t.dataset.k, b: t.dataset.b }; S.sel.clear(); S.fPerson = ''; S.fStatus = ''; S.fBoard = ''; S.fDue = ''; S.fMkt = ''; S.q = ''; S.tab = 'table'; S.open = null; break;
+    case 'wfm': S.wfMkt = t.dataset.v; break;
+    case 'newmk': S.modal = { k: 'newmk', v: { code: '', lead: 'nikki', mk: [...MKTB.GLOBAL] } }; break;
+    case 'setacc': if (SETACC.has(t.dataset.v)) SETACC.delete(t.dataset.v); else SETACC.add(t.dataset.v); break;
+    case 'newsp': S.modal = { k: 'newsp', v: { n: '', boards: allBoards() } }; break;
+    case 'mkmk': { syncMk(); const v = S.modal.v; v.mk = tog(v.mk, t.dataset.v); break; }
+    case 'spb': { syncSp(); const v = S.modal.v; v.boards = tog(v.boards, t.dataset.v); break; }
+    case 'go': if (t.dataset.s) S.space = t.dataset.s; S.view = { k: t.dataset.k, b: t.dataset.b, s: t.dataset.s || S.space }; S.sel.clear(); S.fPerson = ''; S.fStatus = ''; S.fBoard = ''; S.fDue = ''; S.fMkt = ''; S.q = ''; S.tab = 'table'; S.open = null; break;
     case 'open': S.open = id; S.rej = false; S.edit = false; S.up = {}; S.cc = []; break;
     case 'close': S.open = null; break;
     case 'sel': S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); break;
@@ -1401,15 +1579,15 @@ document.addEventListener('click', e => {
     case 'bell': S.bell = !S.bell; if (S.bell) setTimeout(() => { inbox.forEach(n => { if (n.to === S.me) n.read = true; }); }, 0); break;
     case 'nopen': { const x = items.find(i => i.id === id); S.bell = false; if (x && visible(x)) { S.open = id; S.up = {}; } break; }
     case 'me': S.me = t.dataset.v; S.menu = null; S.open = null; S.sel.clear(); S.view = { k: 'mywork' }; S.fMkt = ''; S.edit = false; toast(`Now viewing as ${P[S.me].n} (${ORGS[P[S.me].org]})`); break;
-    case 'new': S.menu = null; newModal(t.dataset.board); return;
+    case 'new': S.menu = null; newModal(t.dataset.board, '', !!t.dataset.board); return;
     case 'import': S.menu = null; S.modal = { k: 'import', board: t.dataset.board, csv: '' }; break;
     case 'csvdemo': S.modal.csv = CSV_DEMO[S.modal.board] || CSV_DEMO.social; break;
     case 'mclose': S.modal = null; S.up = {}; break;
     case 'mdraft': return createFromModal(false);
-    case 'mok': if (S.modal.k === 'new') return createFromModal(true); if (S.modal.k === 'import') return importCSV();
+    case 'mok': if (S.modal.k === 'new') return createFromModal(true); if (S.modal.k === 'enable') return enableLine(); if (S.modal.k === 'newbl') return createLine(); if (S.modal.k === 'newmk') return createMarket(); if (S.modal.k === 'newsp') return createSpace(); if (S.modal.k === 'import') return importCSV();
       if (S.modal.k === 'brej') { const r = document.getElementById('brejr').value.trim(); if (!r) return toast('Please give a reason'); const ids = S.modal.ids, fs = S.up.brej || []; BATCH = {}; items.filter(i => ids.includes(i.id)).forEach(i => reject(i, r, fs)); flushBatch(); S.modal = null; S.sel.clear(); return done(`Sent back ${ids.length} tasks`); }
       break;
-    case 'nboard': { syncModal(); const v = S.modal.v; S.modal.board = t.dataset.v; v.type = BOARDS[t.dataset.v].types[0]; v.tags = []; v.comp = v.type !== 'routine'; break; }
+    case 'nboard': { syncModal(); const v = S.modal.v; S.modal.board = t.dataset.v; const on = mktsFor(t.dataset.v); v.markets = v.markets.filter(x => on.includes(x)); if (!v.markets.length) v.markets = [on[0]]; v.type = BOARDS[t.dataset.v].types[0]; v.tags = []; v.comp = v.type !== 'routine'; break; }
     case 'nmkt': { syncModal(); const v = S.modal.v, x = t.dataset.v; v.markets = v.markets.includes(x) ? (v.markets.length > 1 ? v.markets.filter(y => y !== x) : v.markets) : [...v.markets, x]; break; }
     case 'nv': syncModal(); S.modal.v[t.dataset.k] = t.dataset.v; if (t.dataset.k === 'type') S.modal.v.tags = []; break;
     case 'ntag': { syncModal(); const v = S.modal.v, x = t.dataset.v; v.tags = t.dataset.multi === '1' ? tog(v.tags, x) : (v.tags[0] === x ? [] : [x]); if (v.type === 'routine') { v.comp = x === 'New Content'; v.needTest = x === 'Non-farm'; } break; }
@@ -1460,8 +1638,9 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => { if (e.target.dataset.a === 'q') { S.q = e.target.value; render(); } if (e.target.dataset.v === 'title' && S.modal) { S.modal.v.title = e.target.value; const p = document.getElementById('nprev'); if (p) p.innerHTML = namePreview(S.modal.v, S.modal.board); } });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.dataset.a === 'quick' && e.target.value.trim()) newModal(e.target.dataset.board, e.target.value.trim());
+  if (e.key === 'Enter' && e.target.dataset.a === 'quick' && e.target.value.trim()) newModal(e.target.dataset.board, e.target.value.trim(), true);
   if (e.key === 'Enter' && e.target.dataset.opt && e.target.value.trim()) { const k = e.target.dataset.opt, v = e.target.value.trim(); if (!OPTS[k].includes(v)) OPTS[k].push(v); toast(`Added “${v}”`); render(); }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id === 'updin') { e.preventDefault(); document.querySelector('[data-a=upd]').click(); return; }
   if (e.key === 'Escape') { if (S.modal) S.modal = null; else if (S.open) S.open = null; else return; render(); }
 });
 seed(); render();
@@ -1472,4 +1651,76 @@ document.addEventListener('mousedown', e => { const h = e.target.closest('.rz');
 document.addEventListener('mousemove', e => { if (!RZ) return; const w = Math.max(70, RZ.w + e.clientX - RZ.x); S.colw[RZ.k] = w; document.querySelectorAll(`col[data-ck="${RZ.k}"]`).forEach(c => { c.style.width = w + 'px'; const tb = c.closest('table'); const sum = [...tb.querySelectorAll(':scope > colgroup > col')].reduce((a, x) => a + parseInt(x.style.width || 0), 0); tb.style.setProperty('--minw', sum + 'px'); }); });
 document.addEventListener('mouseup', () => { if (RZ) { RZ = null; document.body.classList.remove('rzing'); } });
 document.addEventListener('click', e => { if (e.target.closest('.rz')) e.stopPropagation(); }, true);
+
+// ===== workflow structure =====
+let CSEQ = 1;
+function delStep(type, k) {
+  const st = T[type].steps, i = st.findIndex(s => s.k === k); if (i < 0) return;
+  if (items.some(it => !it.draft && it.type === type && it.st === k)) return toast('Tasks are on this step right now — move them on first');
+  const name = st[i].n; st.splice(i, 1);
+  const back = j => { for (let x = j - 1; x >= 0; x--) if (st[x].k !== 'fix' && st[x].t !== 'done') return st[x].k; return st.find(s => s.k !== 'fix').k; };
+  st.forEach((s, j) => { if (s.rej === k) s.rej = back(j); if (s.next === k) s.next = st[Math.min(i, st.length - 1)].k; });
+  toast(`Removed “${name}”`);
+}
+function addStep(board, type, n, kind, p, after, mkt) {
+  const st = T[type].steps, i = st.findIndex(s => s.k === after) + 1;
+  const k = 'c' + CSEQ++, role = type + '_' + k; RL[role] = n;
+  Object.keys(ROUTE).forEach(m => ROUTE[m][role] = p);
+  const r = BOARDS[board].roles; if (Array.isArray(r)) r.push(role); else Object.values(r).forEach(a => a.push(role));
+  const s = { k, n, a: role, t: kind, btn: kind === 'work' ? 'Mark as done' : undefined };
+  if (kind === 'review') { for (let x = i - 1; x >= 0; x--) if (st[x].k !== 'fix' && st[x].t !== 'done' && st[x].t !== 'review') { s.rej = st[x].k; break; } if (!s.rej) s.rej = st.find(x => x.k !== 'fix').k; }
+  st.splice(i, 0, s);
+}
+function enableLine() {
+  const { board, mkt } = S.modal;
+  document.querySelectorAll('.modal [data-enr]').forEach(el => ROUTE[mkt][el.dataset.enr] = el.value);
+  if (!MKTB[mkt].includes(board)) MKTB[mkt].push(board);
+  const sp = SP(); if (!sp.boards.includes(board)) sp.boards.push(board);
+  S.modal = null; toast(`${BOARDS[board].n} is now running in ${mkt}`); render();
+}
+function syncBl() {
+  const v = S.modal.v;
+  document.querySelectorAll('.modal [data-bl]').forEach(el => v[el.dataset.bl] = el.value);
+  document.querySelectorAll('.modal [data-bls]').forEach(el => { const [i, f] = el.dataset.bls.split('|'); v.steps[+i][f] = el.value; });
+}
+let BLSEQ = 1;
+function createLine() {
+  syncBl(); const v = S.modal.v;
+  if (!v.n.trim()) return toast('Name the business line');
+  if (!v.mk.length) return toast('Pick at least one market');
+  const steps = v.steps.filter(x => x.n.trim()); if (!steps.length) return toast('Add at least one step');
+  const id = 'bl' + BLSEQ++, roles = steps.map((x, i) => id + '_r' + i);
+  steps.forEach((x, i) => { RL[roles[i]] = x.n.trim(); Object.keys(ROUTE).forEach(m => ROUTE[m][roles[i]] = x.p); });
+  const ts = steps.map((x, i) => { const s = { k: 's' + i, n: x.n.trim(), a: roles[i], t: x.t }; if (x.t === 'work') s.btn = 'Mark as done'; else { let j = i - 1; while (j >= 0 && steps[j].t !== 'work') j--; s.rej = 's' + Math.max(j, 0); } return s; });
+  ts.push({ k: 'done', n: 'Completed', t: 'done' });
+  T[id] = { n: v.n.trim(), steps: ts };
+  BOARDS[id] = { n: v.n.trim(), types: [id], desc: v.desc.trim() || `${v.n.trim()} requests`, cols: ['type', 'mkt', 'who', 'st', 'due', 'date'], dateL: v.dateL.trim() || 'Due Date', roles: roles.slice(), custom: 1 };
+  OPTS['opt_' + id] = v.types.split(',').map(x => x.trim()).filter(Boolean); if (!OPTS['opt_' + id].length) OPTS['opt_' + id] = ['General'];
+  TAGKEY[id] = 'opt_' + id; TCODE[id] = uniqCode(v.code.trim() || v.n); SEQN[id] = 1;
+  const sp = SP(); if (!sp.boards.includes(id)) sp.boards.push(id); v.mk.forEach(m => MKTB[m].push(id));
+  S.modal = null; S.view = { k: 'board', b: id, s: S.space }; S.tab = 'table';
+  toast(`Created ${v.n.trim()} for ${v.mk.join(' / ')}`); render();
+}
+function uniqCode(x) { const used = Object.values(TCODE), base = x.replace(/[^A-Za-z]/g, '').toUpperCase() || 'NEW'; for (let n = 3; n <= base.length; n++) if (!used.includes(base.slice(0, n))) return base.slice(0, n); let i = 2; while (used.includes(base.slice(0, 3) + i)) i++; return base.slice(0, 3) + i; }
+// ===== v16 · add a space or a market =====
+function syncMk() { const v = S.modal.v; document.querySelectorAll('.modal [data-mk]').forEach(el => v[el.dataset.mk] = el.value); }
+let SPSEQ = 1;
+function createMarket() {
+  syncMk(); const v = S.modal.v, code = v.code.trim().toUpperCase();
+  if (!/^[A-Z]{2,5}$/.test(code)) return toast('Market code: 2–5 letters, e.g. BR');
+  if (ROUTE[code]) return toast(`${code} already exists`);
+  if (!v.mk.length) return toast('Pick at least one business line');
+  ROUTE[code] = Object.assign({}, ROUTE.GLOBAL, { lead: v.lead, fin: v.lead });
+  STEPOWN[code] = {}; MKTB[code] = v.mk.slice();
+  S.modal = null; S.wfMkt = code; toast(`${code} added — ${pn(v.lead)} is the market lead`); render();
+}
+function syncSp() { const v = S.modal.v; document.querySelectorAll('.modal [data-sp]').forEach(el => v[el.dataset.sp] = el.value); }
+function createSpace() {
+  syncSp(); const v = S.modal.v, n = v.n.trim();
+  if (!n) return toast('Name the space');
+  const id = 'sp' + (SPSEQ++);
+  SPACES.push({ id, org: 'mkt', n, boards: v.boards.slice() });
+  S.modal = null; S.space = id; S.view = { k: 'settings', s: id }; S.nav['sp:' + id] = false;
+  toast(`Created ${n} — add business lines and routing`); render();
+}
 </script></body></html>
