@@ -33,7 +33,7 @@ h3{font-size:15px;font-weight:700;color:var(--h);margin:0}
 .desc{color:var(--m);max-width:720px}
 .muted{color:var(--m)}.small{font-size:12px}
 .btn{height:36px;padding:0 14px;border-radius:6px;font-weight:700;font-size:13px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--h);white-space:nowrap;transition:background .2s,border-color .2s}
-.btn.pri{background:var(--brand);color:var(--on)}.btn.pri:hover{background:var(--brand-h)}
+.btn.pri{background:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand-h)}
 .btn.sec{border-color:var(--line2);background:var(--hov)}.btn.sec:hover{background:var(--prs)}
 .btn.ghost{color:var(--brand-s)}.btn.ghost:hover{background:var(--hov)}
 .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}.btn.danger:hover{background:color-mix(in srgb,var(--bad) 12%,transparent)}
@@ -42,7 +42,7 @@ h3{font-size:15px;font-weight:700;color:var(--h);margin:0}
 .seg{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);background:var(--shell);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .seg button{border:0;background:none;color:var(--m);font-weight:600;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .seg button .n{font-size:11px;opacity:.75;margin-left:4px}
-.seg button.on{background:var(--brand);color:var(--on)}.seg button:hover:not(.on){background:var(--hov);color:var(--h)}
+.seg button.on{background:var(--brand);color:#fff}.seg button:hover:not(.on){background:var(--hov);color:var(--h)}
 .seg.sm button{padding:6px 12px;font-size:12px}
 .card{background:var(--shell);border:1px solid var(--line);border-radius:16px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -208,6 +208,21 @@ textarea.inp{height:86px;padding:10px 12px;resize:vertical;line-height:1.5}
 .mt td.nm .cm{margin-left:auto;color:var(--m);display:inline-flex;align-items:center;gap:3px;font-size:11.5px;flex:none}
 .mt td.stc{padding:0;font-weight:700;color:#fff;font-size:12.5px}
 .mt td.stc div{height:39px;display:grid;place-items:center;padding:0 6px;overflow:hidden;text-overflow:ellipsis}
+.sttag{display:block;width:100%;height:39px;border:0;border-radius:0;color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sttag:hover{filter:brightness(1.12)}
+.stov{position:fixed;inset:0;z-index:300;background:transparent}
+.stpop{position:fixed;z-index:301;width:330px;max-height:330px;overflow:auto;background:var(--raised);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--sh);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stlab{border:0;border-radius:5px;color:#fff;font-size:11px;font-weight:800;padding:9px 8px;cursor:pointer;text-align:center;line-height:1.25}
+.stlab:hover{filter:brightness(1.12)}
+.stlab.edit{grid-column:1/-1;background:transparent;color:var(--m);border:1px dashed var(--line2);text-align:left;font-weight:700}
+.stlab.edit:hover{color:var(--h);background:var(--hov)}
+.addcol{width:56px;text-align:center;padding:0!important}
+.coladd{width:30px;height:30px;border-radius:8px;border:1px dashed var(--line2);background:transparent;color:var(--m);display:inline-grid;place-items:center;cursor:pointer}
+.coladd:hover{color:var(--h);border-color:var(--m);background:var(--hov)}
+.advtoggle{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:var(--cont);color:var(--h);font-size:12px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;margin-bottom:10px}
+.advtoggle:hover{background:var(--hov)}
+.advtoggle .muted{font-weight:500;margin-left:2px}
+.advbox{border:1px solid var(--line2);border-radius:12px;padding:14px;background:var(--cont);margin-bottom:16px}
 .mt td.lk a{color:var(--work);font-size:12.5px}
 .mt tr.add td{background:var(--shell);text-align:left}
 .mt tr.add input{border:0;background:none;color:var(--h);height:38px;width:100%;outline:none;font:inherit}
@@ -226,6 +241,35 @@ textarea.inp{height:86px;padding:10px 12px;resize:vertical;line-height:1.5}
 .gsum .gt{font-size:16px;font-weight:800}
 .gsum .dist{width:240px;margin-left:auto}
 .cur{border:1px solid var(--line2);border-radius:14px;padding:16px;background:var(--cont);margin-bottom:22px}
+/* v18 · shared task panel: details → progress → current stage → feedback */
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dhead>.st{margin-bottom:0}
+.dhead>.btn{margin-left:auto}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.df{min-width:0}.df.full{grid-column:1/-1}
+.dk{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--m);margin-bottom:3px}
+.dv{font-size:13px;color:var(--h);line-height:1.5;word-break:break-word}
+@media(max-width:700px){.dgrid{grid-template-columns:1fr}}
+.pbar{height:6px;border-radius:999px;background:var(--over);overflow:hidden;margin:10px 0 16px}
+.pbar>i{display:block;height:100%;border-radius:999px;background:var(--brand);transition:width .25s}
+.ptl{position:relative}
+.pstep{position:relative;display:flex;gap:12px;padding-bottom:16px}
+.pstep:last-child{padding-bottom:0}
+.pstep:not(:last-child):before{content:'';position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line2)}
+.pstep.done:not(:last-child):before{background:var(--brand)}
+.pdot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);background:var(--shell);color:var(--m);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;position:relative;z-index:1}
+.pstep.done .pdot{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.pstep.cur .pdot{background:var(--work);border-color:var(--work);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--work) 18%,transparent)}
+.pbody{min-width:0;padding-top:1px}
+.pname{font-weight:700;color:var(--h);font-size:13px}
+.pmeta{font-size:12px;color:var(--m);margin-top:2px}
+.pstep.cur .pname{color:var(--work)}
+.pstep.done .pname{color:var(--h)}
+.stagewrap{border:1px solid var(--line2);border-radius:14px;padding:16px;background:var(--cont)}
+.stagewrap .cur{border:0;padding:0;margin:0;background:none}
+.fbsec textarea{width:100%;min-height:96px}
+.cf-empty{color:var(--m)}
+
 .cur .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .cur .stp{display:inline-block;padding:4px 12px;border-radius:4px;color:#fff;font-weight:700;font-size:12.5px}
 .cur .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -260,7 +304,7 @@ textarea.inp{height:86px;padding:10px 12px;resize:vertical;line-height:1.5}
 .typ2{display:flex;gap:8px}.typ2 button{flex:1;height:40px;border:1px solid var(--line2);background:var(--cont);color:var(--b);border-radius:8px;font-weight:700;cursor:pointer}
 .typ2 button.on{border-color:var(--brand);color:var(--brand-s);background:color-mix(in srgb,var(--brand) 10%,var(--cont))}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{height:30px;border:1px solid var(--line2);background:none;color:var(--b);border-radius:999px;padding:0 12px;font-weight:600;font-size:12.5px;cursor:pointer}
-.chips button.on{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 /* v10 additions */
 .tw{overflow-x:auto;border-radius:2px}
 .mt{min-width:var(--minw)}
@@ -321,7 +365,7 @@ textarea.inp{height:86px;padding:10px 12px;resize:vertical;line-height:1.5}
 .rz::after{content:'';position:absolute;left:4px;top:25%;height:50%;width:2px;border-radius:2px;background:transparent}
 .mt th:hover .rz::after,.rzing .rz::after{background:var(--brand)}
 body.rzing{cursor:col-resize;user-select:none}
-.mt td.cmc{color:var(--m);padding:0;position:relative}
+.mt td.cmc{color:var(--m);padding:0;position:relative;cursor:pointer}
 .mt td.cmc b{position:absolute;top:7px;right:8px;font-size:10px;background:var(--work);color:#fff;border-radius:8px;min-width:15px;height:15px;line-height:15px;padding:0 3px}
 .mt tr.row:hover td.cmc{color:var(--h)}
 /* v15 */
@@ -364,6 +408,7 @@ body.rzing{cursor:col-resize;user-select:none}
 .sph{display:flex;align-items:center;gap:2px;margin:2px 0}
 .sph .ng{flex:1;min-width:0;width:auto;padding:8px 8px;font-size:13px}
 .sph .sq{width:20px;height:20px;border-radius:6px;background:var(--brand);color:var(--on);display:grid;place-items:center;font-size:10px;font-weight:800;flex:none}
+.sph .wadd{width:26px;height:26px;flex:none}
 .wfcard{background:var(--shell);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;margin-bottom:16px}
 .wfh2{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .wfh2 .l{flex:1;min-width:240px}
@@ -428,11 +473,28 @@ const MKTB = { GLOBAL: ['social', 'notice', 'routine', 'web', 'landing', 'ads'],
 // per-market, per-step owner overrides set in the Workflow editor: STEPOWN[market][type][stepKey] = person
 const STEPOWN = { GLOBAL: {}, KR: {} };
 // language owners
-const LANGS = { PT: { email: 'allysson', other: 'mariana' }, ES: 'carlos', KO: { SVG: 'sarah', FMA: 'tony' }, CN: 'jonathan', VN: 'jonny' };
-// per-type translation owners set in the Workflow editor: LANGOWN[type]['PT|email'] = person
+const LANGS = { EN: 'amber', PT: 'allysson', ES: 'carlos', KO: 'sarah', CN: 'jonathan', VN: 'jonny' };
+// per-type translation owners set in the Workflow editor: LANGOWN[type].PT = person
 const LANGOWN = {};
-const langOwnerFor = (type, l, k) => ((LANGOWN[type] || {})[l + '|' + (k || '')]) || (typeof LANGS[l] === 'string' ? LANGS[l] : LANGS[l][k]);
-const BRANDS = ['SVG', 'FMA'];
+const langOwnerFor = (type, l) => ((LANGOWN[type] || {})[l]) || LANGS[l];
+// portfolio hierarchy used by every filter: Brand → Regulator → Region → Business line
+const BRANDS = ['ZERO Markets', 'HedgeHood', 'BIID Markets', 'NISE'];
+const REGS = ['SVG', 'FMA', 'ASIC', 'FSC', 'AOFA'];
+const REGIONS = ['Global', 'AU', 'NZ', 'KO', 'VN', 'BR', 'LT'];
+const BLINES = ['CFD', 'SE'];
+const REGION_MKT = { Global: 'GLOBAL', KO: 'KR', BR: 'GLOBAL', AU: 'GLOBAL', NZ: 'GLOBAL', VN: 'GLOBAL', LT: 'GLOBAL' };
+// one shared request form: these are the only workspace-specific dropdowns
+const TYPE_OF = { social: 'social_img', notice: 'notice', routine: 'routine', web: 'web', landing: 'landing', ads: 'ads' };
+const ADV_DEFAULTS = {
+  social: { ch: ['YT', 'INS', 'FB', 'TIKTOK', 'LinkedIn', 'Blog'], ty: ['Pain Point', 'Education', 'Authority', 'Markets New', 'Promotion'] },
+  notice: { ch: ['Email', 'APP Push', 'Portal Notification', 'SMS'], ty: ['Maintenance', 'Holiday Trading Hours', 'Non-farm', 'WTI Rollover', 'New Content'] },
+  routine: { ch: ['Email', 'APP Push', 'Portal Notification', 'SMS'], ty: ['Maintenance', 'Holiday Trading Hours', 'Non-farm', 'WTI Rollover', 'New Content'] },
+  web: { ch: [], ty: [] },
+  landing: { ch: [], ty: ['Account Opening', 'Campaign', 'IB'] },
+  ads: { ch: ['Meta', 'Google', 'KOL'], ty: ['Video', 'Post'] },
+};
+const WSADV = {};
+const advFor = b => WSADV[b] || ADV_DEFAULTS[b] || null;
 // option lists — market leads and step owners can add to these in Settings
 const OPTS = {
   imgFormats: ['Single', 'Carousel', 'Story'],
@@ -526,31 +588,47 @@ const T = {
     { k: 'done', n: 'Completed', t: 'done' }] },
 };
 const BOARDS = {
-  social: { n: 'Social Media', types: ['social_img', 'social_vid'], desc: 'Image posts and videos on one board; each format follows its own workflow. Every topic is reviewed by the market lead first.', cols: ['format', 'plat', 'topic', 'mkt', 'who', 'st', 'due', 'date', 'url'], dateL: 'Post Date', roles: { img: ['lead', 'cw', 'comp', 'des', 'fin'], vid: ['lead', 'cw', 'comp', 'vid', 'edit', 'cov', 'ui', 'fin'] } },
-  notice: { n: 'System Notices', types: ['notice'], desc: 'Email / in-app / SMS / App Push. Only email adds the template step.', cols: ['type', 'mkt', 'lang', 'who', 'st', 'due', 'date'], dateL: 'Go-live', roles: ['exec', 'lead', 'comp'] },
-  routine: { n: 'Routine Notices', types: ['routine'], desc: 'Monthly fixed notices. Not every notice needs testing.', cols: ['type', 'mkt', 'lang', 'who', 'st', 'due', 'date'], dateL: 'Send Date', roles: ['exec', 'lead', 'comp'] },
+  social: { n: 'Social Media', types: ['social_img', 'social_vid'], desc: 'Image posts and videos in one workspace; each format follows its own workflow. Every topic is reviewed by the market lead first.', cols: ['format', 'plat', 'topic', 'mkt', 'who', 'st', 'due', 'date', 'url'], dateL: 'Post Date', roles: { img: ['lead', 'cw', 'comp', 'des', 'fin'], vid: ['lead', 'cw', 'comp', 'vid', 'edit', 'cov', 'ui', 'fin'] } },
+  notice: { n: 'System Notices', types: ['notice'], desc: 'Email / in-app / SMS / App Push. Only email adds the template step.', cols: ['type', 'plat', 'topic', 'mkt', 'lang', 'who', 'st', 'due', 'date'], dateL: 'Go-live', roles: ['exec', 'lead', 'comp'] },
+  routine: { n: 'Routine Notices', types: ['routine'], desc: 'Monthly fixed notices. Not every notice needs testing.', cols: ['type', 'plat', 'topic', 'mkt', 'lang', 'who', 'st', 'due', 'date'], dateL: 'Send Date', roles: ['exec', 'lead', 'comp'] },
   web: { n: 'Website Updates', types: ['web'], desc: 'Developer accepts and updates, then the requester checks the changes.', cols: ['type', 'mkt', 'who', 'st', 'due', 'date'], dateL: 'Go-live', roles: ['dev'] },
-  landing: { n: 'Landing Pages', types: ['landing'], desc: 'Design → confirm → translation → dev → UI + compliance review → acceptance.', cols: ['type', 'mkt', 'lang', 'who', 'st', 'due', 'date'], dateL: 'Go-live', roles: ['des', 'dev', 'ui', 'comp'] },
-  ads: { n: 'Ads', types: ['ads'], desc: 'Plan review → campaign order → UI + compliance → order review → run → results & retro.', cols: ['type', 'mkt', 'who', 'st', 'due', 'date', 'res'], dateL: 'Campaign End', roles: ['lead', 'ui', 'comp', 'exec'] },
+  landing: { n: 'Landing Pages', types: ['landing'], desc: 'Design → confirm → translation → dev → UI + compliance review → acceptance.', cols: ['type', 'topic', 'mkt', 'lang', 'who', 'st', 'due', 'date'], dateL: 'Go-live', roles: ['des', 'dev', 'ui', 'comp'] },
+  ads: { n: 'Ads', types: ['ads'], desc: 'Plan review → campaign order → UI + compliance → order review → run → results & retro.', cols: ['type', 'plat', 'topic', 'mkt', 'who', 'st', 'due', 'date', 'res'], dateL: 'Campaign End', roles: ['lead', 'ui', 'comp', 'exec'] },
 };
 const isAdmin = (p = S.me) => !!(P[p] && P[p].admin);
 const leadMkts = (p = S.me) => (P[p] && P[p].lead) || [];
 // people granted Space settings access by an Admin or market lead
 const SETACC = new Set();
 const canSettings = () => isAdmin() || leadMkts().length > 0 || SETACC.has(S.me);
+// workspaces created in the app: visibility + invited members
+const WSMETA = {};
+// custom fields are defined per workspace, but rendered by the same shared task panel
+const WSFIELDS = {};
+const cfFields = b => WSFIELDS[b] || [];
+const cfCols = b => cfFields(b).map(f => 'cf:' + f.l);
+const isCF = c => String(c).startsWith('cf:');
+const wsMeta = b => WSMETA[b] || { vis: 'public', owner: 'nikki', members: [], custom: false };
+function canSeeWs(b) {
+  if (!b) return true;
+  const m = wsMeta(b);
+  if (isAdmin() || m.vis === 'public') return true;
+  if (m.vis === 'team') return P[S.me].org === 'mkt';
+  return S.me === m.owner || (m.members || []).includes(S.me);
+}
+const canManageWs = b => isAdmin() || wsMeta(b).owner === S.me;
 const mktsFor = b => Object.keys(MKTB).filter(m => MKTB[m].includes(b));
 const SP = () => SPACES.find(s => s.id === S.space) || SPACES[0];
 function spaceBoards(sp) { const s = sp || SP(); return s.boards.filter(b => BOARDS[b] && mktsFor(b).length); }
 const allBoards = () => [...new Set(SPACES.flatMap(s => s.boards))].filter(b => BOARDS[b]);
-const canWF = b => isAdmin() || leadMkts().some(m => MKTB[m].includes(b));
-const wfMkts = b => isAdmin() ? mktsFor(b) : leadMkts().filter(m => MKTB[m].includes(b));
+const canWF = b => isAdmin() || wsMeta(b).owner === S.me || leadMkts().some(m => MKTB[m].includes(b));
+const wfMkts = b => (isAdmin() || wsMeta(b).owner === S.me) ? mktsFor(b) : leadMkts().filter(m => MKTB[m].includes(b));
 const canLine = m => isAdmin() || leadMkts().includes(m);
 function ownerOf(it, s) { return (it.so && it.so[s.k]) || it.who[s.a] || ((STEPOWN[it.markets[0]] || {})[it.type] || {})[s.k] || routeOf(it, s.a); }
 const isFixed = it => it.type === 'routine' && it.tags[0] !== 'New Content';
 const TAGKEY = { social_img: 'imgFormats', social_vid: 'vidFormats', notice: 'channels', routine: 'routineTypes', web: 'pages', landing: 'lpTypes', ads: 'adChannels' };
 
 // ===== state =====
-const S = { me: 'nikki', space: 'mkt', wfMkt: 'GLOBAL', view: { k: 'mywork' }, open: null, sel: new Set(), q: '', fPerson: '', fStatus: '', fMkt: '', edit: false, closed: new Set(), menu: null, modal: null, rej: false, tab: 'table', theme: 'dark', bell: false, nav: {}, up: {}, xo: new Set(), colw: {}, fBoard: '', fDue: '' };
+const S = { me: 'nikki', space: 'mkt', wfMkt: 'GLOBAL', view: { k: 'mywork' }, open: null, sel: new Set(), q: '', fPerson: '', fStatus: '', fMkt: '', fBrand: '', fReg: '', fRegion: '', fBline: '', edit: false, closed: new Set(), menu: null, stMenu: null, modal: null, rej: false, tab: 'table', theme: 'dark', bell: false, nav: {}, up: {}, xo: new Set(), colw: {}, fBoard: '', fDue: '' };
 let items = [], assets = [], inbox = [];
 let SEQ = 100; const uid = () => 'I' + (++SEQ);
 let CLOCK = 10 * 60;
@@ -569,12 +647,7 @@ const rejOf = (it, s) => typeof s.rej === 'function' ? s.rej(it) : s.rej;
 const routeOf = (it, r) => (ROUTE[it.markets[0]] || ROUTE.GLOBAL)[r];
 function langOwners(it, l) {
   if (it.lo && it.lo[l]) return [it.lo[l]];
-  const o = LANGS[l]; if (!o) return [];
-  const own = k => langOwnerFor(it.type, l, k);
-  if (typeof o === 'string') return [own('')];
-  if (l === 'KO') return [own(it.brand) || own('SVG')];
-  if (l === 'PT') { const r = []; const email = it.tags.includes('Email'); const other = it.board === 'social' || it.board === 'landing' || it.tags.some(t => t !== 'Email') || !email; if (email) r.push(own('email')); if (other) r.push(own('other')); return r; }
-  return [];
+  return LANGS[l] ? [langOwnerFor(it.type, l)] : [];
 }
 function handlers(it) {
   if (it.draft) return [];
@@ -600,27 +673,34 @@ function involved(it, p) {
   return st.some((s, i) => i <= ci && !skipped(it, s) && (s.t === 'par' ? [it.who.edit, it.who.cov, it.who.ui].includes(p) : s.t === 'multi' ? it.reviewers.includes(p) : s.t === 'mpub' ? it.markets.some(m => mailOwner(it, m) === p) : s.t === 'langs' ? it.langs.some(l => langOwners(it, l).includes(p)) : s.a && ownerOf(it, s) === p));
 }
 const inSpace = () => P[S.me].org === 'mkt';
-function visible(it) { if (it.draft) return it.who.owner === S.me; return inSpace() || involved(it, S.me) || isLead(it); }
+function visible(it) {
+  if (it.draft) return it.who.owner === S.me;
+  if (!canSeeWs(it.board)) return false;
+  const m = wsMeta(it.board);
+  if (S.me === m.owner || (m.members || []).includes(S.me)) return true;
+  return inSpace() || involved(it, S.me) || isLead(it);
+}
 const invited = () => inSpace() ? [] : items.filter(it => !it.draft && (involved(it, S.me) || isLead(it)));
 
-const PCODE = { YT: 'YT', INS: 'INS', FB: 'FB', TikTok: 'TT', LinkedIn: 'LI', Blog: 'BLOG' };
+const PCODE = { YT: 'YT', INS: 'INS', FB: 'FB', TikTok: 'TT', TIKTOK: 'TT', LinkedIn: 'LI', Blog: 'BLOG' };
 const FCODE = { 'Long video': 'long', 'Short video': 'Shorts', Single: 'IMG', Carousel: 'IMG', Story: 'STORY' };
 const TCODE = { notice: 'NTC', routine: 'RTN', web: 'WEB', landing: 'LP', ads: 'ADS' };
 const SEQN = { social_vid: 119, social_img: 95, notice: 46, routine: 31, web: 12, landing: 9, ads: 21 };
 const slug = t => (t || 'Untitled').trim().replace(/[^A-Za-z0-9\s-]/g, '').split(/[\s-]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('-');
-const pre = v => `${v.brand}-${v.markets.length === 1 && v.markets[0] === 'KR' ? 'KO' : 'EN'}-${v.markets.length > 1 ? 'MULTI' : v.markets[0]}`;
+const pre = v => `${v.reg || 'SVG'}-${v.markets.length === 1 && v.markets[0] === 'KR' ? 'KO' : 'EN'}-${v.markets.length > 1 ? 'MULTI' : v.markets[0]}`;
 const seqStr = n => String(n).padStart(3, '0');
-function combos(v) { return v.plat.flatMap(p => (v.tags.length ? v.tags : ['']).map(f => ({ p, f }))); }
+function combos(v) { if (v.noSubs) return []; return v.plat.flatMap(p => (v.tags.length ? v.tags : ['']).map(f => ({ p, f }))); }
 const dstr = v => v.date ? '_' + v.date.replace(/-/g, '') : '';
 function genName(v, seq) {
   const s = seqStr(seq);
-  if (v.board === 'social') { const c = combos(v); if (c.length > 1) return `${pre(v)}_MULTI-PLATFORM_${s}_${slug(v.title)}${dstr(v)}`; const x = c[0] || { p: '', f: '' }; return `${pre(v)}_${PCODE[x.p] || 'XX'}_${FCODE[x.f] || (v.type === 'social_vid' ? 'VID' : 'IMG')}_${s}_${slug(v.title)}${dstr(v)}`; }
+  if (v.board === 'social') { const c = combos(v); if (c.length > 1) return `${pre(v)}_MULTI-PLATFORM_${s}_${slug(v.title)}${dstr(v)}`; const x = c[0] || { p: v.plat[0] || '', f: '' }; return `${pre(v)}_${PCODE[x.p] || 'XX'}_${FCODE[x.f] || (v.type === 'social_vid' ? 'VID' : 'IMG')}_${s}_${slug(v.title)}${dstr(v)}`; }
   return `${pre(v)}_${TCODE[v.board]}${v.tags.length ? '-' + v.tags.map(t => t.replace(/[^A-Za-z]/g, '').slice(0, 5).toUpperCase()).join('-') : ''}_${s}_${slug(v.title)}${dstr(v)}`;
 }
 function subsFor(v, seq, owner) { const c = combos(v); return c.length > 1 ? c.map((x, i) => ({ id: 'S' + seq + i, name: `${pre(v)}_${PCODE[x.p]}_${FCODE[x.f] || 'IMG'}_${seqStr(seq)}_${slug(v.title)}${dstr(v)}`, plat: x.p, fmt: x.f, owner, st: 'todo', date: v.date || '', url: '' })) : []; }
 function rename(it) { it.name = genName(it, it.seq); const old = it.subs; if (it.subs.length || combos(it).length > 1) { const nw = subsFor(it, it.seq, it.who.owner); nw.forEach((x, i) => { const o = old.find(y => y.plat === x.plat && y.fmt === x.fmt); if (o) Object.assign(x, { id: o.id, owner: o.owner, st: o.st, url: o.url }); }); it.subs = nw; } }
 function mk(board, type, o) {
-  const it = Object.assign({ id: uid(), board, type, name: '', title: '', subs: [], reviewers: [], rv: {}, mp: {}, lo: {}, mo: {}, brief: '', tags: [], plat: [], topic: [], markets: ['GLOBAL'], langs: [], ls: {}, brand: 'SVG', who: {}, st: null, due: '', date: '', url: '', comp: true, mode: 'fixed', needTest: false, f: {}, files: {}, log: [], upd: [], back: '', needInfo: false, sub: { edit: 'doing', cover: 'doing' }, done: {}, draft: false }, o);
+  const it = Object.assign({ id: uid(), board, type, name: '', title: '', subs: [], reviewers: [], rv: {}, mp: {}, lo: {}, mo: {}, brief: '', tags: [], plat: [], topic: [], markets: ['GLOBAL'], regions: null, langs: [], ls: {}, brand: 'ZERO Markets', reg: 'SVG', bline: 'CFD', cf: {}, noSubs: false, who: {}, st: null, due: '', date: '', url: '', comp: true, mode: 'fixed', needTest: false, f: {}, files: {}, log: [], upd: [], back: '', needInfo: false, sub: { edit: 'doing', cover: 'doing' }, done: {}, draft: false }, o);
+  if (!it.regions) it.regions = [...new Set(it.markets.map(m => m === 'KR' ? 'KO' : m === 'BR' ? 'BR' : 'Global'))];
   const roles = BOARDS[board].roles; const rl = Array.isArray(roles) ? roles : roles[type === 'social_vid' ? 'vid' : 'img'];
   it.who = Object.assign({ owner: o.owner || 'amber' }, Object.fromEntries(rl.map(r => [r, routeOf(it, r)])), o.who || {});
   it.so = Object.assign({}, (STEPOWN[it.markets[0]] || {})[type] || {}, o.so || {});
@@ -839,7 +919,7 @@ function stCol(it) {
 const stepCol = s => s.t === 'done' ? '#00b955' : s.a === 'comp' ? '#a25ddc' : s.t === 'review' ? '#fdab3d' : '#579bfc';
 const stLabel = it => it.draft ? 'Draft' : stepOf(it).n;
 const chip = (x, c) => c ? `<span class="ttag" style="background:${c}">${esc(x)}</span>` : `<span class="ttag o">${esc(x)}</span>`;
-const fmtTags = it => chip(T[it.type].n, FMTC[T[it.type].n]) + it.tags.map(x => chip(x)).join('');
+const fmtTags = it => chip(T[it.type].n, FMTC[T[it.type].n]) + it.tags.filter(x => !(it.topic || []).includes(x)).map(x => chip(x)).join('');
 const topicTags = it => it.topic.map(x => chip(x, TOPC[x] || '#5f6b75')).join('');
 const plainTags = it => it.tags.map(x => chip(x)).join('');
 function dueH(it) {
@@ -849,42 +929,43 @@ function dueH(it) {
 }
 const COLS = {
   format: { l: 'Format', w: 200, td: it => `<td style="text-align:left">${fmtTags(it)}</td>` },
-  plat: { l: 'Platforms', w: 170, td: it => `<td style="text-align:left">${it.plat.map(x => chip(x)).join('')}</td>` },
-  topic: { l: 'Topic', w: 180, td: it => `<td style="text-align:left">${topicTags(it)}</td>` },
-  type: { l: 'Type', w: 210, td: it => `<td style="text-align:left">${it.board === 'social' ? fmtTags(it) : plainTags(it)}</td>` },
-  mkt: { l: 'Market', w: 140, td: it => `<td>${it.markets.map(m => chip(m)).join('')}</td>` },
+  plat: { l: 'Channel', w: 170, td: it => `<td style="text-align:left">${it.plat.map(x => chip(x)).join('')}</td>` },
+  topic: { l: 'Type', w: 180, td: it => `<td style="text-align:left">${topicTags(it)}</td>` },
+  type: { l: 'Task type', w: 170, td: it => `<td style="text-align:left">${chip(T[it.type].n, FMTC[T[it.type].n])}</td>` },
+  mkt: { l: 'Region', w: 140, td: it => `<td>${(it.regions || []).map(m => chip(m)).join('')}</td>` },
   lang: { l: 'Languages', w: 150, td: it => `<td>${it.langs.length ? it.langs.map(m => chip(m)).join('') : '<span class="muted">EN only</span>'}</td>` },
   who: { l: 'Owner', w: 100, td: it => `<td>${avs(it.draft || stepOf(it).t === 'done' ? [it.who.owner] : handlers(it))}</td>` },
-  st: { l: 'Status', w: 160, td: it => `<td class="stc"><div style="background:${stCol(it)}">${esc(stLabel(it))}</div></td>` },
+  st: { l: 'Status', w: 160, td: it => `<td class="stc" data-stop="1"><button class="sttag" data-a="stmenu" data-id="${it.id}" style="background:${stCol(it)}">${esc(stLabel(it))}</button></td>` },
   due: { l: 'Status Deadline', w: 130, td: it => `<td>${dueH(it)}</td>` },
   date: { l: 'Date', w: 110, td: it => `<td>${fmtD(it.date)}</td>` },
   url: { l: 'Link', w: 210, td: it => `<td class="lk" style="text-align:left">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" data-stop="1">${esc(it.url.replace(/^https?:\/\//, ''))}</a>` : ''}</td>` },
   res: { l: 'Results', w: 170, td: it => `<td>${it.f.spend ? `$${it.f.spend} · ${it.f.conv} conv.` : ''}</td>` },
-  board: { l: 'Board', w: 150, td: it => `<td>${esc(BOARDS[it.board].n)}</td>` },
+  board: { l: 'Workspace', w: 150, td: it => `<td>${esc(BOARDS[it.board].n)}</td>` },
 };
 const NAMEW = 340;
+const cfTd = (it, c) => { const l = c.slice(3), f = cfFields(it.board).find(x => x.l === l), v = it.cf && it.cf[l]; if (!v) return `<td><span class="cf-empty">—</span></td>`; return `<td>${chip(f && f.t === 'people' ? pn(v) : v)}</td>`; };
 function table(list, cols, gc, opt = {}) {
   const b = opt.board ? BOARDS[opt.board] : null;
-  const W = c => S.colw[c] || (c === 'nm' ? NAMEW : COLS[c].w);
-  const minw = 38 + W('nm') + 48 + cols.reduce((a, c) => a + W(c), 0);
+  const W = c => S.colw[c] || (c === 'nm' ? NAMEW : isCF(c) ? 126 : COLS[c].w);
+  const minw = 38 + W('nm') + 48 + 56 + cols.reduce((a, c) => a + W(c), 0);
   const rz = c => `<span class="rz" data-rz="${c}" title="Drag to resize"></span>`;
-  const head = cols.map(c => `<th>${c === 'date' && b ? b.dateL : c === 'url' && opt.board === 'social' ? 'Link Post' : COLS[c].l}${rz(c)}</th>`).join('');
+  const head = cols.map(c => `<th>${isCF(c) ? esc(c.slice(3)) : c === 'date' && b ? b.dateL : c === 'url' && opt.board === 'social' ? 'Link Post' : COLS[c].l}${rz(c)}</th>`).join('') + `<th class="addcol"><button class="coladd" data-a="addcf" title="Add column">${ic('plus', 14)}</button></th>`;
   const allOn = list.length && list.every(it => S.sel.has(it.id));
-  const rows = list.map(it => `<tr class="row ${S.sel.has(it.id) ? 'sel' : ''}" data-a="open" data-id="${it.id}">
+  const rows = list.map(it => `<tr class="row ${S.sel.has(it.id) ? 'sel' : ''}" data-id="${it.id}">
       <td data-stop="1"><input type="checkbox" data-a="sel" data-id="${it.id}" ${S.sel.has(it.id) ? 'checked' : ''}></td>
-      <td class="nm"><div class="nmw">${it.subs.length ? `<span class="xs ${S.xo && S.xo.has(it.id) ? 'on' : ''}" data-a="xsub" data-id="${it.id}" title="${it.subs.length} subitems">${ic('chev', 14)}<b>${it.subs.length}</b></span>` : ''}<span class="tx" title="${esc(it.name)}">${esc(it.name)}</span>${it.back && !it.draft && stepOf(it).t !== 'done' ? '<span class="bk">Returned</span>' : ''}</div></td><td class="cmc" title="Updates">${ic('chat', 15)}${it.upd.length ? `<b>${it.upd.length}</b>` : ''}</td>
-      ${cols.map(c => COLS[c].td(it)).join('')}</tr>${it.subs.length && S.xo && S.xo.has(it.id) ? subTable(it, cols.length + 2, gc) : ''}`).join('');
-  const add = opt.add ? `<tr class="add"><td></td><td colspan="${cols.length + 2}"><input data-a="quick" data-board="${opt.board}" placeholder="+ Add task (type a name and press Enter)"></td></tr>` : '';
+      <td class="nm"><div class="nmw">${it.subs.length ? `<span class="xs ${S.xo && S.xo.has(it.id) ? 'on' : ''}" data-a="xsub" data-id="${it.id}" title="${it.subs.length} subitems">${ic('chev', 14)}<b>${it.subs.length}</b></span>` : ''}<span class="tx" title="${esc(it.name)}">${esc(it.name)}</span>${it.back && !it.draft && stepOf(it).t !== 'done' ? '<span class="bk">Returned</span>' : ''}</div></td><td class="cmc" data-a="open" data-id="${it.id}" title="Open task details">${ic('chat', 15)}${it.upd.length ? `<b>${it.upd.length}</b>` : ''}</td>
+      ${cols.map(c => isCF(c) ? cfTd(it, c) : COLS[c].td(it)).join('')}<td class="addcol"></td></tr>${it.subs.length && S.xo && S.xo.has(it.id) ? subTable(it, cols.length + 3, gc) : ''}`).join('');
+  const add = opt.add ? `<tr class="add"><td></td><td colspan="${cols.length + 3}"><input data-a="quick" data-board="${opt.board}" placeholder="+ Add task (type a name and press Enter)"></td></tr>` : '';
   const si = cols.indexOf('st');
-  const sum = list.length && si >= 0 ? `<tr class="sum"><td></td><td></td><td></td>${cols.map((c, i) => i === si ? `<td>${dist(list)}</td>` : '<td></td>').join('')}</tr>` : '';
-  return `<div class="tw"><table class="mt" style="--gc:${gc};--minw:${minw}px"><colgroup><col style="width:38px"><col data-ck="nm" style="width:${W('nm')}px"><col style="width:48px">${cols.map(c => `<col data-ck="${c}" style="width:${W(c)}px">`).join('')}</colgroup>
+  const sum = list.length && si >= 0 ? `<tr class="sum"><td></td><td></td><td></td>${cols.map((c, i) => i === si ? `<td>${dist(list)}</td>` : '<td></td>').join('')}<td></td></tr>` : '';
+  return `<div class="tw"><table class="mt" style="--gc:${gc};--minw:${minw}px"><colgroup><col style="width:38px"><col data-ck="nm" style="width:${W('nm')}px"><col style="width:48px">${cols.map(c => `<col data-ck="${c}" style="width:${W(c)}px">`).join('')}<col style="width:56px"></colgroup>
     <thead><tr><th><input type="checkbox" data-a="selall" data-ids="${list.map(i => i.id).join(',')}" ${allOn ? 'checked' : ''}></th><th class="nm">Task${rz('nm')}</th><th></th>${head}</tr></thead>
     <tbody>${rows}${add}${sum}</tbody></table></div>`;
 }
 const SUBC = { todo: ['Waiting', '#8a99a8'], scheduled: ['Scheduled', '#579bfc'], published: ['Published', '#00b955'] };
 function subTable(it, span, gc) {
   return `<tr class="subrow"><td></td><td colspan="${span}"><table class="mt sub" style="--gc:${gc}"><colgroup><col style="width:38px"><col style="width:420px"><col style="width:110px"><col style="width:150px"><col style="width:110px"><col></colgroup>
-    <thead><tr><th></th><th class="nm">Subitem</th><th>Owner</th><th>Status</th><th>Date</th><th>Link</th></tr></thead><tbody>${it.subs.map(x => `<tr class="row" data-a="open" data-id="${it.id}"><td></td><td class="nm"><span class="tx">${esc(x.name)}</span></td><td>${avs([x.owner])}</td><td class="stc"><div style="background:${SUBC[x.st][1]}">${SUBC[x.st][0]}</div></td><td>${fmtD(x.date)}</td><td class="lk" style="text-align:left">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener" data-stop="1">${esc(x.url.replace(/^https?:\/\//, ''))}</a>` : ''}</td></tr>`).join('')}</tbody></table></td></tr>`;
+    <thead><tr><th></th><th class="nm">Subitem</th><th>Owner</th><th>Status</th><th>Date</th><th>Link</th></tr></thead><tbody>${it.subs.map(x => `<tr class="row"><td></td><td class="nm"><span class="tx">${esc(x.name)}</span></td><td>${avs([x.owner])}</td><td class="stc"><div style="background:${SUBC[x.st][1]}">${SUBC[x.st][0]}</div></td><td>${fmtD(x.date)}</td><td class="lk" style="text-align:left">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener" data-stop="1">${esc(x.url.replace(/^https?:\/\//, ''))}</a>` : ''}</td></tr>`).join('')}</tbody></table></td></tr>`;
 }
 function dist(list) {
   const m = {}; list.forEach(it => { const c = stCol(it); m[c] = (m[c] || 0) + 1; });
@@ -899,7 +980,12 @@ function filtered(list) {
   const q = S.q.trim().toLowerCase();
   return list.filter(it => (!q || (it.name + ' ' + it.tags.join(' ') + ' ' + it.topic.join(' ') + ' ' + it.plat.join(' ')).toLowerCase().includes(q))
     && (!S.fPerson || handlers(it).includes(S.fPerson) || ((it.draft || stepOf(it).t === 'done') && it.who.owner === S.fPerson))
-    && (!S.fStatus || stLabel(it) === S.fStatus) && (!S.fMkt || it.markets.includes(S.fMkt)) && (!S.fBoard || it.board === S.fBoard) && (!S.fDue || dueBucket(it) === S.fDue));
+    && (!S.fStatus || stLabel(it) === S.fStatus)
+    && (!S.fBrand || it.brand === S.fBrand)
+    && (!S.fReg || it.reg === S.fReg)
+    && (!S.fRegion || (it.regions || []).includes(S.fRegion))
+    && (!S.fBline || it.bline === S.fBline)
+    && (!S.fDue || dueBucket(it) === S.fDue));
 }
 const DUEB = ['Overdue', 'Due today', 'This week', 'Later', 'No deadline'];
 function dueBucket(it) { const d = dleft(it.due); return d == null ? 'No deadline' : d < 0 ? 'Overdue' : d === 0 ? 'Due today' : d <= 7 ? 'This week' : 'Later'; }
@@ -907,13 +993,15 @@ function fMenu(key, label, icon, val, opts) {
   return `<span class="rel"><button class="tbb ${val ? 'on' : ''}" data-a="menu" data-m="${key}">${ic(icon, 15)}${esc(val ? (opts.find(o => o[0] === val) || [val, val])[1] : label)}</button>${S.menu === key ? `<div class="menu"><div class="mi ${!val ? 'on' : ''}" data-a="fset" data-k="${key}" data-v="">All</div>${opts.map(o => `<div class="mi ${val === o[0] ? 'on' : ''}" data-a="fset" data-k="${key}" data-v="${esc(o[0])}">${o[2] || ''}${esc(o[1])}</div>`).join('')}</div>` : ''}</span>`;
 }
 function filterBar(all, o) {
-  const people = [...new Set(all.flatMap(handlers))], stats = [...new Set(all.map(stLabel))], boards = [...new Set(all.map(i => i.board))];
-  return (o.board ? fMenu('fBoard', 'Board', 'kanban', S.fBoard, boards.map(b => [b, BOARDS[b].n])) : '') +
-    fMenu('fMkt', 'Market', 'globe', S.fMkt, Object.keys(ROUTE).map(m => [m, m])) +
+  const people = [...new Set(all.flatMap(handlers))], stats = [...new Set(all.map(stLabel))];
+  return fMenu('fBrand', 'Brand', 'flag', S.fBrand, BRANDS.map(x => [x, x])) +
+    fMenu('fReg', 'Regulator', 'lock', S.fReg, REGS.map(x => [x, x])) +
+    fMenu('fRegion', 'Region', 'globe', S.fRegion, REGIONS.map(x => [x, x])) +
+    fMenu('fBline', 'Business line', 'kanban', S.fBline, BLINES.map(x => [x, x])) +
     (o.person ? fMenu('fPerson', 'Person', 'user', S.fPerson, people.map(p => [p, pn(p), av(p) + ' '])) : '') +
     fMenu('fStatus', 'Status', 'filter', S.fStatus, stats.map(x => [x, x])) +
     fMenu('fDue', 'Status Deadline', 'clock', S.fDue, DUEB.map(x => [x, x])) +
-    (S.fBoard || S.fMkt || S.fPerson || S.fStatus || S.fDue ? `<button class="tbb" data-a="fclear">Clear filters</button>` : '');
+    (S.fBrand || S.fReg || S.fRegion || S.fBline || S.fPerson || S.fStatus || S.fDue ? `<button class="tbb" data-a="fclear">Clear filters</button>` : '');
 }
 function head(over, title, desc) { return `<div class="ph"><div class="l"><div class="over">${esc(over)}</div><h1>${esc(title)}</h1>${desc ? `<div class="desc">${esc(desc)}</div>` : ''}</div></div>`; }
 const mktMenu = () => `<span class="rel"><button class="tbb ${S.fMkt ? 'on' : ''}" data-a="menu" data-m="mkt">${ic('globe', 15)}${S.fMkt || 'Market'}</button>${S.menu === 'mkt' ? `<div class="menu"><div class="mi ${!S.fMkt ? 'on' : ''}" data-a="fmkt" data-v="">All markets</div>${Object.keys(ROUTE).map(m => `<div class="mi ${S.fMkt === m ? 'on' : ''}" data-a="fmkt" data-v="${m}">${m} <span class="muted small">· lead ${pn(ROUTE[m].lead)}</span></div>`).join('')}</div>` : ''}</span>`;
@@ -923,12 +1011,12 @@ function pageBoard(bid) {
   const b = BOARDS[bid], sp = SPACES.find(s => s.id === S.view.s) || SP();
   const all = items.filter(it => it.board === bid && visible(it));
   const tabs = `<div class="vt"><button class="${S.tab === 'table' ? 'on' : ''}" data-a="tab" data-v="table">Main Table</button>${bid === 'social' ? `<button class="${S.tab === 'assets' ? 'on' : ''}" data-a="tab" data-v="assets">Asset Library <span class="muted">${assets.length}</span></button>` : ''}</div>`;
-  const top = head(`Task Management · ${sp.n} space`, b.n, b.desc) + tabs;
+  const top = head(`Task Management · ${sp.n}`, b.n, b.desc) + tabs;
   if (S.tab === 'assets' && bid === 'social') return top + pageAssets();
   const people = [...new Set(all.flatMap(handlers))];
   const stats = [...new Set(all.map(stLabel))];
   const tb = `<div class="tb">
-    <span class="newb"><button class="btn pri" data-a="new" data-board="${bid}">New ${esc(b.n)} request</button><button class="btn pri rel" data-a="menu" data-m="newm">${ic('chev', 14)}${S.menu === 'newm' ? `<div class="menu" style="left:auto;right:0"><div class="mi" data-a="import" data-board="${bid}">Bulk import (CSV)</div></div>` : ''}</button></span>
+    <span class="newb"><button class="btn pri" data-a="new" data-board="${bid}">New ${esc(b.n)} request</button></span>
     <input class="q" data-a="q" placeholder="Search tasks / tags" value="${esc(S.q)}">
     ${filterBar(all, { person: 1 })}
   </div>`;
@@ -936,7 +1024,7 @@ function pageBoard(bid) {
   const cur = TODAY.toISOString().slice(0, 7);
   const byM = {}; list.forEach(it => { const k = (it.date || it.due || TODAY.toISOString()).slice(0, 7); (byM[k] = byM[k] || []).push(it); });
   const keys = Object.keys(byM).sort().reverse();
-  const groups = keys.map((k, i) => { const [y, m] = k.split('-'); return group(bid + k, `${b.n} - ${MON[+m - 1]}${y.slice(2)}`, byM[k].sort((a, c) => (a.date || '').localeCompare(c.date || '')), GC[i % GC.length], b.cols, { board: bid, add: k >= cur, defClosed: k < cur }); }).join('');
+  const groups = keys.map((k, i) => { const [y, m] = k.split('-'); return group(bid + k, `${b.n} - ${MON[+m - 1]}${y.slice(2)}`, byM[k].sort((a, c) => (a.date || '').localeCompare(c.date || '')), GC[i % GC.length], b.cols.concat(cfCols(bid)), { board: bid, add: k >= cur, defClosed: k < cur }); }).join('');
   return top + tb + (groups || '<div class="card empty">No tasks match these filters</div>');
 }
 function stepWho(s) { return s.t === 'done' ? 'Finished' : s.t === 'par' ? 'Video Editing + Cover → UI Review' : s.t === 'langs' ? 'Language owners' : RL[s.a]; }
@@ -992,19 +1080,19 @@ function wfChart(type, mk) {
 }
 function pageWorkflow() {
   const sp = SPACES.find(s => s.id === S.view.s) || SP();
-  const boards = spaceBoards(sp), mkts = [...new Set(boards.flatMap(b => mktsFor(b)))];
+  const boards = spaceBoards(sp).filter(canSeeWs), mkts = [...new Set(boards.flatMap(b => mktsFor(b)))];
   if (!S.wfMkt || !mkts.includes(S.wfMkt)) S.wfMkt = mkts.includes('GLOBAL') ? 'GLOBAL' : (mkts[0] || 'GLOBAL');
   const cards = boards.map(bid => {
     const b = BOARDS[bid], types = b.types.filter(t => T[t]);
     return `<div class="wfcard"><div class="wfh2"><div class="l"><h3>${esc(b.n)}</h3><div class="d">${esc(b.desc)}</div></div><div class="wfstats">
-      <button class="btn sec sm" data-a="go" data-k="board" data-b="${bid}" data-s="${sp.id}">Open board</button>
+      <button class="btn sec sm" data-a="go" data-k="board" data-b="${bid}" data-s="${sp.id}">Open workspace</button>
       ${canWF(bid) ? `<button class="btn sec sm" data-a="wf" data-board="${bid}">${ic('edit', 14)} Edit workflow</button>` : ''}</div></div>
       ${types.map(type => `<div class="wftype"><div class="wftt">${chip(T[type].n, FMTC[T[type].n] || '#5f6b75')}<span>${nt(items.filter(it => !it.draft && it.type === type).length)} in this flow</span></div>${wfChart(type, S.wfMkt)}</div>`).join('')}
     </div>`;
   }).join('');
-  return head(`Task Management · ${sp.n} space`, 'Workflow', 'Every business line in one place — steps and owners per market. Dashed steps only run when needed; “↩” on a review shows the step it sends the work back to.') +
-    `<div class="tb"><div class="chips"><span class="muted small" style="align-self:center;font-weight:700">Owners for</span>${mkts.map(m => `<button class="${S.wfMkt === m ? 'on' : ''}" data-a="wfm" data-v="${m}" title="Market lead: ${esc(pn(ROUTE[m].lead))}">${m}</button>`).join('') || '<span class="muted small">No markets yet</span>'}</div></div>` +
-    (cards || `<div class="wfemp">No business lines in this space yet — add one in Space settings.</div>`) +
+  return head(`Task Management · ${sp.n}`, 'Workflow', 'Every workspace in one place — steps and owners per market. Dashed steps only run when needed; “↩” on a review shows the step it sends the work back to.') +
+    `<div class="tb"><div class="chips"><span class="muted small" style="align-self:center;font-weight:700">Owners for</span>${mkts.map(m => `<button class="${S.wfMkt === m ? 'on' : ''}" data-a="wfm" data-v="${m}" title="Market lead: ${esc(pn(ROUTE[m].lead))}">${m === 'KR' ? 'KO' : m === 'GLOBAL' ? 'Global' : m}</button>`).join('') || '<span class="muted small">No markets yet</span>'}</div></div>` +
+    (cards || `<div class="wfemp">No workspaces in this space yet — create one from the sidebar.</div>`) +
     `<div class="wflegend"><span><i style="color:#579bfc"></i>Work</span><span><i style="color:#fdab3d"></i>Review</span><span><i style="color:#a25ddc"></i>Compliance</span><span><i style="color:#00b955"></i>End</span><span><b style="color:var(--bad)">↩</b> Sends work back</span><span>Dashed card · only when needed</span></div>`;
 }
 function boardRoles(b) { const r = BOARDS[b].roles; return [...new Set(Array.isArray(r) ? r : Object.values(r).flat())]; }
@@ -1016,10 +1104,7 @@ function wfModal(m) {
   const own = s => {
     if (s.t === 'done') return '<div class="note">—</div>';
     if (s.t === 'par') return `<div class="wfgrid">${[[RL.edit, 'edit', ROUTE[mk].edit], [RL.cov, 'cov', ROUTE[mk].cov], ['UI review', 'ui', ROUTE[mk].ui]].map(([lb, k, val]) => `<div class="fld"><label>${lb}</label>${pick('data-wfr', k, val)}</div>`).join('')}</div>`;
-    if (s.t === 'langs') {
-      const combos = Object.entries(LANGS).flatMap(([l, o]) => typeof o === 'string' ? [[l, l + '|', '', l]] : Object.entries(o).map(([k]) => [`${l} · ${k === 'email' ? 'Email' : k === 'other' ? 'Social / in-app' : k}`, l + '|' + k, k, l]));
-      return `<div class="wfgrid">${combos.map(([lb, key, k, l]) => `<div class="fld"><label>${esc(lb)}</label>${pick('data-wfl', key, langOwnerFor(type, l, k))}</div>`).join('')}</div>`;
-    }
+    if (s.t === 'langs') return `<div class="wfgrid">${Object.keys(LANGS).map(l => `<div class="fld"><label>${l}</label>${pick('data-wfl', l, langOwnerFor(type, l))}</div>`).join('')}</div>`;
     if (s.t === 'multi') return '<div class="note">Picked by the requester on each request</div>';
     if (s.t === 'mpub') return `<div class="wfgrid">${mktsFor(m.board).map(x => `<div class="fld"><label>${x} email</label>${edit && wfMkts(m.board).includes(x) ? pick('data-wfmail', x, ROUTE[x].mail) : `${av(ROUTE[x].mail)} ${pn(ROUTE[x].mail)}`}</div>`).join('')}</div>`;
     if (s.a === 'owner') return '<div class="note">The requester</div>';
@@ -1034,7 +1119,7 @@ function wfModal(m) {
       <div class="wfo">${own(s)}</div></div>`; }).join('');
   const add = edit ? `<div class="wfadd"><b>Add a step</b><input class="inp" id="wfaddn" placeholder="Step name, e.g. Legal check"><select class="inp" id="wfaddk"><option value="work">Do the work</option><option value="review">Review · approve or send back</option></select><select class="inp" id="wfaddp">${Object.keys(P).map(p => `<option value="${p}">${P[p].n}</option>`).join('')}</select><select class="inp" id="wfaddpos">${st.filter(s => s.t !== 'done').map(s => `<option value="${s.k}" ${s === st[st.length - 2] ? 'selected' : ''}>after ${esc(s.n)}</option>`).join('')}</select><button class="btn pri sm" data-a="wfadd">Add</button></div>` : '';
   const body = `<div class="wfbar">${b.types.length > 1 ? `<div class="typ2">${b.types.map(x => `<button class="${x === type ? 'on' : ''}" data-a="wftype" data-v="${x}">${esc(T[x].n)}</button>`).join('')}</div>` : ''}
-    <div class="chips"><span class="muted small" style="align-self:center">Owners for</span>${mkts.map(x => `<button class="${x === mk ? 'on' : ''}" data-a="wfmkt" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div class="chips"><span class="muted small" style="align-self:center">Owners for</span>${mkts.map(x => `<button class="${x === mk ? 'on' : ''}" data-a="wfmkt" data-v="${x}">${x === 'KR' ? 'KO' : x === 'GLOBAL' ? 'Global' : x}</button>`).join('')}</div></div>
     <div class="info"><span>${edit ? `Steps are shared by every market. Step owners are per market (you’re editing ${mk}); translation owners apply to this type across markets. Changes apply to new requests — to change who handles an open task, edit that task.` : 'Only the Admin and market leads can change this workflow.'}</span></div>
     <div class="wfl">${rows}</div>${add}`;
   return [`${b.n} · Workflow`, body, `<button class="btn sec" data-a="mclose">Done</button>`];
@@ -1053,14 +1138,14 @@ function pageMyWork() {
   const now_ = filtered(active.filter(mine));
   const g = { o: [], t: [], w: [], l: [] };
   now_.forEach(it => { const d = dleft(it.due); if (d == null || d > 7) g.l.push(it); else if (d < 0) g.o.push(it); else if (d === 0) g.t.push(it); else g.w.push(it); });
-  const myMkts = me.lead || [];
+  const myMkts = me.lead || [], myRegions = myMkts.map(m => m === 'KR' ? 'KO' : m === 'BR' ? 'BR' : 'Global');
   const inMkt = filtered(active.filter(it => !mine(it) && isLead(it)));
   const reqs = filtered(active.filter(it => it.who.owner === S.me && !mine(it) && !isLead(it)));
   const later = it => { const st = T[it.type].steps, ci = st.findIndex(x => x.k === it.st); return st.some((s, i) => i > ci && !skipped(it, s) && (s.t === 'par' ? [it.who.edit, it.who.cov, it.who.ui] : s.t === 'langs' ? it.langs.flatMap(l => langOwners(it, l)) : [ownerOf(it, s)]).includes(S.me)); };
   const upcoming = filtered(active.filter(it => !mine(it) && !isLead(it) && it.who.owner !== S.me && later(it)));
   const stat = (n, l, c) => `<div class="pst"><div class="n" style="color:${c}">${n}</div><div class="l">${l}</div></div>`;
   const h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-  const stats = `<div class="psts">${stat(now_.length, 'Waiting for me', '#579bfc')}${myMkts.length ? stat(inMkt.length, `Open in ${myMkts.join(' / ')}`, '#fdab3d') : stat(reqs.length, 'My requests in progress', '#a25ddc')}${stat(g.o.length, 'Overdue', '#e2445c')}${drafts.length ? stat(drafts.length, 'Drafts to submit', DRAFTC) : upcoming.length ? stat(upcoming.length, 'Coming my way', '#00b955') : ''}</div>`;
+  const stats = `<div class="psts">${stat(now_.length, 'Waiting for me', '#579bfc')}${myMkts.length ? stat(inMkt.length, `Open in ${myRegions.join(' / ')}`, '#fdab3d') : stat(reqs.length, 'My requests in progress', '#a25ddc')}${stat(g.o.length, 'Overdue', '#e2445c')}${drafts.length ? stat(drafts.length, 'Drafts to submit', DRAFTC) : upcoming.length ? stat(upcoming.length, 'Coming my way', '#00b955') : ''}</div>`;
   const top = `<div class="ph myhead"><div class="l"><div class="over">My Tasks</div><h1>${greet}, ${esc(me.n)}</h1></div>${stats}</div>`;
   const C1 = ['board', 'type', 'mkt', 'st', 'due'];
   const G = [['o', 'Overdue', '#e2445c'], ['t', 'Due today', '#fdab3d'], ['w', 'This week', '#579bfc'], ['l', 'Later', '#8a99a8']];
@@ -1069,7 +1154,7 @@ function pageMyWork() {
     `<div class="tb"><button class="btn pri" data-a="new">${ic('plus', 15)} New request</button><input class="q" data-a="q" placeholder="Search tasks / tags" value="${esc(S.q)}">${filterBar(vis.filter(it => !it.draft), { board: 1 })}</div>` +
     (drafts.length ? group('mydraft', 'My drafts · not submitted yet', drafts, DRAFTC, ['board', 'type', 'mkt', 'lang', 'due'], {}, `<button class="btn pri sm" data-a="suball" style="margin-left:auto">Submit all ${drafts.length}</button>`) : '') +
     mineH +
-    (inMkt.length ? group('mymkt', `My markets · ${myMkts.join(' / ')} · handled by others`, inMkt, '#fdab3d', ['board', 'type', 'mkt', 'who', 'st', 'due'], {}) : '') +
+    (inMkt.length ? group('mymkt', `My regions · ${myRegions.join(' / ')} · handled by others`, inMkt, '#fdab3d', ['board', 'type', 'mkt', 'who', 'st', 'due'], {}) : '') +
     (reqs.length ? group('myreq', 'My requests · in progress', reqs, '#a25ddc', ['board', 'type', 'mkt', 'who', 'st', 'due'], {}) : '') +
     (upcoming.length ? group('myup', 'Coming my way · I handle a later step', upcoming, '#00b955', ['board', 'type', 'who', 'st', 'due'], { defClosed: true }) : '');
 }
@@ -1101,7 +1186,7 @@ function pageHistory() {
 function pageInvited() {
   const all = filtered(invited()), list = all.filter(it => stepOf(it).t !== 'done'), fin = all.filter(it => stepOf(it).t === 'done');
   const byB = {}; list.forEach(it => (byB[it.board] = byB[it.board] || []).push(it));
-  return head('My Tasks', 'Invited to me', 'Tasks that reached a step you handle. You can’t see the rest of the Marketing space.') +
+  return head('My Tasks', 'Invited to me', 'Tasks that reached a step you handle. You can’t see the rest of the Marketing team.') +
     (Object.keys(byB).map((bid, i) => group('inv' + bid, BOARDS[bid].n, byB[bid], GC[(i + 2) % GC.length], ['type', 'mkt', 'lang', 'who', 'st', 'due'], { board: bid })).join('')
       + (fin.length ? group('invdone', 'Completed', fin, '#00b955', ['board', 'type', 'st', 'date'], { defClosed: true }) : '') || '<div class="card empty" style="padding:40px">No invitations yet</div>');
 }
@@ -1147,15 +1232,20 @@ function accessH() {
     <div class="muted small" style="margin:-4px 0 10px">Space settings is visible to Admins and market leads. Click a person to give or remove access.</div>
     <div class="card" style="padding:14px 18px"><div class="chips">${people.map(p => `<button class="${SETACC.has(p) ? 'on' : ''}" data-a="setacc" data-v="${p}" title="${SETACC.has(p) ? 'Remove access' : 'Give access'}">${esc(P[p].n)}</button>`).join('')}</div></div>`;
 }
+let MARKET_ROWS = [
+  { brand: 'ZERO Markets', reg: 'SVG', region: 'Global', bline: 'CFD', ws: ['Social Media', 'System Notices', 'Routine Notices', 'Website Updates', 'Landing Pages', 'Ads'] },
+  { brand: 'ZERO Markets', reg: 'SVG', region: 'KO', bline: 'CFD', ws: ['Social Media', 'System Notices', 'Routine Notices'] },
+  { brand: 'ZERO Markets', reg: 'FMA', region: 'Global', bline: 'SE', ws: ['Social Media', 'Routine Notices'] },
+  { brand: 'HedgeHood', reg: 'ASIC', region: 'AU', bline: 'CFD', ws: ['Social Media', 'System Notices'] },
+  { brand: 'BIID Markets', reg: 'FSC', region: 'NZ', bline: 'SE', ws: ['Social Media'] },
+  { brand: 'NISE', reg: 'AOFA', region: 'VN', bline: 'CFD', ws: ['Social Media', 'Routine Notices'] },
+];
 function pageSettings() {
-  const sp = SPACES.find(s => s.id === S.view.s) || SP();
-  const OL = { imgFormats: 'Image formats', vidFormats: 'Video formats', platforms: 'Publishing platforms', topics: 'Topics', channels: 'Notice channels', routineTypes: 'Routine notice types', pages: 'Website pages', lpTypes: 'Landing page types', adChannels: 'Ad channels' };
-  const lscope = o => typeof o === 'string' ? 'All formats' : Object.keys(o).map(k => k === 'email' ? 'Email' : k === 'other' ? 'Social / in-app' : k).join(' · ');
-  return head(`Task Management · ${sp.n} space`, 'Space settings', 'Which business lines each market runs, the key owners, and the options on request forms. Step and language owners are set in each Workflow.') +
-    spacesH() + `<div style="height:22px"></div>` + marketsH() + `<div style="height:22px"></div>` + linesH(sp) + keyOwnersH(sp) +
-    `<div class="gh" style="margin-top:26px"><h3>Languages</h3></div><div class="card" style="padding:14px 18px"><div class="kv">${Object.entries(LANGS).map(([l, o]) => `<div class="k">${l}</div><div class="v">${lscope(o)}</div>`).join('')}</div></div>
-    ${accessH()}
-    <div class="gh" style="margin-top:26px"><h3>Field options</h3></div>${Object.entries(OL).map(([k, l]) => `<div class="card" style="padding:12px 16px;margin-bottom:10px"><div style="font-weight:700;color:var(--h);margin-bottom:8px">${l}</div><div class="chips" style="align-items:center">${OPTS[k].map(x => `<button class="on" style="cursor:default">${esc(x)}</button>`).join('')}${canOpts() ? `<input class="inp" data-opt="${k}" placeholder="+ Add option, Enter" style="width:180px;height:30px">` : ''}</div></div>`).join('')}`;
+  const rows = MARKET_ROWS.map((r, i) => `<tr><td class="ttl">${esc(r.brand)}</td><td>${chip(r.reg)}</td><td>${chip(r.region)}</td><td>${chip(r.bline)}</td><td style="text-align:left"><div class="chips">${r.ws.map(x => chip(x)).join('')}</div></td><td style="text-align:right"><button class="ib" data-a="editmk" data-i="${i}" title="Edit Brand">${ic('edit', 14)}</button></td></tr>`).join('');
+  return head('Task Management · Settings', 'Settings', 'Brand → Regulator → Region → Business line. Workspaces live inside each market.') +
+    `<div class="gh" style="display:flex;align-items:center"><h3>Markets</h3>${canSettings() ? `<button class="btn pri sm" data-a="newmk" style="margin-left:auto">${ic('plus', 14)} New market</button>` : ''}</div>
+    <div class="muted small" style="margin:-4px 0 10px">A market is one Brand × Regulator × Region × Business line. Workspaces created from the sidebar are available inside every market.</div>
+    <div class="card" style="padding:0;overflow:auto"><table class="tbl"><colgroup><col style="width:170px"><col style="width:110px"><col style="width:110px"><col style="width:130px"><col><col style="width:54px"></colgroup><thead><tr><th>Brand</th><th>Regulator</th><th>Region</th><th>Business line</th><th style="text-align:left">Workspaces</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 // ===== files =====
@@ -1189,8 +1279,7 @@ function fieldH(f, it) {
 }
 const rejBox = ok => `<div class="fld" style="margin-top:10px"><label>Reason<span class="req">*</span></label><textarea class="inp" id="rejr" placeholder="Say exactly what needs to change"></textarea>${upl('rej', 'Attach files')}</div><div class="acts"><button class="btn danger" data-a="${ok}">Send back</button><button class="btn sec" data-a="rejcancel">Cancel</button></div>`;
 function reviewBox(it) {
-  const h = filesH(it);
-  return `<div class="rvw"><div class="st">Submitted for review</div>${h || '<div class="muted small">No files or links attached yet.</div>'}${it.brief ? `<div class="kv files" style="margin-top:6px"><div class="k">Brief</div><div class="v">${esc(it.brief)}</div></div>` : ''}${it.f.reply ? '' : ''}</div>`;
+  return `<div class="rvw"><div class="st">Submitted for review</div><div class="muted small">Files, links and the brief are in Task details above — review them there, then approve or send back.</div></div>`;
 }
 function curCard(it) {
   if (it.draft) return `<div class="cur"><div class="hd"><span class="stp" style="background:${DRAFTC}">Draft</span><span class="muted small">Not submitted — nobody has been notified yet</span></div>${it.who.owner === S.me ? `<div class="acts"><button class="btn pri" data-a="submit1">Submit request</button><button class="btn sec" data-a="editdraft">${ic('edit', 14)} Edit draft</button><button class="btn danger sm" data-a="del1">Delete draft</button></div><div class="muted small" style="margin-top:8px">Tip: select several drafts in the table and submit them together — each person gets one notification.</div>` : ''}</div>`;
@@ -1248,38 +1337,90 @@ const psel = (attr, k, val) => `<select class="inp" ${attr}="${k}">${Object.keys
 function editPanel(it) {
   const roles = Object.keys(it.who).filter(r => r !== 'owner');
   return `<div class="sec cur" id="editp"><div class="st">Edit task</div>
-    <div class="fld"><label>Markets</label><div class="chips">${Object.keys(ROUTE).map(m => `<button class="${it.markets.includes(m) ? 'on' : ''}" data-a="emkt" data-v="${m}">${m}</button>`).join('')}</div></div>
+    <div class="grid2"><div class="fld"><label>Brand</label><div class="chips">${BRANDS.map(x => `<button class="${it.brand === x ? 'on' : ''}" data-a="ev" data-k="brand" data-v="${x}">${esc(x)}</button>`).join('')}</div></div>
+      <div class="fld"><label>Regulator</label><div class="chips">${REGS.map(x => `<button class="${it.reg === x ? 'on' : ''}" data-a="ev" data-k="reg" data-v="${x}">${esc(x)}</button>`).join('')}</div></div></div>
+    <div class="grid2"><div class="fld"><label>Region</label><div class="chips">${REGIONS.map(x => `<button class="${(it.regions || []).includes(x) ? 'on' : ''}" data-a="eregion" data-v="${x}">${esc(x)}</button>`).join('')}</div></div>
+      <div class="fld"><label>Business line</label><div class="chips">${BLINES.map(x => `<button class="${it.bline === x ? 'on' : ''}" data-a="ev" data-k="bline" data-v="${x}">${esc(x)}</button>`).join('')}</div></div></div>
     ${isLead(it) ? `<div class="st" style="margin-top:6px">Step owners — change any time</div><div class="grid2">${roles.map(r => `<div class="fld"><label>${RL[r]}</label>${psel('data-ew', r, it.who[r])}</div>`).join('')}
       ${it.langs.map(l => `<div class="fld"><label>${l} translation</label>${psel('data-elo', l, langOwners(it, l)[0])}</div>`).join('')}
       ${it.type === 'routine' && isFixed(it) ? it.markets.map(m => `<div class="fld"><label>${m} email publisher</label>${psel('data-emo', m, mailOwner(it, m))}</div>`).join('') : ''}</div>
       ${it.type === 'routine' && isFixed(it) ? `<div class="fld"><label>Reviewers</label><div class="chips">${Object.keys(P).map(p => `<button class="${it.reviewers.includes(p) ? 'on' : ''}" data-a="erv" data-v="${p}">${esc(P[p].n)}</button>`).join('')}</div></div>` : ''}` : ''}
     <div class="grid2"><div class="fld"><label>Status Deadline</label><input class="inp" type="date" data-ev="due" value="${it.due}"></div><div class="fld"><label>${BOARDS[it.board].dateL}</label><input class="inp" type="date" data-ev="date" value="${it.date}"></div></div>
+    ${cfFields(it.board).length ? `<div class="st" style="margin-top:6px">Workspace fields</div><div class="grid2">${cfFields(it.board).map(f => `<div class="fld"><label>${esc(f.l)} <span class="muted">· ${esc(f.t)}</span></label>${cfInput(f, (it.cf || {})[f.l], `data-ecf="${esc(f.l)}"`)}</div>`).join('')}</div>` : ''}
     <div class="acts"><button class="btn pri" data-a="esave">Save</button><button class="btn sec" data-a="ecancel">Cancel</button></div></div>`;
 }
+function wsAccessH(it) {
+  const m = wsMeta(it.board);
+  if (!m.custom || !canManageWs(it.board)) return '';
+  const label = m.vis === 'private' ? 'Private — invited members only' : m.vis === 'team' ? 'Team — Marketing members' : 'Public — all portal users';
+  return `<div class="sec"><div class="st">Workspace access</div>
+    <div class="fld"><label>Visibility</label><div class="chips">${[['private', 'Private'], ['team', 'Team'], ['public', 'Public']].map(([k, l]) => `<button class="${m.vis === k ? 'on' : ''}" data-a="wsvis" data-v="${k}">${l}</button>`).join('')}</div><div class="hint">${label}</div></div>
+    <div class="hint">Invite individuals while the task is running — they can open this workspace and this task.</div>
+    <div class="chips">${Object.keys(P).filter(p => p !== m.owner).map(p => `<button class="${(m.members || []).includes(p) ? 'on' : ''}" data-a="wsinv" data-v="${p}">${esc(P[p].n)}</button>`).join('')}</div></div>`;
+}
+function stepPeople(it, s) {
+  if (s.t === 'langs') return [...new Set(it.langs.flatMap(l => langOwners(it, l)))].map(pn).join(' / ');
+  if (s.t === 'multi') return it.reviewers.map(pn).join(' / ');
+  if (s.t === 'par') return [...new Set([it.who.edit, it.who.cov, it.who.ui])].filter(Boolean).map(pn).join(' / ');
+  if (s.t === 'mpub') return it.markets.map(m => pn(mailOwner(it, m))).join(' / ');
+  if (s.a === 'owner') return pn(it.who.owner);
+  return pn(ownerOf(it, s));
+}
+function progressH(it) {
+  const steps = T[it.type].steps.filter(s => s.t === 'done' || !skipped(it, s));
+  const ci = steps.findIndex(s => s.k === it.st);
+  const total = Math.max(steps.length - 1, 1), pct = Math.max(0, Math.min(100, Math.round((ci / total) * 100)));
+  return `<div class="sec"><div class="dhead"><div class="st">Workflow progress</div><span class="muted small" style="margin-left:auto">Step ${ci + 1} of ${steps.length} · ${pct}%</span></div>
+    <div class="pbar"><i style="width:${pct}%"></i></div>
+    <div class="ptl">${steps.map((s, i) => {
+      const done = i < ci, cur = i === ci;
+      const state = done ? 'done' : cur ? 'cur' : 'next';
+      const who = done ? (it.done[s.k] && it.done[s.k].by ? pn(it.done[s.k].by) : '') : cur ? handlers(it).map(pn).join(' / ') : stepPeople(it, s);
+      const note = done ? (it.done[s.k] && it.done[s.k].t ? `Done ${it.done[s.k].t}` : 'Done') : cur ? 'In progress' : 'Waiting';
+      return `<div class="pstep ${state}"><span class="pdot">${done ? ic('check', 12) : i + 1}</span><div class="pbody"><div class="pname">${esc(s.n)}</div><div class="pmeta">${esc(stepWho(s))}${who ? ' · ' + esc(who) : ''} · ${esc(note)}</div></div></div>`;
+    }).join('')}</div></div>`;
+}
+const df = (k, v, full) => `<div class="df${full ? ' full' : ''}"><div class="dk">${k}</div><div class="dv">${v}</div></div>`;
 function drawerH() {
   const it = items.find(i => i.id === S.open); if (!it) return '';
-  const FL = { nfp: 'Non-farm data', wti: 'WTI data' };
   return `<div class="ov" data-a="close"></div><aside class="drawer">
   <div class="dh"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><div class="over">Marketing · ${esc(BOARDS[it.board].n)}</div><h2 style="margin:8px 0 8px;font-size:20px;word-break:break-all">${esc(it.name)}</h2><div>${it.board === 'social' ? fmtTags(it) + topicTags(it) : plainTags(it)}</div></div><button class="ib" data-a="close">${ic('x')}</button></div></div>
   <div class="db">
-    ${curCard(it)}
-    <div class="sec"><div class="st">Details</div><div class="kv">
-      ${it.title ? `<div class="k">Topic name</div><div class="v">${esc(it.title)}</div>` : ''}
-      ${it.subs.length ? `<div class="k">Subitems</div><div class="v">${it.subs.map(x => `<div style="font-size:12px">${esc(x.name)} <span class="muted">· ${SUBC[x.st][0]}</span></div>`).join('')}</div>` : ''}
-      <div class="k">Requester</div><div class="v">${pn(it.who.owner)}</div>
-      <div class="k">Brand · Markets</div><div class="v">${it.brand} · ${it.markets.join(' / ')} <span class="muted">· CC ${leadsOf(it).map(pn).join(', ') || '—'}</span></div>
-      ${it.board === 'social' ? `<div class="k">Platforms</div><div class="v">${it.plat.join(', ') || '—'}</div>` : ''}
-      <div class="k">Languages</div><div class="v">${it.langs.length ? it.langs.map(l => `${l} (${langOwners(it, l).map(pn).join(' / ')})`).join(', ') : 'EN only'}</div>
-      <div class="k">Status Deadline</div><div class="v">${it.due || '—'}</div>
-      <div class="k">${esc(BOARDS[it.board].dateL)}</div><div class="v">${it.date || '—'}</div>
-      ${it.board === 'social' || it.type === 'routine' ? `<div class="k">Compliance</div><div class="v">${it.comp ? 'Required' : 'Not required'}</div>` : ''}
-      ${it.type === 'routine' ? `<div class="k">Email type</div><div class="v">${isFixed(it) ? 'Fixed template — reviewers approve, each market confirms sending' : 'New content · test ' + (it.needTest ? 'required' : 'not required')}</div>${it.reviewers.length ? `<div class="k">Reviewers</div><div class="v">${it.reviewers.map(pn).join(', ')}</div>` : ''}` : ''}
-      ${it.brief ? `<div class="k">Brief</div><div class="v">${esc(it.brief)}</div>` : ''}
-    </div>${filesH(it) ? `<div class="st" style="margin-top:16px">Files & links</div>${filesH(it)}` : ''}</div>
-    ${canEdit(it) ? (S.edit ? editPanel(it) : `<div class="sec"><button class="btn sec sm" data-a="edit">${ic('edit', 14)} Edit Details</button> <span class="muted small">${isLead(it) ? 'As market lead' : 'Draft — only you can see it'}</span></div>`) : ''}
-    <div class="sec"><div class="st">Updates</div><textarea class="inp updin" id="updin" rows="5" placeholder="Write an update — @Name gets an in-app message. Ctrl / ⌘ + Enter to post."></textarea><div class="updf">${upl('upd', 'Attach')}<button class="btn pri sm" data-a="upd">Post update</button></div>
+    <div class="sec"><div class="dhead"><div class="st">Task details</div>${canEdit(it) && !S.edit ? `<button class="btn sec sm" data-a="edit">${ic('edit', 14)} Edit Details</button><span class="muted small">${isLead(it) ? 'As market lead' : 'Draft — only you can see it'}</span>` : ''}</div>
+      <div class="dgrid">
+        ${it.title ? df('Title', esc(it.title), 1) : ''}
+        ${df('Task name', `<span class="mono" style="font-size:12px">${esc(it.name)}</span>`, 1)}
+        ${df('Status', chip(stLabel(it)))}
+        ${df('Workflow', chip(T[it.type].n))}
+        ${df('Requester', pn(it.who.owner))}
+        ${df('Brand', esc(it.brand))}
+        ${df('Regulator', esc(it.reg))}
+        ${df('Region', (it.regions || []).join(' / ') || '—')}
+        ${df('Business line', esc(it.bline || 'CFD'))}
+        ${df('Workspace', esc(BOARDS[it.board].n))}
+        ${it.subs.length ? df('Subitems', it.subs.map(x => `<div style="font-size:12px">${esc(x.name)} <span class="muted">· ${SUBC[x.st][0]}</span></div>`).join(''), 1) : ''}
+        ${it.plat.length ? df('Channel', it.plat.map(x => chip(x)).join('')) : ''}
+        ${it.topic.length ? df('Type', it.topic.map(x => chip(x)).join('')) : ''}
+        ${df('Languages', it.langs.length ? it.langs.map(l => `${l} (${langOwners(it, l).map(pn).join(' / ')})`).join(', ') : 'EN only')}
+        ${df('Status deadline', dueH(it) || '—')}
+        ${it.date && it.date !== it.due ? df(esc(BOARDS[it.board].dateL), it.date) : ''}
+        ${df('Market lead', leadsOf(it).map(pn).join(', ') || '—')}
+        ${df('Needs compliance', it.comp ? 'Yes' : 'No')}
+        ${it.tags.filter(x => !(it.topic || []).includes(x)).length ? df('Tags', it.tags.filter(x => !(it.topic || []).includes(x)).map(x => chip(x)).join(''), 1) : ''}
+        ${it.type === 'routine' ? df('Email type', isFixed(it) ? 'Fixed template — reviewers approve, each market confirms sending' : 'New content · test ' + (it.needTest ? 'required' : 'not required'), 1) : ''}
+        ${it.type === 'routine' && it.reviewers.length ? df('Reviewers', it.reviewers.map(pn).join(', '), 1) : ''}
+        ${cfFields(it.board).map(f => df(esc(f.l), it.cf && it.cf[f.l] ? chip(it.cf[f.l]) : '—')).join('')}
+        ${df('Brief', it.brief ? esc(it.brief) : '—', 1)}
+      </div>
+      ${filesH(it) ? `<div class="st" style="margin-top:16px">Files & links</div>${filesH(it)}` : ''}
+      ${S.edit ? editPanel(it) : ''}
+    </div>
+    ${progressH(it)}
+    <div class="sec"><div class="st">Current stage · Required actions</div><div class="stagewrap">${curCard(it)}</div></div>
+    ${wsAccessH(it)}
+    <div class="sec"><div class="st">Activity</div><div class="log">${it.log.map(l => `<div class="e">${esc(l.m)}<div class="t">${l.t} · ${pn(l.by)}</div></div>`).join('')}</div></div>
+    <div class="sec fbsec"><div class="st">Feedback & files</div><textarea class="inp updin" id="updin" rows="5" placeholder="Add feedback, a note or a link — @Name gets an in-app message. Ctrl / ⌘ + Enter to post."></textarea><div class="updf">${upl('upd', 'Upload files')}<button class="btn pri sm" data-a="upd">Post feedback</button></div>
       ${it.upd.map(u => `<div class="log"><div class="e updm"><b style="color:var(--h)">${pn(u.by)}</b> ${esc(u.m)}${(u.files || []).map(f => ` <a class="fchip" href="${esc(f.href)}" target="_blank" rel="noopener">${ic('file', 13)} ${esc(f.name)}</a>`).join('')}<div class="t">${u.t}</div></div></div>`).join('')}</div>
-    <div class="sec"><div class="st">Activity · every handoff goes out by email + in-app message</div><div class="log">${it.log.map(l => `<div class="e">${esc(l.m)}<div class="t">${l.t} · ${pn(l.by)}</div></div>`).join('')}</div></div>
   </div></aside>`;
 }
 
@@ -1287,7 +1428,7 @@ function drawerH() {
 function routingPreview(v, board) {
   const b = BOARDS[board]; const roles = Array.isArray(b.roles) ? b.roles : b.roles[v.type === 'social_vid' ? 'vid' : 'img'];
   const R = ROUTE[v.markets[0]] || ROUTE.GLOBAL;
-  const tmp = { tags: v.tags, brand: v.brand, board };
+  const tmp = { tags: v.tags, reg: v.reg, type: v.type, board };
   const lo = v.langs.map(l => `${l} → ${langOwners(tmp, l).map(pn).join(' / ')}`);
   if (v.type === 'routine' && v.tags.length && v.tags[0] !== 'New Content') return `<div class="rprev"><b>Fixed template flow:</b> Reviewers (${v.reviewers.map(pn).join(', ') || 'pick above'}) approve → each market’s email publisher confirms sending: ${v.markets.map(m => `${m} → ${pn(ROUTE[m].mail)}`).join(' · ')}</div>`;
   return `<div class="rprev"><b>Assigned automatically</b> from ${v.markets[0]} routing: ${roles.map(r => `${RL[r]} → ${pn(R[r])}`).join(' · ')}${lo.length ? ` · ${lo.join(' · ')}` : ''}</div>`;
@@ -1300,26 +1441,22 @@ function modalH() {
   const m = S.modal; if (!m) return '';
   let body = '', title = '', foot = '';
   if (m.k === 'new') {
-    const b = BOARDS[m.board], v = m.v, type = v.type, tags = OPTS[TAGKEY[type]];
+    const b = BOARDS[m.board], v = m.v, type = v.type, adv = advFor(m.board), hasAdv = !!(adv && (adv.ch.length || adv.ty.length));
     const cc = [...new Set(v.markets.map(x => ROUTE[x].lead))];
-    const multi = ['social_vid', 'social_img', 'notice'].includes(type);
     title = m.editId ? 'Edit draft' : m.lock ? `New request · ${b.n}` : 'New request';
-    body = `${m.lock ? '' : `<div class="fld"><label>Request type</label><div class="chips">${spaceBoards().map(x => `<button class="${m.board === x ? 'on' : ''}" data-a="nboard" data-v="${x}">${esc(BOARDS[x].n)}</button>`).join('')}</div></div>`}
-    <div class="grid2"><div class="fld"><label>Brand</label><div class="chips">${BRANDS.map(x => `<button class="${v.brand === x ? 'on' : ''}" data-a="nv" data-k="brand" data-v="${x}">${x}</button>`).join('')}</div></div>
-    <div class="fld"><label>Markets<span class="req">*</span></label><div class="chips">${mktsFor(m.board).map(x => `<button class="${v.markets.includes(x) ? 'on' : ''}" data-a="nmkt" data-v="${x}">${x}</button>`).join('')}</div><div class="hint">${cc.map(pn).join(', ')} (market lead${cc.length > 1 ? 's' : ''}) CC’d on submit</div></div></div>
-    <div class="fld"><label>${m.board === 'social' ? 'Topic name' : 'Title'}<span class="req">*</span> <span class="muted" style="font-weight:500">— the only part of the name you type</span></label><input class="inp" data-v="title" value="${esc(v.title)}" placeholder="${m.board === 'social' ? 'e.g. Stop Loss' : 'e.g. Christmas trading hours'}"></div>
-    ${m.board === 'social' ? `<div class="fld"><label>Format</label><div class="typ2"><button class="${type === 'social_img' ? 'on' : ''}" data-a="nv" data-k="type" data-v="social_img">Image Post</button><button class="${type === 'social_vid' ? 'on' : ''}" data-a="nv" data-k="type" data-v="social_vid">Video</button></div></div>` : ''}
-    <div class="fld"><label>${{ social_vid: 'Video format (pick any)', social_img: 'Image format (pick any)', notice: 'Channels (pick any)', routine: 'Notice type', web: 'Page', landing: 'Page type', ads: 'Ad channel' }[type] || 'Request type'}<span class="req">*</span></label><div class="chips">${tags.map(t => `<button class="${v.tags.includes(t) ? 'on' : ''}" data-a="ntag" data-v="${esc(t)}" data-multi="${multi ? 1 : 0}">${esc(t)}</button>`).join('')}</div></div>
-    ${m.board === 'social' ? `<div class="fld"><label>Publishing platforms (pick any)<span class="req">*</span></label><div class="chips">${OPTS.platforms.map(t => `<button class="${v.plat.includes(t) ? 'on' : ''}" data-a="nplat" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
-      <div class="fld"><label>Topic <span class="muted" style="font-weight:500">— what the content is about</span><span class="req">*</span></label><div class="chips">${OPTS.topics.map(t => `<button class="${v.topic.includes(t) ? 'on' : ''}" data-a="ntopic" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>` : ''}
-    ${type === 'routine' && v.tags.length && v.tags[0] !== 'New Content' ? `<div class="fld"><label>Reviewers <span class="muted" style="font-weight:500">— pick any; all of them approve before sending</span><span class="req">*</span></label><div class="chips">${Object.keys(P).filter(p => p !== S.me).map(p => `<button class="${v.reviewers.includes(p) ? 'on' : ''}" data-a="nrv" data-v="${p}">${esc(P[p].n)}</button>`).join('')}</div><div class="hint">Fixed template: no translation, configuration or test — each market’s email publisher confirms sending.</div></div>` : ''}
-    <div class="fld"><label>${m.board === 'social' ? 'Topic brief' : type === 'routine' && v.mode === 'write' ? 'Background and key points' : 'Brief / content'}<span class="req">*</span></label><textarea class="inp" data-v="brief">${esc(v.brief || '')}</textarea>${upl('brief', 'Attach files')}</div>
-    <div class="fld"><label>Languages needed <span class="muted" style="font-weight:500">— leave empty for English only</span></label><div class="chips">${Object.keys(LANGS).map(l => `<button class="${v.langs.includes(l) ? 'on' : ''}" data-a="nlang" data-v="${l}">${l}</button>`).join('')}</div></div>
-    <div style="display:flex;gap:22px;flex-wrap:wrap;margin:4px 0 16px">
-      ${['social_img', 'social_vid', 'routine'].includes(type) ? `<span class="tg ${v.comp ? 'on' : ''}" data-a="ntg" data-k="comp"><span class="sw"></span>Needs compliance</span>` : ''}
-      ${type === 'routine' ? `<span class="tg ${v.needTest ? 'on' : ''}" data-a="ntg" data-k="needTest"><span class="sw"></span>Needs testing</span>` : ''}
-    </div>
-    <div class="grid2"><div class="fld"><label>Status Deadline</label><input class="inp" type="date" data-v="due" value="${v.due}"></div><div class="fld"><label>${b.dateL}<span class="req">*</span> <span class="muted" style="font-weight:500">— goes into the name</span></label><input class="inp" type="date" data-v="date" value="${v.date}"></div></div>
+    body = `${m.lock ? '' : `<div class="fld"><label>Workspace</label><div class="chips">${spaceBoards().filter(canSeeWs).map(x => `<button class="${m.board === x ? 'on' : ''}" data-a="nboard" data-v="${x}">${esc(BOARDS[x].n)}</button>`).join('')}</div></div>`}
+    <div class="grid2"><div class="fld"><label>Brand<span class="req">*</span></label><div class="chips">${BRANDS.map(x => `<button class="${v.brand === x ? 'on' : ''}" data-a="nv" data-k="brand" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div class="fld"><label>Regulator<span class="req">*</span></label><div class="chips">${REGS.map(x => `<button class="${v.reg === x ? 'on' : ''}" data-a="nv" data-k="reg" data-v="${x}">${x}</button>`).join('')}</div></div></div>
+    <div class="grid2"><div class="fld"><label>Region<span class="req">*</span></label><div class="chips">${REGIONS.map(x => `<button class="${v.regions.includes(x) ? 'on' : ''}" data-a="nregion" data-v="${x}">${x}</button>`).join('')}</div><div class="hint">${cc.map(pn).join(', ')} (market lead${cc.length > 1 ? 's' : ''}) CC’d on submit</div></div>
+    <div class="fld"><label>Business line<span class="req">*</span></label><div class="chips">${BLINES.map(x => `<button class="${v.bline === x ? 'on' : ''}" data-a="nv" data-k="bline" data-v="${x}">${x}</button>`).join('')}</div></div></div>
+    ${hasAdv ? `<div><button class="advtoggle" data-a="nmore">${m.more ? '▾' : '▸'} More details<span class="req">*</span><span class="muted">${v.plat.length + v.topic.length ? (v.plat.length + v.topic.length) + ' selected' : 'Channel & Type'}</span></button>${m.more ? `<div class="advbox"><div class="grid2">${adv.ch.length ? `<div class="fld"><label>Channel<span class="req">*</span> <span class="muted" style="font-weight:500">— multi-select</span></label><div class="chips">${adv.ch.map(x => `<button class="${v.plat.includes(x) ? 'on' : ''}" data-a="nplat" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}${adv.ty.length ? `<div class="fld"><label>Type<span class="req">*</span> <span class="muted" style="font-weight:500">— single select</span></label><div class="chips">${adv.ty.map(x => `<button class="${v.topic.includes(x) ? 'on' : ''}" data-a="ntype" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}</div></div>` : ''}</div>` : ''}
+    <div class="fld"><label>Title<span class="req">*</span></label><input class="inp" data-v="title" value="${esc(v.title)}" placeholder="e.g. Stop Loss"></div>
+    <div class="fld"><label>Brief<span class="req">*</span></label><textarea class="inp" data-v="brief" rows="4" placeholder="What needs to be delivered, key points and context">${esc(v.brief || '')}</textarea></div>
+    <div class="fld"><label>Needs compliance</label><div><span class="tg ${v.comp ? 'on' : ''}" data-a="ntg" data-k="comp"><span class="sw"></span>Needs compliance</span><span class="hint" style="display:inline;margin-left:10px">Compliance reviews this deliverable before it can go live.</span></div></div>
+    <div class="fld"><label>Languages needed <span class="muted" style="font-weight:500">— pick every language this deliverable needs</span></label><div class="chips">${Object.keys(LANGS).map(l => `<button class="${v.langs.includes(l) ? 'on' : ''}" data-a="nlang" data-v="${l}">${l}</button>`).join('')}</div></div>
+    <div class="fld"><label>Status deadline<span class="req">*</span></label><input class="inp" type="date" data-v="due" value="${v.due}"></div>
+    <div class="fld"><label>Upload files</label>${upl('brief', 'Upload files')}</div>
+    ${cfFields(m.board).map(f => `<div class="fld"><label>${esc(f.l)} <span class="muted">· ${esc(f.t)}</span></label>${cfInput(f, (v.cf || {})[f.l], `data-ncf="${esc(f.l)}"`)}</div>`).join('')}
     <div class="nprev" id="nprev">${namePreview(v, m.board)}</div>
     ${routingPreview(v, m.board)}`;
     foot = m.editId ? `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn sec" data-a="mdraft">Save changes</button><button class="btn pri" data-a="mok">Save & submit</button>` : `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn sec" data-a="mdraft">Save as draft</button><button class="btn pri" data-a="mok">Create & submit</button>`;
@@ -1341,13 +1478,46 @@ function modalH() {
       ${v.steps.map((x, i) => `<div class="blrow"><span class="wfi">${i + 1}</span><input class="inp" data-bls="${i}|n" value="${esc(x.n)}" placeholder="Step name"><select class="inp" data-bls="${i}|t"><option value="work" ${x.t === 'work' ? 'selected' : ''}>Do the work</option><option value="review" ${x.t === 'review' ? 'selected' : ''}>Review · approve or send back</option></select><select class="inp" data-bls="${i}|p">${Object.keys(P).map(p => `<option value="${p}" ${x.p === p ? 'selected' : ''}>${P[p].n}</option>`).join('')}</select>${v.steps.length > 1 ? `<button class="ib" data-a="bldel" data-v="${i}" title="Remove">${ic('x', 15)}</button>` : ''}</div>`).join('')}
       <button class="btn ghost sm" data-a="bladd">${ic('plus', 14)} Add step</button></div>`;
     foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Create business line</button>`;
+  } else if (m.k === 'newws') {
+    title = 'New workspace';
+    const v = m.v;
+    body = `<div class="hint" style="margin-bottom:14px">Create a workspace when the existing ones don’t fit. You control who can open it and can invite people while tasks run.</div>
+      <div class="fld"><label>Workspace name<span class="req">*</span></label><input class="inp" data-ws="n" value="${esc(v.n)}" placeholder="e.g. 2027 Brand Launch"></div>
+      <div class="fld"><label>Description</label><textarea class="inp" data-ws="desc" rows="2" placeholder="What is this workspace about?">${esc(v.desc)}</textarea></div>
+      <div class="grid2"><div class="fld"><label>Brand</label><div class="chips">${BRANDS.map(x => `<button class="${v.brand === x ? 'on' : ''}" data-a="wsv" data-k="brand" data-v="${x}">${esc(x)}</button>`).join('')}</div></div>
+        <div class="fld"><label>Regulator</label><div class="chips">${REGS.map(x => `<button class="${v.reg === x ? 'on' : ''}" data-a="wsv" data-k="reg" data-v="${x}">${x}</button>`).join('')}</div></div></div>
+      <div class="grid2"><div class="fld"><label>Region</label><div class="chips">${REGIONS.map(x => `<button class="${v.regions.includes(x) ? 'on' : ''}" data-a="wsregion" data-v="${x}">${x}</button>`).join('')}</div></div>
+        <div class="fld"><label>Business line</label><div class="chips">${BLINES.map(x => `<button class="${v.bline === x ? 'on' : ''}" data-a="wsv" data-k="bline" data-v="${x}">${x}</button>`).join('')}</div></div></div>
+      <div class="fld"><label>Visibility</label><div class="chips">${[['private', 'Private'], ['team', 'Team'], ['public', 'Public']].map(([k, l]) => `<button class="${v.vis === k ? 'on' : ''}" data-a="wsv" data-k="vis" data-v="${k}">${l}</button>`).join('')}</div><div class="hint">Private — invited members only · Team — Marketing team members · Public — all authorised portal users</div></div>
+      <div class="fld"><label>More details fields <span class="muted" style="font-weight:500">— optional</span></label><div class="tg ${v.adv ? 'on' : ''}" data-a="wsv" data-k="adv" data-v="${v.adv ? 'false' : 'true'}"><span class="sw"></span>Show Channel / Type</div><div class="hint">Turn on to let people pick Channel and Type on tasks in this workspace. Leave it off to show only the standard fields.</div></div>
+      ${v.adv ? `<div class="grid2"><div class="fld"><label>Channel options <span class="muted" style="font-weight:500">— comma separated</span></label><input class="inp" data-ws="ch" value="${esc(v.ch)}" placeholder="e.g. YT, INS, FB"></div><div class="fld"><label>Type options <span class="muted" style="font-weight:500">— comma separated</span></label><input class="inp" data-ws="ty" value="${esc(v.ty)}" placeholder="e.g. Pain Point, Education"></div></div>` : ''}
+      <div class="fld"><label>Owner</label><div class="chips"><button class="on" style="cursor:default">${esc(P[S.me].n)} — you</button></div></div>`;
+    foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Create workspace</button>`;
+  } else if (m.k === 'editmk') {
+    title = 'Edit market';
+    const v = m.v;
+    body = `<div class="hint" style="margin-bottom:14px">Update the Brand, Regulator, Region or Business line for this market.</div>
+      <div class="grid2"><div class="fld"><label>Brand</label><div class="chips">${BRANDS.map(x => `<button class="${v.brand === x ? 'on' : ''}" data-a="mkv" data-k="brand" data-v="${x}">${esc(x)}</button>`).join('')}</div></div>
+        <div class="fld"><label>Regulator</label><div class="chips">${REGS.map(x => `<button class="${v.reg === x ? 'on' : ''}" data-a="mkv" data-k="reg" data-v="${x}">${x}</button>`).join('')}</div></div></div>
+      <div class="grid2"><div class="fld"><label>Region</label><div class="chips">${REGIONS.map(x => `<button class="${v.region === x ? 'on' : ''}" data-a="mkv" data-k="region" data-v="${x}">${x}</button>`).join('')}</div></div>
+        <div class="fld"><label>Business line</label><div class="chips">${BLINES.map(x => `<button class="${v.bline === x ? 'on' : ''}" data-a="mkv" data-k="bline" data-v="${x}">${x}</button>`).join('')}</div></div></div>`;
+    foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Save changes</button>`;
+  } else if (m.k === 'newcf') {
+    title = 'Add field';
+    const v = m.v;
+    body = `<div class="info">Add a field to this workspace. It appears as a column and in the shared task panel — every workflow uses the same panel.</div>
+      <div class="fld"><label>Field name<span class="req">*</span></label><input class="inp" data-cf="l" value="${esc(v.l)}" placeholder="e.g. Campaign"></div>
+      <div class="fld"><label>Field type</label><div class="chips">${[['text', 'Text'], ['number', 'Number'], ['date', 'Date'], ['people', 'People'], ['files', 'Files'], ['check', 'Checkbox'], ['dropdown', 'Dropdown'], ['status', 'Status']].map(([k, l]) => `<button class="${v.t === k ? 'on' : ''}" data-a="cft" data-v="${k}">${l}</button>`).join('')}</div><div class="hint">Standard fields stay shared; only this workspace gets the extra column.</div></div>
+      ${v.t === 'dropdown' ? `<div class="fld"><label>Dropdown options <span class="muted" style="font-weight:500">— comma separated</span></label><input class="inp" data-cf="opts" value="${esc(v.opts || '')}" placeholder="e.g. High, Medium, Low"></div>` : ''}`;
+    foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Add field</button>`;
   } else if (m.k === 'newmk') {
     title = 'New market';
     const v = m.v;
-    body = `<div class="info">The new market starts with GLOBAL routing. Change step owners here later in Space settings or in each workflow.</div>
-      <div class="grid2"><div class="fld"><label>Market code<span class="req">*</span></label><input class="inp" data-mk="code" value="${esc(v.code)}" placeholder="e.g. BR" maxlength="5"><div class="hint">2–5 letters, used as the market name everywhere.</div></div>
-      <div class="fld"><label>Market lead<span class="req">*</span></label><select class="inp" data-mk="lead">${Object.keys(P).map(p => `<option value="${p}" ${v.lead === p ? 'selected' : ''}>${P[p].n}</option>`).join('')}</select></div></div>
-      <div class="fld"><label>Business lines this market runs <span class="muted" style="font-weight:500">— pick any</span></label><div class="chips">${allBoards().map(b => `<button class="${v.mk.includes(b) ? 'on' : ''}" data-a="mkmk" data-v="${b}">${esc(BOARDS[b].n)}</button>`).join('')}</div></div>`;
+    body = `<div class="info">A market is one Brand × Regulator × Region × Business line. Workspaces created in the sidebar can be run in this market.</div>
+      <div class="grid2"><div class="fld"><label>Brand<span class="req">*</span></label><div class="chips">${BRANDS.map(x => `<button class="${v.brand === x ? 'on' : ''}" data-a="mkv" data-k="brand" data-v="${x}">${esc(x)}</button>`).join('')}</div></div>
+        <div class="fld"><label>Regulator<span class="req">*</span></label><div class="chips">${REGS.map(x => `<button class="${v.reg === x ? 'on' : ''}" data-a="mkv" data-k="reg" data-v="${x}">${x}</button>`).join('')}</div></div></div>
+      <div class="grid2"><div class="fld"><label>Region<span class="req">*</span></label><div class="chips">${REGIONS.map(x => `<button class="${v.region === x ? 'on' : ''}" data-a="mkv" data-k="region" data-v="${x}">${x}</button>`).join('')}</div></div>
+        <div class="fld"><label>Business line<span class="req">*</span></label><div class="chips">${BLINES.map(x => `<button class="${v.bline === x ? 'on' : ''}" data-a="mkv" data-k="bline" data-v="${x}">${x}</button>`).join('')}</div></div></div>`;
     foot = `<button class="btn sec" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Add market</button>`;
   } else if (m.k === 'newsp') {
     title = 'New space';
@@ -1377,18 +1547,19 @@ function sideH() {
   const on = (k, b, s) => S.view.k === k && (!b || S.view.b === b) && (!s || (S.view.s || S.space) === s) ? 'on' : '';
   const grp = (g, i, inner) => `<button class="ng ${S.nav[g] ? 'closed' : ''}" data-a="navg" data-k="${g}">${ic(i)}${g}<span class="cv">${ic('chev', 16)}</span></button>${S.nav[g] ? '' : inner}`;
   const ni = (k, b, label, cnt, s) => `<button class="ni ${on(k, b, s)}" data-a="go" data-k="${k}" ${b ? `data-b="${b}"` : ''} ${s ? `data-s="${s}"` : ''}>${esc(label)}${cnt ? `<span class="cnt">${cnt}</span>` : ''}</button>`;
-  const spaceGrp = sp => `<div class="sph"><button class="ng ${S.nav['sp:' + sp.id] ? 'closed' : ''}" data-a="navg" data-k="sp:${sp.id}"><span class="sq">${esc((sp.n || 'S')[0].toUpperCase())}</span>${esc(sp.n)}<span class="cv">${ic('chev', 16)}</span></button></div>${S.nav['sp:' + sp.id] ? '' : spaceBoards(sp).map(b => ni('board', b, BOARDS[b].n, '', sp.id)).join('')}`;
+  const spaceGrp = sp => `<div class="sph"><button class="ng ${S.nav['sp:' + sp.id] ? 'closed' : ''}" data-a="navg" data-k="sp:${sp.id}"><span class="sq">${esc((sp.n || 'S')[0].toUpperCase())}</span>${esc(sp.n)}<span class="cv">${ic('chev', 16)}</span></button><button class="ib wadd" data-a="newws" title="New workspace" aria-label="New workspace">${ic('plus', 15)}</button></div>${S.nav['sp:' + sp.id] ? '' : spaceBoards(sp).filter(canSeeWs).map(b => ni('board', b, BOARDS[b].n, '', sp.id)).join('')}`;
+  const wsMember = Object.keys(WSMETA).some(b => WSMETA[b].owner === S.me || (WSMETA[b].members || []).includes(S.me));
   return `<aside class="side"><div class="logo">${LOGO}<div class="tx">ZERO Markets<small>Marketing Portal</small></div></div>
     ${grp('My Tasks', 'list', ni('mywork', '', 'My Work', myN) + (inSpace() ? '' : ni('invited', '', 'Invited to Me', invN)) + ni('history', '', 'My History', histOf(S.me).length))}
-    ${grp('Task Management', 'kanban', inSpace() ? SPACES.map(spaceGrp).join('') : `<div class="lock" style="margin-left:30px">${ic('lock', 15)}<span>${esc(ORGS[me.org])} isn’t part of the Marketing space. You see tasks you raise or that reach your step — and you can still raise new requests.</span></div>`)}
+    ${grp('Task Management', 'kanban', ((inSpace() || wsMember) ? SPACES.map(spaceGrp).join('') : `<div class="lock" style="margin-left:30px">${ic('lock', 15)}<span>${esc(ORGS[me.org])} isn’t part of the Marketing team. You see tasks you raise or that reach your step — and you can still raise new requests.</span></div>`) + `<button class="ni" data-a="newws" style="margin-left:22px">${ic('plus', 14)} New workspace</button>`)}
     ${OTHER.map(([g, i, subs]) => grp(g, i, subs.map(([k, n]) => ni('ph', k, n)).join(''))).join('')}
   </aside>`;
 }
 function topH() {
   const me = P[S.me], sp = SPACES.find(s => s.id === S.view.s) || SP();
   const unread = inbox.filter(n => n.to === S.me && !n.read).length;
-  const crumb = S.view.k === 'board' ? `Task Management / <b>${esc(BOARDS[S.view.b].n)}</b>` : S.view.k === 'workflow' ? 'Task Management / <b>Workflow</b>' : S.view.k === 'settings' ? `Task Management / <b>${esc(sp.n)} space settings</b>` : S.view.k === 'invited' ? 'My Tasks / <b>Invited to Me</b>' : S.view.k === 'history' ? 'My Tasks / <b>My History</b>' : S.view.k === 'ph' ? `<b>${esc(OTHER.flatMap(o => o[2]).find(x => x[0] === S.view.b)[1])}</b>` : 'My Tasks / <b>My Work</b>';
-  const nav = inSpace() ? `<button class="topnav icononly ${S.view.k === 'workflow' ? 'on' : ''}" data-a="go" data-k="workflow" title="Workflow" aria-label="Workflow">${ic('flow', 16)}</button>${canSettings() ? `<button class="topnav icononly ${S.view.k === 'settings' ? 'on' : ''}" data-a="go" data-k="settings" data-s="${S.space}" title="Space settings" aria-label="Space settings">${ic('gear', 16)}</button>` : ''}` : '';
+  const crumb = S.view.k === 'board' ? `Task Management / <b>${esc(BOARDS[S.view.b].n)}</b>` : S.view.k === 'workflow' ? 'Task Management / <b>Workflow</b>' : S.view.k === 'settings' ? 'Task Management / <b>Settings</b>' : S.view.k === 'invited' ? 'My Tasks / <b>Invited to Me</b>' : S.view.k === 'history' ? 'My Tasks / <b>My History</b>' : S.view.k === 'ph' ? `<b>${esc(OTHER.flatMap(o => o[2]).find(x => x[0] === S.view.b)[1])}</b>` : 'My Tasks / <b>My Work</b>';
+  const nav = inSpace() ? `<button class="topnav icononly ${S.view.k === 'workflow' ? 'on' : ''}" data-a="go" data-k="workflow" title="Workflow" aria-label="Workflow">${ic('flow', 16)}</button>${canSettings() ? `<button class="topnav icononly ${S.view.k === 'settings' ? 'on' : ''}" data-a="go" data-k="settings" data-s="${S.space}" title="Settings" aria-label="Settings">${ic('gear', 16)}</button>` : ''}` : '';
   return `<div class="top"><div class="crumb">${crumb}</div>${nav}<div class="sp"></div>
     <button class="ib" data-a="theme" title="Switch theme">${ic(S.theme === 'dark' ? 'sun' : 'moon', 19)}</button>
     <span class="bell rel"><button class="ib" data-a="bell" title="In-app messages">${ic('bell', 19)}${unread ? `<span class="dot">${unread}</span>` : ''}</button>${S.bell ? `<div class="npanel">${inbox.filter(n => n.to === S.me).slice(0, 30).map(n => `<div class="np" data-a="nopen" data-id="${n.id}">${esc(n.m)}<div class="t">${n.t} · email + in-app</div></div>`).join('') || '<div class="np muted">No messages</div>'}</div>` : ''}</span>
@@ -1412,17 +1583,24 @@ function bbarH() {
 }
 let toastT;
 function toast(m) { clearTimeout(toastT); let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.innerHTML = `<span class="ok">${ic('check', 12)}</span>${esc(m)}`; toastT = setTimeout(() => t.remove(), 3200); }
+function statusMenuH() {
+  if (!S.stMenu) return '';
+  const it = items.find(i => i.id === S.stMenu.id); if (!it) return '';
+  const pal = ['#0086c0', '#e2445c', '#fdab3d', '#579bfc', '#a25ddc', '#00b955', '#ff7a00', '#7e3b8e', '#ff5ac4', '#4b5a6b'];
+  return `<div class="stov" data-a="stclose"></div><div class="stpop" style="left:${S.stMenu.x}px;top:${S.stMenu.y}px">${T[it.type].steps.map((s, i) => `<button class="stlab" style="background:${pal[i % pal.length]}" data-a="stset" data-id="${it.id}" data-v="${esc(s.n)}">${esc(s.n)}</button>`).join('')}<button class="stlab edit" data-a="stedit" data-id="${it.id}">✎ Edit Labels</button></div>`;
+}
 function render() {
   document.documentElement.dataset.theme = S.theme;
   if (!SPACES.some(s => s.id === S.space)) S.space = SPACES[0].id;
-  if (['board', 'settings', 'workflow'].includes(S.view.k) && !inSpace()) S.view = { k: 'mywork' };
+  if (['settings', 'workflow'].includes(S.view.k) && !inSpace()) S.view = { k: 'mywork' };
   if (S.view.k === 'settings' && !canSettings()) S.view = { k: 'mywork' };
+  if (S.view.k === 'board' && !canSeeWs(S.view.b)) S.view = { k: 'mywork' };
   const v = S.view;
   const page = v.k === 'board' ? pageBoard(v.b) : v.k === 'workflow' ? pageWorkflow() : v.k === 'settings' ? pageSettings() : v.k === 'invited' ? pageInvited() : v.k === 'history' ? pageHistory() : v.k === 'ph' ? pagePh(OTHER.flatMap(o => o[2]).find(x => x[0] === v.b)[1]) : pageMyWork();
   const fa = document.activeElement, fk = fa && fa.dataset ? fa.dataset.a : null, pos = fa && fa.selectionStart;
   const keep = {}; document.querySelectorAll('.drawer [data-f], .drawer [data-pf], .drawer [data-lf], .drawer #rejr, .drawer #updin, .modal #brejr').forEach(el => { keep[el.dataset.f || el.dataset.pf || el.dataset.lf || el.id] = el.value; });
   const ds = document.querySelector('.drawer'), dsTop = ds ? ds.scrollTop : 0;
-  document.getElementById('app').innerHTML = `<div class="app">${sideH()}<main class="main">${topH()}${page}</main></div>${S.open ? drawerH() : ''}${modalH()}${bbarH()}`;
+  document.getElementById('app').innerHTML = `<div class="app">${sideH()}<main class="main">${topH()}${page}</main></div>${S.open ? drawerH() : ''}${modalH()}${bbarH()}${statusMenuH()}`;
   document.querySelectorAll('.drawer [data-f], .drawer [data-pf], .drawer [data-lf], .drawer #rejr, .drawer #updin, .modal #brejr').forEach(el => { const k = el.dataset.f || el.dataset.pf || el.dataset.lf || el.id; if (keep[k] != null && el.type !== 'file') el.value = keep[k]; });
   const ds2 = document.querySelector('.drawer'); if (ds2) ds2.scrollTop = dsTop;
   if (fk === 'q') { const q = document.querySelector('[data-a=q]'); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (e) { } } }
@@ -1447,33 +1625,38 @@ function readStep(it) {
   return { v, miss };
 }
 function newModal(board, name, lock) {
-  board = board || spaceBoards()[0] || SPACES[0].boards.find(b => BOARDS[b] && mktsFor(b).length) || 'social';
+  board = board || spaceBoards().filter(canSeeWs)[0] || SPACES[0].boards.find(b => BOARDS[b] && mktsFor(b).length && canSeeWs(b)) || 'social';
   const b = BOARDS[board], type = b.types[0], on = mktsFor(board);
   const mine0 = leadMkts().find(m => on.includes(m));
   const mk0 = [mine0 || (on.includes('GLOBAL') ? 'GLOBAL' : on[0])];
   S.up = {};
-  S.modal = { k: 'new', board, v: { title: name || '', type, brand: 'SVG', tags: [], plat: [], topic: [], markets: mk0, langs: mk0.includes('KR') ? ['KO'] : [], comp: type !== 'routine', needTest: false, reviewers: [mk0.length ? ROUTE[mk0[0]].lead : 'nikki'].filter(p => p !== S.me), due: addDays(3), date: addDays(10), brief: '' } };
+  const rg0 = mk0.includes('KR') ? ['KO'] : ['Global'];
+  const ad0 = advFor(board);
+  S.modal = { k: 'new', board, more: !!(ad0 && (ad0.ch.length || ad0.ty.length)), v: { title: name || '', type: type || TYPE_OF[board] || 'social_img', brand: 'ZERO Markets', reg: 'SVG', regions: rg0, bline: 'CFD', cf: {}, noSubs: true, tags: [], plat: [], topic: [], markets: mk0, langs: mk0.includes('KR') ? ['KO'] : [], comp: true, needTest: false, reviewers: [mk0.length ? ROUTE[mk0[0]].lead : 'nikki'].filter(p => p !== S.me), due: addDays(3), date: addDays(3), brief: '' } };
   if (lock) S.modal.lock = true;
   render(); setTimeout(() => { const el = document.querySelector('[data-v=title]'); el && el.focus(); }, 0);
 }
 function syncModal() {
   const m = S.modal; if (!m || m.k !== 'new') return;
   document.querySelectorAll('.modal [data-v]').forEach(el => { if (el.tagName !== 'BUTTON') m.v[el.dataset.v] = el.value; });
+  m.v.cf = m.v.cf || {}; document.querySelectorAll('.modal [data-ncf]').forEach(el => m.v.cf[el.dataset.ncf] = el.value);
+  if (m.v.due) m.v.date = m.v.due;
 }
 function createFromModal(submit) {
   syncModal(); const m = S.modal, v = m.v;
-  if (!v.title.trim()) return toast(m.board === 'social' ? 'Please enter the topic name' : 'Please enter a title');
-  if (!v.tags.length) return toast('Pick at least one type / format');
-  if (m.board === 'social' && !v.plat.length) return toast('Pick at least one platform');
-  if (m.board === 'social' && !v.topic.length) return toast('Pick at least one topic');
-  if (!v.date) return toast(`Set the ${BOARDS[m.board].dateL.toLowerCase()}`);
-  if (v.type === 'routine' && v.tags[0] !== 'New Content' && !v.reviewers.length) return toast('Pick at least one reviewer');
+  if (!v.title.trim()) return toast('Please enter a title');
+  if (!v.due) return toast('Set the status deadline');
+  const adv = advFor(m.board);
+  if (adv && adv.ch.length && !v.plat.length) { S.modal.more = true; render(); return toast('Pick at least one Channel'); }
+  if (adv && adv.ty.length && !v.topic.length) { S.modal.more = true; render(); return toast('Pick a Type'); }
+  v.date = v.due;
   if (submit && !v.brief.trim() && !(S.up.brief || []).length && !(m.editId && (items.find(i => i.id === m.editId).files.brief || []).length)) return toast('Add a brief (or attach one)');
   const fixed = v.type === 'routine' && v.tags[0] !== 'New Content';
+  if (fixed && !v.reviewers.length) v.reviewers = [ROUTE[v.markets[0]].lead];
   if (m.editId) {
     const it = items.find(i => i.id === m.editId);
     const b = BOARDS[m.board]; const rl = Array.isArray(b.roles) ? b.roles : b.roles[v.type === 'social_vid' ? 'vid' : 'img'];
-    Object.assign(it, { board: m.board, type: v.type, title: v.title.trim(), brand: v.brand, markets: v.markets, langs: v.langs, tags: v.tags, plat: v.plat, topic: v.topic, brief: v.brief.trim(), comp: v.type === 'notice' ? true : v.comp, needTest: v.needTest, reviewers: fixed ? v.reviewers : [], due: v.due, date: v.date });
+    Object.assign(it, { board: m.board, type: v.type, title: v.title.trim(), brand: v.brand, reg: v.reg, regions: v.regions, bline: v.bline, cf: v.cf || {}, markets: v.markets, langs: v.langs, tags: v.tags, plat: v.plat, topic: v.topic, brief: v.brief.trim(), comp: v.type === 'notice' ? true : v.comp, needTest: v.needTest, reviewers: fixed ? v.reviewers : [], due: v.due, date: v.date });
     it.who = Object.assign({ owner: it.who.owner }, Object.fromEntries(rl.map(r => [r, routeOf(it, r)])));
     const up = takeUp(['brief']); if (up.brief) it.files.brief = (it.files.brief || []).concat(up.brief);
     it.subs = []; rename(it); it.st = firstOf(it); log(it, 'Draft edited');
@@ -1481,7 +1664,7 @@ function createFromModal(submit) {
     if (submit) { submitDrafts([it]); return done(`Submitted “${it.name}”`); }
     return done('Draft updated');
   }
-  const it = mk(m.board, v.type, { title: v.title.trim(), multi: 1, reviewers: fixed ? v.reviewers : [], brand: v.brand, markets: v.markets, langs: v.langs, owner: S.me, tags: v.tags, plat: v.plat, topic: v.topic, brief: v.brief.trim(), comp: v.type === 'notice' ? true : v.comp, needTest: v.needTest, due: v.due, date: v.date, files: takeUp(['brief']), draft: true });
+  const it = mk(m.board, v.type, { title: v.title.trim(), multi: 1, reviewers: fixed ? v.reviewers : [], brand: v.brand, reg: v.reg, regions: v.regions, bline: v.bline, cf: v.cf || {}, noSubs: true, markets: v.markets, langs: v.langs, owner: S.me, tags: v.tags, plat: v.plat, topic: v.topic, brief: v.brief.trim(), comp: v.type === 'notice' ? true : v.comp, needTest: v.needTest, due: v.due, date: v.date, files: takeUp(['brief']), draft: true });
   it.log = [{ t: now(), m: 'Draft created', by: S.me }]; it.done = {};
   items.unshift(it); S.modal = null;
   if (submit) { submitDrafts([it]); return done(`Submitted “${it.name}”`); }
@@ -1525,7 +1708,7 @@ document.addEventListener('change', e => {
   if (el.dataset.wfo && S.modal) { const m = S.modal.mkt, ty = S.modal.type; ((STEPOWN[m] = STEPOWN[m] || {})[ty] = STEPOWN[m][ty] || {})[el.dataset.wfo] = el.value; toast(`${m} · “${stepOf({ type: ty }, el.dataset.wfo).n}” now goes to ${pn(el.value)} on new requests`); }
   if (el.dataset.wfr && S.modal) { ROUTE[S.modal.mkt][el.dataset.wfr] = el.value; toast(`${S.modal.mkt} · ${RL[el.dataset.wfr]} → ${pn(el.value)}`); }
   if (el.dataset.wfmail) { ROUTE[el.dataset.wfmail].mail = el.value; toast(`${el.dataset.wfmail} emails → ${pn(el.value)}`); }
-  if (el.dataset.wfl && S.modal) { const key = el.dataset.wfl, ty = S.modal.type; (LANGOWN[ty] = LANGOWN[ty] || {})[key] = el.value; toast(`${T[ty].n} · ${key.split('|')[0]} translation → ${pn(el.value)}`); }
+  if (el.dataset.wfl && S.modal) { const l = el.dataset.wfl, ty = S.modal.type; (LANGOWN[ty] = LANGOWN[ty] || {})[l] = el.value; toast(`${T[ty].n} · ${l} translation → ${pn(el.value)}`); }
 });
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-a]');
@@ -1537,13 +1720,13 @@ document.addEventListener('click', e => {
   const it = cur();
   switch (a) {
     case 'fset': S[t.dataset.k] = t.dataset.v; S.menu = null; break;
-    case 'fclear': S.fBoard = S.fMkt = S.fPerson = S.fStatus = S.fDue = ''; break;
+    case 'fclear': S.fBrand = S.fReg = S.fRegion = S.fBline = S.fPerson = S.fStatus = S.fDue = ''; break;
     case 'nrv': syncModal(); S.modal.v.reviewers = tog(S.modal.v.reviewers, t.dataset.v); break;
     case 'erv': it.reviewers = tog(it.reviewers, t.dataset.v); break;
     case 'mok1': multiOk(it); return done('Approved');
     case 'mrejok': { const r = document.getElementById('rejr').value.trim(); if (!r) return toast('Please give a reason'); multiReject(it, r); return done('Sent back to the requester'); }
     case 'mpub1': mailOk(it, t.dataset.v); return done(`${t.dataset.v} email confirmed`);
-    case 'editdraft': { S.up = {}; S.modal = { k: 'new', board: it.board, editId: it.id, seq: it.seq, v: { title: it.title, type: it.type, brand: it.brand, tags: [...it.tags], plat: [...it.plat], topic: [...it.topic], markets: [...it.markets], langs: [...it.langs], comp: it.comp, needTest: it.needTest, reviewers: [...it.reviewers], due: it.due, date: it.date, brief: it.brief } }; break; }
+    case 'editdraft': { S.up = {}; S.modal = { k: 'new', board: it.board, editId: it.id, seq: it.seq, v: { title: it.title, type: it.type, brand: it.brand, reg: it.reg, regions: [...it.regions], bline: it.bline, cf: { ...(it.cf || {}) }, tags: [...it.tags], plat: [...it.plat], topic: [...it.topic], markets: [...it.markets], langs: [...it.langs], comp: it.comp, needTest: it.needTest, reviewers: [...it.reviewers], due: it.due, date: it.date, brief: it.brief } }; break; }
     case 'wf': { const b = t.dataset.board, ms = canWF(b) ? wfMkts(b) : mktsFor(b); S.menu = null; S.modal = { k: 'wf', board: b, type: BOARDS[b].types[0], mkt: ms.includes(S.wfMkt) ? S.wfMkt : ms[0] }; break; }
     case 'wftype': S.modal.type = t.dataset.v; break;
     case 'wfmkt': S.modal.mkt = t.dataset.v; break;
@@ -1559,12 +1742,21 @@ document.addEventListener('click', e => {
     case 'spub': { const el = document.querySelector(`[data-su="${t.dataset.v}"]`), u = el ? el.value.trim() : ''; if (!u) return toast('Add the post link'); subPub(it, t.dataset.v, u); return done('Marked as published'); }
     case 'navg': S.nav[t.dataset.k] = !S.nav[t.dataset.k]; break;
     case 'wfm': S.wfMkt = t.dataset.v; break;
-    case 'newmk': S.modal = { k: 'newmk', v: { code: '', lead: 'nikki', mk: [...MKTB.GLOBAL] } }; break;
+    case 'newmk': S.modal = { k: 'newmk', v: { brand: 'ZERO Markets', reg: 'SVG', region: 'Global', bline: 'CFD' } }; break;
+    case 'mkv': S.modal.v[t.dataset.k] = t.dataset.v; break;
     case 'setacc': if (SETACC.has(t.dataset.v)) SETACC.delete(t.dataset.v); else SETACC.add(t.dataset.v); break;
+    case 'wsinv': { const m = wsMeta(it.board); m.members = m.members || []; m.members = tog(m.members, t.dataset.v); toast(`${pn(t.dataset.v)} ${m.members.includes(t.dataset.v) ? 'invited to' : 'removed from'} this workspace`); break; }
+    case 'wsvis': { wsMeta(it.board).vis = t.dataset.v; toast(`Workspace visibility: ${t.dataset.v}`); break; }
     case 'newsp': S.modal = { k: 'newsp', v: { n: '', boards: allBoards() } }; break;
+    case 'newws': S.modal = { k: 'newws', v: { n: '', desc: '', brand: 'ZERO Markets', reg: 'SVG', regions: ['Global'], bline: 'CFD', vis: 'private', adv: false, ch: '', ty: '' } }; break;
+    case 'addcf': S.modal = { k: 'newcf', v: { l: '', t: 'text', opts: '' } }; break;
+    case 'editmk': { const i = +t.dataset.i, r = MARKET_ROWS[i]; S.modal = { k: 'editmk', i, v: { brand: r.brand, reg: r.reg, region: r.region, bline: r.bline } }; break; }
+    case 'cft': syncCF(); S.modal.v.t = t.dataset.v; break;
+    case 'wsv': syncWs(); { const k = t.dataset.k; S.modal.v[k] = k === 'adv' ? t.dataset.v === 'true' : t.dataset.v; break; }
+    case 'wsregion': syncWs(); { const v = S.modal.v; v.regions = tog(v.regions, t.dataset.v); if (!v.regions.length) v.regions = ['Global']; break; }
     case 'mkmk': { syncMk(); const v = S.modal.v; v.mk = tog(v.mk, t.dataset.v); break; }
     case 'spb': { syncSp(); const v = S.modal.v; v.boards = tog(v.boards, t.dataset.v); break; }
-    case 'go': if (t.dataset.s) S.space = t.dataset.s; S.view = { k: t.dataset.k, b: t.dataset.b, s: t.dataset.s || S.space }; S.sel.clear(); S.fPerson = ''; S.fStatus = ''; S.fBoard = ''; S.fDue = ''; S.fMkt = ''; S.q = ''; S.tab = 'table'; S.open = null; break;
+    case 'go': if (t.dataset.s) S.space = t.dataset.s; S.view = { k: t.dataset.k, b: t.dataset.b, s: t.dataset.s || S.space }; S.sel.clear(); S.fPerson = ''; S.fStatus = ''; S.fBrand = ''; S.fReg = ''; S.fRegion = ''; S.fBline = ''; S.fDue = ''; S.q = ''; S.tab = 'table'; S.open = null; break;
     case 'open': S.open = id; S.rej = false; S.edit = false; S.up = {}; S.cc = []; break;
     case 'close': S.open = null; break;
     case 'sel': S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); break;
@@ -1572,23 +1764,30 @@ document.addEventListener('click', e => {
     case 'grp': { const k = t.dataset.k; S.closed.delete(k); S.closed.delete('!' + k); S.closed.add(t.dataset.c === '1' ? '!' + k : k); break; }
     case 'tab': S.tab = t.dataset.v; break;
     case 'menu': S.menu = S.menu === t.dataset.m ? null : t.dataset.m; break;
+    case 'stmenu': { const r = t.getBoundingClientRect(); S.stMenu = { id: t.dataset.id, x: Math.max(10, Math.min(r.left, innerWidth - 350)), y: Math.max(10, Math.min(r.bottom + 6, innerHeight - 350)) }; S.menu = null; break; }
+    case 'stclose': S.stMenu = null; break;
+    case 'stset': { const it = items.find(i => i.id === t.dataset.id); const s = it && T[it.type].steps.find(x => x.n === t.dataset.v); if (s) { it.st = s.k; log(it, `Status label → ${t.dataset.v}`); toast(`Status set to ${t.dataset.v}`); } S.stMenu = null; break; }
+    case 'stedit': { const it = items.find(i => i.id === t.dataset.id); S.stMenu = null; if (it) S.modal = { k: 'wf', board: it.board, type: it.type, mkt: S.wfMkt }; break; }
     case 'fperson': S.fPerson = t.dataset.v; S.menu = null; break;
     case 'fstatus': S.fStatus = t.dataset.v; S.menu = null; break;
     case 'fmkt': S.fMkt = t.dataset.v; S.menu = null; break;
     case 'theme': S.theme = S.theme === 'dark' ? 'light' : 'dark'; break;
     case 'bell': S.bell = !S.bell; if (S.bell) setTimeout(() => { inbox.forEach(n => { if (n.to === S.me) n.read = true; }); }, 0); break;
     case 'nopen': { const x = items.find(i => i.id === id); S.bell = false; if (x && visible(x)) { S.open = id; S.up = {}; } break; }
-    case 'me': S.me = t.dataset.v; S.menu = null; S.open = null; S.sel.clear(); S.view = { k: 'mywork' }; S.fMkt = ''; S.edit = false; toast(`Now viewing as ${P[S.me].n} (${ORGS[P[S.me].org]})`); break;
+    case 'me': S.me = t.dataset.v; S.menu = null; S.open = null; S.sel.clear(); S.view = { k: 'mywork' }; S.fBrand = ''; S.fReg = ''; S.fRegion = ''; S.fBline = ''; S.edit = false; toast(`Now viewing as ${P[S.me].n} (${ORGS[P[S.me].org]})`); break;
     case 'new': S.menu = null; newModal(t.dataset.board, '', !!t.dataset.board); return;
     case 'import': S.menu = null; S.modal = { k: 'import', board: t.dataset.board, csv: '' }; break;
     case 'csvdemo': S.modal.csv = CSV_DEMO[S.modal.board] || CSV_DEMO.social; break;
     case 'mclose': S.modal = null; S.up = {}; break;
     case 'mdraft': return createFromModal(false);
-    case 'mok': if (S.modal.k === 'new') return createFromModal(true); if (S.modal.k === 'enable') return enableLine(); if (S.modal.k === 'newbl') return createLine(); if (S.modal.k === 'newmk') return createMarket(); if (S.modal.k === 'newsp') return createSpace(); if (S.modal.k === 'import') return importCSV();
+    case 'mok': if (S.modal.k === 'new') return createFromModal(true); if (S.modal.k === 'enable') return enableLine(); if (S.modal.k === 'newbl') return createLine(); if (S.modal.k === 'newmk') return createMarket(); if (S.modal.k === 'editmk') return saveMarket(); if (S.modal.k === 'newsp') return createSpace(); if (S.modal.k === 'newws') return createWorkspace(); if (S.modal.k === 'newcf') return createField(); if (S.modal.k === 'import') return importCSV();
       if (S.modal.k === 'brej') { const r = document.getElementById('brejr').value.trim(); if (!r) return toast('Please give a reason'); const ids = S.modal.ids, fs = S.up.brej || []; BATCH = {}; items.filter(i => ids.includes(i.id)).forEach(i => reject(i, r, fs)); flushBatch(); S.modal = null; S.sel.clear(); return done(`Sent back ${ids.length} tasks`); }
       break;
-    case 'nboard': { syncModal(); const v = S.modal.v; S.modal.board = t.dataset.v; const on = mktsFor(t.dataset.v); v.markets = v.markets.filter(x => on.includes(x)); if (!v.markets.length) v.markets = [on[0]]; v.type = BOARDS[t.dataset.v].types[0]; v.tags = []; v.comp = v.type !== 'routine'; break; }
+    case 'nboard': { syncModal(); const v = S.modal.v, x = t.dataset.v; S.modal.board = x; S.modal.more = false; const on = mktsFor(x); v.markets = v.markets.filter(y => on.includes(y)); if (!v.markets.length) v.markets = [on[0]]; v.type = TYPE_OF[x] || BOARDS[x].types[0] || 'social_img'; v.tags = []; v.plat = []; v.topic = []; v.comp = true; break; }
+    case 'nmore': S.modal.more = !S.modal.more; break;
+    case 'ntype': { syncModal(); const v = S.modal.v, x = t.dataset.v; v.topic = [x]; v.tags = [x]; if (v.type === 'routine') { v.comp = x === 'New Content'; v.needTest = x === 'Non-farm'; } break; }
     case 'nmkt': { syncModal(); const v = S.modal.v, x = t.dataset.v; v.markets = v.markets.includes(x) ? (v.markets.length > 1 ? v.markets.filter(y => y !== x) : v.markets) : [...v.markets, x]; break; }
+    case 'nregion': { syncModal(); const v = S.modal.v, x = t.dataset.v; v.regions = tog(v.regions, x); if (!v.regions.length) v.regions = ['Global']; v.markets = [...new Set(v.regions.map(r => REGION_MKT[r]))]; break; }
     case 'nv': syncModal(); S.modal.v[t.dataset.k] = t.dataset.v; if (t.dataset.k === 'type') S.modal.v.tags = []; break;
     case 'ntag': { syncModal(); const v = S.modal.v, x = t.dataset.v; v.tags = t.dataset.multi === '1' ? tog(v.tags, x) : (v.tags[0] === x ? [] : [x]); if (v.type === 'routine') { v.comp = x === 'New Content'; v.needTest = x === 'Non-farm'; } break; }
     case 'nplat': syncModal(); S.modal.v.plat = tog(S.modal.v.plat, t.dataset.v); break;
@@ -1626,7 +1825,9 @@ document.addEventListener('click', e => {
     case 'edit': S.edit = true; break;
     case 'ecancel': S.edit = false; break;
     case 'emkt': { const x = t.dataset.v; it.markets = it.markets.includes(x) ? (it.markets.length > 1 ? it.markets.filter(y => y !== x) : it.markets) : [...it.markets, x]; break; }
-    case 'esave': { const p = document.getElementById('editp'); p.querySelectorAll('[data-ew]').forEach(el => it.who[el.dataset.ew] = el.value); p.querySelectorAll('[data-elo]').forEach(el => it.lo[el.dataset.elo] = el.value); p.querySelectorAll('[data-emo]').forEach(el => it.mo[el.dataset.emo] = el.value); const od = it.date; p.querySelectorAll('[data-ev]').forEach(el => it[el.dataset.ev] = el.value); if (od !== it.date) { rename(it); it.subs.forEach(x => x.date = it.date); } log(it, 'Edited task details'); S.edit = false; return done('Saved'); }
+    case 'ev': it[t.dataset.k] = t.dataset.v; break;
+    case 'eregion': { it.regions = tog(it.regions || [], t.dataset.v); if (!it.regions.length) it.regions = ['Global']; it.markets = [...new Set(it.regions.map(r => REGION_MKT[r]))]; break; }
+    case 'esave': { const p = document.getElementById('editp'); p.querySelectorAll('[data-ew]').forEach(el => it.who[el.dataset.ew] = el.value); p.querySelectorAll('[data-elo]').forEach(el => it.lo[el.dataset.elo] = el.value); p.querySelectorAll('[data-emo]').forEach(el => it.mo[el.dataset.emo] = el.value); it.cf = it.cf || {}; p.querySelectorAll('[data-ecf]').forEach(el => it.cf[el.dataset.ecf] = el.value); const od = it.date; p.querySelectorAll('[data-ev]').forEach(el => it[el.dataset.ev] = el.value); if (od !== it.date) { rename(it); it.subs.forEach(x => x.date = it.date); } log(it, 'Edited task details'); S.edit = false; return done('Saved'); }
     case 'bpass': { const l = items.filter(i => S.sel.has(i.id) && canAct(i) && stepOf(i).t === 'review'); BATCH = {}; l.forEach(i => pass(i)); flushBatch(); S.sel.clear(); return done(`Approved ${l.length} tasks`); }
     case 'brej': { const ids = items.filter(i => S.sel.has(i.id) && canAct(i) && stepOf(i).t === 'review').map(i => i.id); S.modal = { k: 'brej', ids }; break; }
     case 'bdel': { const n = S.sel.size; items = items.filter(i => !S.sel.has(i.id)); S.sel.clear(); toast(`Deleted ${n} tasks`); break; }
@@ -1636,7 +1837,7 @@ document.addEventListener('click', e => {
   }
   render();
 });
-document.addEventListener('input', e => { if (e.target.dataset.a === 'q') { S.q = e.target.value; render(); } if (e.target.dataset.v === 'title' && S.modal) { S.modal.v.title = e.target.value; const p = document.getElementById('nprev'); if (p) p.innerHTML = namePreview(S.modal.v, S.modal.board); } });
+document.addEventListener('input', e => { if (e.target.dataset.a === 'q') { S.q = e.target.value; render(); } if (e.target.dataset.v === 'title' && S.modal) { S.modal.v.title = e.target.value; const p = document.getElementById('nprev'); if (p) p.innerHTML = namePreview(S.modal.v, S.modal.board); } if (e.target.dataset.ws && S.modal) S.modal.v[e.target.dataset.ws] = e.target.value; if (e.target.dataset.cf && S.modal) S.modal.v[e.target.dataset.cf] = e.target.value; if (e.target.dataset.ncf && S.modal) { S.modal.v.cf = S.modal.v.cf || {}; S.modal.v.cf[e.target.dataset.ncf] = e.target.value; } if (e.target.dataset.v === 'due' && S.modal) { S.modal.v.due = e.target.value; S.modal.v.date = e.target.value; const p = document.getElementById('nprev'); if (p) p.innerHTML = namePreview(S.modal.v, S.modal.board); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.dataset.a === 'quick' && e.target.value.trim()) newModal(e.target.dataset.board, e.target.value.trim(), true);
   if (e.key === 'Enter' && e.target.dataset.opt && e.target.value.trim()) { const k = e.target.dataset.opt, v = e.target.value.trim(); if (!OPTS[k].includes(v)) OPTS[k].push(v); toast(`Added “${v}”`); render(); }
@@ -1706,13 +1907,15 @@ function uniqCode(x) { const used = Object.values(TCODE), base = x.replace(/[^A-
 function syncMk() { const v = S.modal.v; document.querySelectorAll('.modal [data-mk]').forEach(el => v[el.dataset.mk] = el.value); }
 let SPSEQ = 1;
 function createMarket() {
-  syncMk(); const v = S.modal.v, code = v.code.trim().toUpperCase();
-  if (!/^[A-Z]{2,5}$/.test(code)) return toast('Market code: 2–5 letters, e.g. BR');
-  if (ROUTE[code]) return toast(`${code} already exists`);
-  if (!v.mk.length) return toast('Pick at least one business line');
-  ROUTE[code] = Object.assign({}, ROUTE.GLOBAL, { lead: v.lead, fin: v.lead });
-  STEPOWN[code] = {}; MKTB[code] = v.mk.slice();
-  S.modal = null; S.wfMkt = code; toast(`${code} added — ${pn(v.lead)} is the market lead`); render();
+  const v = S.modal.v;
+  if (MARKET_ROWS.some(r => r.brand === v.brand && r.reg === v.reg && r.region === v.region && r.bline === v.bline)) return toast('This market already exists');
+  MARKET_ROWS.push({ brand: v.brand, reg: v.reg, region: v.region, bline: v.bline, ws: ['Social Media'] });
+  S.modal = null; toast(`${v.brand} · ${v.reg} · ${v.region} · ${v.bline} added`); render();
+}
+function saveMarket() {
+  const v = S.modal.v, r = MARKET_ROWS[S.modal.i];
+  Object.assign(r, { brand: v.brand, reg: v.reg, region: v.region, bline: v.bline });
+  S.modal = null; toast(`${v.brand} market updated`); render();
 }
 function syncSp() { const v = S.modal.v; document.querySelectorAll('.modal [data-sp]').forEach(el => v[el.dataset.sp] = el.value); }
 function createSpace() {
@@ -1722,5 +1925,39 @@ function createSpace() {
   SPACES.push({ id, org: 'mkt', n, boards: v.boards.slice() });
   S.modal = null; S.space = id; S.view = { k: 'settings', s: id }; S.nav['sp:' + id] = false;
   toast(`Created ${n} — add business lines and routing`); render();
+}
+// ===== v17 · workspaces =====
+function syncWs() { const v = S.modal.v; document.querySelectorAll('.modal [data-ws]').forEach(el => v[el.dataset.ws] = el.value); }
+function syncCF() { const v = S.modal.v; document.querySelectorAll('.modal [data-cf]').forEach(el => v[el.dataset.cf] = el.value); }
+function createField() {
+  syncCF(); const v = S.modal.v, l = v.l.trim(), b = S.view.b;
+  if (!l) return toast('Name the field');
+  if (cfFields(b).some(f => f.l.toLowerCase() === l.toLowerCase())) return toast('That field already exists in this workspace');
+  WSFIELDS[b] = cfFields(b).concat([{ l, t: v.t, opts: v.t === 'dropdown' ? (v.opts || '').split(',').map(x => x.trim()).filter(Boolean) : [] }]);
+  S.modal = null; toast(`Added ${v.t} field “${l}” to ${BOARDS[b].n}`); render();
+}
+function cfInput(f, val, attr) {
+  const v = val == null ? '' : String(val);
+  if (f.t === 'number') return `<input class="inp" type="number" ${attr} value="${esc(v)}">`;
+  if (f.t === 'date') return `<input class="inp" type="date" ${attr} value="${esc(v)}">`;
+  if (f.t === 'people') return `<select class="inp" ${attr}><option value=""></option>${Object.keys(P).map(p => `<option value="${p}" ${v === p ? 'selected' : ''}>${esc(P[p].n)}</option>`).join('')}</select>`;
+  if (f.t === 'check') return `<select class="inp" ${attr}><option value=""></option><option value="Yes" ${v === 'Yes' ? 'selected' : ''}>Yes</option><option value="No" ${v === 'No' ? 'selected' : ''}>No</option></select>`;
+  if (f.t === 'dropdown') return `<select class="inp" ${attr}><option value=""></option>${(f.opts || []).map(o => `<option value="${esc(o)}" ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  if (f.t === 'status') { const labels = [...new Set(Object.values(T).flatMap(t => t.steps.map(s => s.n)))]; return `<select class="inp" ${attr}><option value=""></option>${labels.map(o => `<option value="${esc(o)}" ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`; }
+  return `<input class="inp" ${attr} value="${esc(v)}" placeholder="${f.t === 'files' ? 'File name or link' : ''}">`;
+}
+let WSSEQ = 1;
+function createWorkspace() {
+  syncWs(); const v = S.modal.v, n = v.n.trim();
+  if (!n) return toast('Name the workspace');
+  const id = 'ws' + (WSSEQ++), base = BOARDS.social;
+  BOARDS[id] = Object.assign({}, base, { n, desc: v.desc.trim() || `${n} workspace`, custom: true, types: ['social_img'], cols: [...base.cols], roles: ['lead', 'cw', 'comp', 'des', 'fin'] });
+  WSMETA[id] = { vis: v.vis, owner: S.me, members: [], custom: true, brand: v.brand, reg: v.reg, regions: [...v.regions], bline: v.bline, desc: v.desc.trim() };
+  const parse = s => (s || '').split(',').map(x => x.trim()).filter(Boolean);
+  WSADV[id] = { ch: v.adv ? parse(v.ch) : [], ty: v.adv ? parse(v.ty) : [] };
+  SPACES[0].boards.push(id);
+  Object.keys(MKTB).forEach(m => { if (!MKTB[m].includes(id)) MKTB[m].push(id); });
+  S.modal = null; S.space = SPACES[0].id; S.view = { k: 'board', b: id, s: S.space }; S.tab = 'table';
+  toast(`${n} created · ${v.vis === 'private' ? 'private' : v.vis === 'team' ? 'team only' : 'public'}`); render();
 }
 </script></body></html>
